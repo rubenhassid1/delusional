@@ -1,0 +1,19 @@
+{
+  "name": "delusional",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn any small ask into a delusional one that can still be checked. A Claude Code skill.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ruben Hassid from the newsletter How to AI (https://ruben.substack.com)",
+  "homepage": "https://github.com/rubenhassid1/delusional",
+  "repository": "github:rubenhassid1/delusional",
+  "bin": { "delusional": "plugins/delusional/skills/delusional/scripts/delusional.mjs" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "delusional": "node plugins/delusional/skills/delusional/scripts/delusional.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/gallery.mjs && node --test test/*.test.mjs"
+  }
+}

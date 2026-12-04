@@ -1,0 +1,65 @@
+[
+  {
+    "small": "Give me marketing ideas.",
+    "goal": "A marketing plan built on what already works for someone else.",
+    "size": "10x",
+    "ask": "Reverse-engineer [COMPETITOR.COM]'s marketing from everything it shows in public, and give me the 10 things it does that we don't.",
+    "number": "10 things they do that we don't",
+    "scope": "every public page: the site, the pricing, the app store listing, the sitemap, the history of its home page",
+    "done": "10 findings, each with the page that shows it and what we do instead.",
+    "check": {
+      "kind": "world",
+      "by": "their live pages",
+      "how": "Each of the 10 findings links to a page that opens and shows what you say it shows."
+    },
+    "true_if": "Most of what works for them can be seen from outside.",
+    "sources": [
+      {
+        "url": "https://github.com/dansugc/reverse-engineer-marketing",
+        "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
+      }
+    ]
+  },
+  {
+    "small": "Give me marketing ideas.",
+    "goal": "A marketing plan built on what already works for someone else.",
+    "size": "100x",
+    "ask": "Steal the playbook: reverse-engineer [COMPETITOR.COM], then build a 30-day plan for [YOURSITE.COM] with 10 ad hooks adapted from their winners and 3 short video briefs.",
+    "number": "a 30-day plan, 10 hooks, 3 video briefs",
+    "scope": "every channel they use, not only the website",
+    "done": "A day-by-day plan for 30 days, 10 hooks and 3 briefs. Every hook names the page or the ad of theirs it was adapted from.",
+    "check": {
+      "kind": "world",
+      "by": "their live pages and ads",
+      "how": "Each of the 10 hooks links to the original it came from, and that link opens. A hook with no original is cut and counted as missing."
+    },
+    "true_if": "Their winning angles carry over to our product.",
+    "sources": [
+      {
+        "url": "https://github.com/dansugc/reverse-engineer-marketing",
+        "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
+      }
+    ]
+  },
+  {
+    "small": "Give me marketing ideas.",
+    "goal": "A marketing plan built on what already works for someone else.",
+    "size": "delusional",
+    "ask": "Reverse-engineer the 10 biggest players in my market, find what every winner does and no loser does, then build my 30-day plan on it and write the first 7 days of posts, ready to publish.",
+    "number": "10 competitors, 30 days, 7 days of posts written",
+    "scope": "every competitor, and every channel each one uses",
+    "done": "One table of 10 competitors by tactic, the plan, and 7 days of finished posts. Every tactic in the plan names the competitors that use it.",
+    "check": {
+      "kind": "fresh-eyes",
+      "by": "a new agent with no memory of this work",
+      "how": "It gets the table and the links only. It tries to find a tactic in the plan that the table does not support, and a claim about a competitor that its link does not show. Each one it finds is cut."
+    },
+    "true_if": "The winners in my market share tactics the others don't use.",
+    "sources": [
+      {
+        "url": "https://github.com/dansugc/reverse-engineer-marketing",
+        "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
+      }
+    ]
+  }
+]

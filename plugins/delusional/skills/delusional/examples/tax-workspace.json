@@ -1,0 +1,65 @@
+[
+  {
+    "small": "What can I deduct?",
+    "goal": "A return my accountant can file without chasing me.",
+    "size": "10x",
+    "ask": "Organize every tax document in this folder into a clear structure, and write a Context.md with my filing status, income sources, business entities, key numbers and open questions.",
+    "number": "every document of the year, in 1 index",
+    "scope": "every file in the folder, including the ones with useless names",
+    "done": "Every file is in the index once, with what it is and the folder it went to. Context.md exists.",
+    "check": {
+      "kind": "count",
+      "by": "the folder itself",
+      "how": "The index has exactly as many lines as there are files in the folder. I count both."
+    },
+    "true_if": "Each document says what it is once it is opened.",
+    "sources": [
+      {
+        "url": "https://x.com/JJEnglert/status/2041901304725774805",
+        "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
+      }
+    ]
+  },
+  {
+    "small": "What can I deduct?",
+    "goal": "A return my accountant can file without chasing me.",
+    "size": "100x",
+    "ask": "Turn this folder into a bookkeeping workspace: every document filed, and a P&L for the year with every expense in a category and every line pointing to its document.",
+    "number": "12 months, every line with its document",
+    "scope": "every expense and every income line, not the big ones",
+    "done": "A P&L for all 12 months with an income tab and an expenses tab, every line with its document, and a list of every document still missing.",
+    "check": {
+      "kind": "record",
+      "by": "the bank and card statements",
+      "how": "Income and expenses match the statements month by month, for all 12 months. Every line that doesn't match is listed with its amount."
+    },
+    "true_if": "The statements for the full year are in the folder.",
+    "sources": [
+      {
+        "url": "https://x.com/JJEnglert/status/2041901304725774805",
+        "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
+      }
+    ]
+  },
+  {
+    "small": "What can I deduct?",
+    "goal": "A return my accountant can file without chasing me.",
+    "size": "delusional",
+    "ask": "Build the workspace my accountant can file from with no question back to me: every number traced to its document, every missing document asked for in a drafted email, and the open questions written for them.",
+    "number": "0 lines without a document, 12 months matched",
+    "scope": "every number on the P&L",
+    "done": "The workspace, a drafted email for every missing document, and 1 page of questions for the accountant.",
+    "check": {
+      "kind": "person",
+      "by": "my accountant, by name",
+      "how": "They get the workspace cold and say yes or no to one line: \"I can prepare the return from this without asking for anything else.\" Their list of what is missing is the score. They still sign the return."
+    },
+    "true_if": "Everything the return needs exists somewhere I can reach.",
+    "sources": [
+      {
+        "url": "https://x.com/JJEnglert/status/2041901304725774805",
+        "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
+      }
+    ]
+  }
+]

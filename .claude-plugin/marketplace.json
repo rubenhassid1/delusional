@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "delusional",
+  "description": "Turn any small ask into a delusional one that can still be checked.",
+  "owner": { "name": "Ruben Hassid from the newsletter How to AI", "url": "https://ruben.substack.com" },
+  "plugins": [
+    {
+      "name": "delusional",
+      "displayName": "Delusional",
+      "source": "./plugins/delusional",
+      "description": "You ask Claude for too little. Type /delusional and what you were about to ask: you get it at three sizes, each with a check that isn't Claude, and a log of how far each one got.",
+      "version": "0.1.0",
+      "author": { "name": "Ruben Hassid from the newsletter How to AI", "url": "https://ruben.substack.com" },
+      "homepage": "https://github.com/rubenhassid1/delusional",
+      "repository": "https://github.com/rubenhassid1/delusional",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["prompts", "ambition", "delusional", "10x", "100x", "verification", "research"]
+    }
+  ]
+}

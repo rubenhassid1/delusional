@@ -1,0 +1,65 @@
+[
+  {
+    "small": "Who are my competitors?",
+    "goal": "Know what could take my customers, and build the best of it first.",
+    "size": "10x",
+    "ask": "Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove.",
+    "number": "10 things our users put up with",
+    "scope": "every complaint a user made in public: reviews, forums, replies to our posts",
+    "done": "A one-page plan of that startup, and 10 pains, each with the place a user said it.",
+    "check": {
+      "kind": "world",
+      "by": "the public pages where users said it",
+      "how": "Every one of the 10 pains links to a page that opens, and the user's words are on that page exactly as quoted."
+    },
+    "true_if": "Our users complain where anyone can read it.",
+    "sources": [
+      {
+        "url": "https://x.com/addyosmani/status/2128026328871952420",
+        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+      }
+    ]
+  },
+  {
+    "small": "Who are my competitors?",
+    "goal": "Know what could take my customers, and build the best of it first.",
+    "size": "100x",
+    "ask": "Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us.",
+    "number": "3 parts, 2 weeks each",
+    "scope": "every pain users named, ranked by how often it comes up",
+    "done": "3 plans, each with its scope, the 2-week cut, what would stop us, and the user quotes behind it.",
+    "check": {
+      "kind": "fresh-eyes",
+      "by": "a new agent with no memory of this work, playing our hardest customer",
+      "how": "It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails."
+    },
+    "true_if": "What our users hate most is something a small team can replace in two weeks.",
+    "sources": [
+      {
+        "url": "https://x.com/addyosmani/status/2128026328871952420",
+        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+      }
+    ]
+  },
+  {
+    "small": "Who are my competitors?",
+    "goal": "Know what could take my customers, and build the best of it first.",
+    "size": "delusional",
+    "ask": "Design the two-person startup that takes our customers, and build its best part now: a first version that works on real cases, not a plan for one.",
+    "number": "1 working version, tried on 5 real cases",
+    "scope": "every step of the job the user does today, from start to finish",
+    "done": "It works on all 5 cases taken from users' own complaints, and each case has a before and an after I can open.",
+    "check": {
+      "kind": "run",
+      "by": "the 5 real cases",
+      "how": "It runs on each of the 5 cases with nobody helping it, and each output opens. A case that needs a manual fix counts as failed."
+    },
+    "true_if": "The best part of that startup is something Claude can build in one session.",
+    "sources": [
+      {
+        "url": "https://x.com/addyosmani/status/2128026328871952420",
+        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+      }
+    ]
+  }
+]
