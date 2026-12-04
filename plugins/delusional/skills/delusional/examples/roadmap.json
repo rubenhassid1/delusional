@@ -1,7 +1,7 @@
 [
   {
     "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that fits how cheap building has become.",
+    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
     "size": "10x",
     "ask": "Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing.",
     "number": "every estimate divided by 10",
@@ -22,7 +22,7 @@
   },
   {
     "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that fits how cheap building has become.",
+    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
     "size": "100x",
     "ask": "Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date.",
     "number": "every estimate divided by 30, and 3 debates turned into tests",
@@ -30,7 +30,7 @@
     "done": "Every item has a new estimate and its blockers in 3 groups. 3 tests, each with a cost, a success line and a kill date.",
     "check": {
       "kind": "person",
-      "by": "the person who owns the roadmap, by name",
+      "by": "[NAME], who owns the roadmap",
       "how": "They read each of the 3 tests and answer one question per test: could we start this on Monday, yes or no. Every no comes with what is missing."
     },
     "true_if": "At least 3 of our debates can be settled by a test that costs less than the meeting.",
@@ -43,7 +43,7 @@
   },
   {
     "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that fits how cheap building has become.",
+    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
     "size": "delusional",
     "ask": "Rewrite the roadmap at a thirtieth of the estimates. Build and run the cheapest test for each of the 3 decisions we keep debating, this week, and bring back results instead of opinions.",
     "number": "3 tests built and run within 7 days",

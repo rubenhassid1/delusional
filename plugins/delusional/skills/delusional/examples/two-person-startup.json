@@ -1,7 +1,7 @@
 [
   {
     "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best of it first.",
+    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
     "size": "10x",
     "ask": "Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove.",
     "number": "10 things our users put up with",
@@ -22,7 +22,7 @@
   },
   {
     "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best of it first.",
+    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
     "size": "100x",
     "ask": "Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us.",
     "number": "3 parts, 2 weeks each",
@@ -43,7 +43,7 @@
   },
   {
     "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best of it first.",
+    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
     "size": "delusional",
     "ask": "Design the two-person startup that takes our customers, and build its best part now: a first version that works on real cases, not a plan for one.",
     "number": "1 working version, tried on 5 real cases",

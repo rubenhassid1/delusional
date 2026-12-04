@@ -14,7 +14,7 @@ claude plugin marketplace add rubenhassid1/delusional
 claude plugin install delusional@delusional
 ```
 
-The plugin loads in their next session, or when they type `/reload-plugins`. Don't make them wait for that. Find the skill you just installed and follow its setup now:
+The plugin loads the next time Claude Code starts, or when they type `/reload-plugins`. Don't make them wait for that. Find the skill you just installed and follow its setup now:
 
 ```bash
 find ~/.claude/plugins -path '*delusional*' -name SKILL.md | head -1
@@ -22,13 +22,13 @@ find ~/.claude/plugins -path '*delusional*' -name SKILL.md | head -1
 
 Read that file, then follow `references/setup.md` next to it. Wherever the skill says `delusional`, run `node <that folder>/scripts/delusional.mjs`.
 
-At the end, tell them to type `/reload-plugins` once, so that `/delusional` works from now on.
+At the end, tell them to start a new session (or to type `/reload-plugins`), so that `/delusional` works from now on.
 
 ## 2. They added this repo to the end of a prompt
 
-Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you, from step 1 to step 7. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
+Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you: steps 1 to 7, then stop for their yes, then step 8. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
 
-You have no engine in this case. Check each card by hand against the table in step 4 of the skill, and say once that you did.
+You have no engine in this case, so follow the "No Node here?" list in the skill: check each card against the table in step 4, and when you run one, build the prompt in the 5 parts of step 8, with its last two lines word for word. Say once that the check was done by hand.
 
 ## 3. You are another agent, or they want the skill only
 

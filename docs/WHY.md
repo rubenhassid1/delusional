@@ -1,6 +1,6 @@
 # Why
 
-Every quote on this page was read at its link in December 2026. Nothing here is a result of this repo: these are other people's words, and they are the reason it exists.
+Every quote on this page was read at its link in December 2026 (Cat Wu's through an archived copy of the page). Nothing here is a result of this repo: these are other people's words, and they are the reason it exists.
 
 ## 1. People who build the tools say you ask for too little
 
@@ -18,11 +18,13 @@ Every quote on this page was read at its link in December 2026. Nothing here is 
 
 [x.com/addyosmani/status/2128026328871952420](https://x.com/addyosmani/status/2128026328871952420)
 
-That second quote is the shape of every prompt this skill writes: the goal, the guard line, what done means, and no steps.
+That second quote is the shape of every prompt this skill writes: the goal, what done means, the guard line, and no steps.
 
-**Cat Wu**, of Anthropic, gives the same advice:
+**Cat Wu**, Head of Product for Claude Code, gives the same advice:
 
 > deliberately ask it to do things you think might be too hard.
+
+[claude.com/resources/articles/product-management-on-the-ai-exponential](https://claude.com/resources/articles/product-management-on-the-ai-exponential)
 
 ## 2. The size of the ask is measurable
 

@@ -13,7 +13,7 @@
   "scripts": {
     "delusional": "node plugins/delusional/skills/delusional/scripts/delusional.mjs",
     "gallery": "node scripts/gallery.mjs",
-    "test": "node --test test/*.test.mjs",
-    "check": "node scripts/gallery.mjs && node --test test/*.test.mjs"
+    "test": "node --test",
+    "check": "node scripts/gallery.mjs && node --test"
   }
 }

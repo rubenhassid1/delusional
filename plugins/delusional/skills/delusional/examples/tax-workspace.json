@@ -51,7 +51,7 @@
     "done": "The workspace, a drafted email for every missing document, and 1 page of questions for the accountant.",
     "check": {
       "kind": "person",
-      "by": "my accountant, by name",
+      "by": "[NAME], my accountant",
       "how": "They get the workspace cold and say yes or no to one line: \"I can prepare the return from this without asking for anything else.\" Their list of what is missing is the score. They still sign the return."
     },
     "true_if": "Everything the return needs exists somewhere I can reach.",

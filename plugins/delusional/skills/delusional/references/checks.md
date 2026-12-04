@@ -2,7 +2,7 @@
 
 A big ask needs a check that is not Claude and not the user's feeling. Pick the strongest kind the material allows. They are listed from the easiest to get to the hardest to fake.
 
-| Kind | What checks the result | A good one | A bad one, and why |
+| Kind | What checks the result | A good `check.how` | A bad one, and why |
 |---|---|---|---|
 | `count` | A count anyone can redo. | "The sheet has 100 rows, and all 4 fields are filled on every row." | "The list is complete." Nobody can count "complete". |
 | `run` | It runs. | "Every formula recalculates when I change the price in B2, and no cell shows an error." | "The model works." Works on what? |

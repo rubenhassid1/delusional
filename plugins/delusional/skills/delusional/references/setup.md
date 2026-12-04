@@ -4,13 +4,23 @@ Run this once, with the user. It takes about 10 minutes. Do one step at a time, 
 
 ## 1. The memory folder
 
+First, check that the engine runs: `node --version`. If Node is missing, say so in one line (the checks will be done by a second agent, not by a script) and go on. Offer to install Node only if they ask.
+
+If they already did this setup on another computer and saved it to GitHub, bring it back and skip to step 4:
+
+```bash
+gh repo clone my-delusional ~/my-delusional
+```
+
+Otherwise:
+
 ```bash
 delusional init
 ```
 
-It creates `~/my-delusional` with `me.md` (who they are), `asks.jsonl` (every ask and how far it got) and `mode`.
+It creates `~/my-delusional` with `me.md` (who they are), `asks.jsonl` (every ask and how far it got), `mode` and a short `README.md`.
 
-In a cloud session the home folder doesn't last. There, create a `.delusional` folder in the project first (`mkdir .delusional`), then run `delusional init`: the engine uses that folder when it exists. Commit it with the project.
+In a cloud session the home folder doesn't last. There, create a `.delusional` folder in the project first (`mkdir .delusional`), then run `delusional init`: the engine uses that folder when it exists. Commit it with the project only if the project is private and theirs alone. Otherwise add `.delusional/` to the project's `.gitignore` and tell them it won't outlive the session. Skip step 3 in both cases.
 
 ## 2. Who they are
 
@@ -35,6 +45,8 @@ Only on yes, and only if `gh auth status` says they are signed in:
 ```bash
 cd "$(delusional home)" && git init -q && git add . && git commit -q -m "My delusional asks" && gh repo create my-delusional --private --source . --push
 ```
+
+From then on, the skill commits and pushes this folder after every ask it logs.
 
 Private, always. `me.md` and `asks.md` describe their work. If `gh` is missing or signed out, skip this and say the folder lives on this computer only.
 
@@ -76,4 +88,4 @@ On yes: `delusional mode on`. It starts with their next session.
 
 - Where the memory folder is, and whether it is on GitHub.
 - Which research tools are connected.
-- "Type /delusional and what you were about to ask."
+- "Start a new session, then type /delusional and what you were about to ask." (A plugin installed during this session loads in the next one.)
