@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { lint, lintCard, lintMap, lintReport, mapText, hoursText, cardsOf, FORM, ASSUMED, MAP_SIZES, render, link, log, readAsks, readLog, parseResult, score, scoreReport, init, mode, home, FLOOR_LINE, GUARD_LINE, SIZES, KINDS, main } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
+import { lint, lintCard, lintMap, lintReport, mapText, showText, WAY_LINE, hoursText, cardsOf, FORM, ASSUMED, MAP_SIZES, render, link, log, readAsks, readLog, parseResult, score, scoreReport, init, mode, home, FLOOR_LINE, GUARD_LINE, SIZES, KINDS, main } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'plugins', 'delusional', 'skills', 'delusional');
@@ -23,7 +23,7 @@ const good = () => ({
   sources: [{ url: 'https://example.com', why: 'how a top team does it' }],
 });
 const goodMap = () => ({
-  form: { goal: good().goal, material: 'All 312 leads in the CRM export.', limit: 'Writing one email takes me 10 minutes.', proof: 'The CRM export.' },
+  form: { goal: good().goal, material: 'All 312 leads in the CRM export.', rules: 'Nobody is emailed. Every email stays a draft.', proof: 'The CRM export.' },
   whys: ['To answer the people who came.', good().goal, 'Hit the quarter\'s number.'],
   assumptions: [
     { assumed: 'One email for everyone.', kind: 'habit', because: 'Writing 312 emails by hand was a week.' },
@@ -36,6 +36,7 @@ const goodMap = () => ({
     { reason: 'The emails all sound the same.', answer: 'Each one names a fact from the company\'s own site.' },
     { reason: 'The export has no company names.', answer: 'Nothing yet: it is the true_if line.' },
   ],
+  pick: '100x',
 });
 const three = () => SIZES.map((size, i) => ({ ...good(), check: { ...good().check }, size, ask: `${good().ask} v${i}` }));
 const whole = () => ({ map: goodMap(), cards: three() });
@@ -136,7 +137,10 @@ test('three cards with no map are not ready: the thinking was skipped', () => {
 test('the map: the form was answered, the whys go up, the goal is one of them', () => {
   const bad = (change, re) => { const f = whole(); change(f.map, f); const r = lint(f); assert.equal(r.ready, false); assert.match(lintReport(r), re); };
   for (const k of Object.keys(FORM)) bad((m) => { m.form[k] = ' '; }, new RegExp(`map\\.form\\.${k}: missing`));
-  assert.deepEqual(Object.keys(FORM), ['goal', 'material', 'limit', 'proof']);
+  assert.deepEqual(Object.keys(FORM), ['goal', 'material', 'rules', 'proof']);
+  { const f = whole(); f.map.form.rules = 'None.'; assert.equal(lint(f).ready, true, '"none" is an answer to the rules question'); }
+  bad((m) => { delete m.pick; }, /map\.pick: missing/);
+  bad((m) => { m.pick = '1000x'; }, /map\.pick: missing/);
   bad((m) => { delete m.form; }, /map\.form\.goal/);
   bad((m) => { m.whys = m.whys.slice(0, 2); }, /map\.whys: 2 lines/);
   bad((m) => { m.whys = 'because'; }, /map\.whys: 0 lines/);
@@ -189,25 +193,33 @@ test('a card says what failure looks like, as something counted', () => {
   assert.equal(problem('None of the hidden customers are in the list.').length, 0);
 });
 
-test('map: the thinking on one page, and only when the file is ready', () => {
-  const t = mapText(whole());
-  assert.ok(t.startsWith(`You were about to ask: "${good().small}"`));
-  assert.match(t, new RegExp(`  >2 ${good().goal}   <- the goal`));
-  assert.match(t, /habit One email for everyone\. \(goes: /);
-  assert.match(t, /law   Only people who signed up/);
-  assert.match(t, /THE ONE LIMIT TODAY: The time it takes/);
-  assert.match(t, /  100x · about 52 h \(1\.5 weeks\) · 312 leads x 10 min/);
+test('show: the ask to make instead comes first, in full, then why, then the other sizes', () => {
+  const t = showText(whole());
+  assert.equal(mapText, showText);
+  assert.ok(t.startsWith(`**You were about to ask:** ${good().small}\nThat is about 30 min of work by hand: 1 email.`));
+  assert.match(t, /## Ask this instead\n\n\*\*100x\*\* · about 52 h \(1\.5 weeks\) of work by hand \(312 leads x 10 min\) · about 104 times your ask\n\n```text\nDraft an email/);
+  assert.ok(t.indexOf('```text') < t.indexOf('## Why this is the ask'), 'the prompt is above the reasons');
   assert.match(t, /It has failed if: Fewer than 280/);
-  assert.match(t, /YOUR ANSWERS\n  Goal      Turn webinar leads into booked calls\n  Material  All 312 leads/);
-  assert.match(t, /  For it to work: The CRM export has a company name/);
-  assert.match(t, /IF THE BIGGEST ONE FAILS/);
+  assert.match(t, /\*\*For it to work:\*\* The CRM export has a company name/);
+  assert.match(t, new RegExp(`2\\. \\*\\*${good().goal}\\*\\* ← your goal\n3\\. Hit the quarter's number\\. \\*\\(left for later\\)\\*`));
+  assert.match(t, /\| Habit \| One email for everyone\. \| It goes\. Writing 312 emails/);
+  assert.match(t, /\| Law \| Only people who signed up/);
+  assert.match(t, /\*\*The one thing in the way today\.\*\* The time it takes/);
+  assert.match(t, /\*\*You said\.\*\* All of it: All 312 leads in the CRM export\. · Rules: Nobody is emailed/);
+  assert.match(t, /## The other sizes/);
+  assert.match(t, /\| \*\*10x\*\* \| about 5 h \|/);
+  assert.match(t, /\| \*\*Delusional\*\* \| about 80 h \(2 weeks\) \|/);
+  assert.ok(!/\| \*\*100x\*\* \|/.test(t), 'the picked size is not repeated in the table');
+  for (const line of t.split('```text')[1].split('```')[0].split('\n')) assert.ok(line.length <= 96, 'the prompt is wrapped so it never scrolls sideways');
   const dir = tmp(); const ok = join(dir, 'ok.json'); const no = join(dir, 'no.json');
   writeFileSync(ok, JSON.stringify(whole())); writeFileSync(no, JSON.stringify(three()));
   const out = [];
-  assert.equal(main(['map', ok], (x) => out.push(x)), 0);
+  assert.equal(main(['show', ok], (x) => out.push(x)), 0);
   assert.equal(out.join('\n'), t);
   out.length = 0;
-  assert.equal(main(['map', no], (x) => out.push(x)), 1);
+  assert.equal(main(['map', ok], (x) => out.push(x)), 0, 'the old name still works');
+  out.length = 0;
+  assert.equal(main(['show', no], (x) => out.push(x)), 1);
   assert.match(out.join('\n'), /REWRITE NOT READY/);
 });
 
@@ -221,7 +233,10 @@ test('a card with no sources passes, with a note', () => {
 test('render: the ask, done, the check, what failure is, no steps, the floor line last', () => {
   const p = render(good());
   assert.match(p, /\n\nIt has failed if: Fewer than 280 of the 312 rows/);
-  assert.equal(p.split('\n\n').length, 6);
+  assert.equal(p.split('\n\n').length, 7);
+  assert.equal(p.split('\n\n')[4], WAY_LINE);
+  assert.ok(!/Whatever you do/.test(p), 'no rules, no rules line');
+  { const c = good(); c.rules = 'Nobody is emailed.'; assert.match(render(c), /\n\nWhatever you do: Nobody is emailed\. Anything that sends/); }
   assert.ok(p.startsWith(good().ask));
   assert.ok(p.endsWith(FLOOR_LINE));
   assert.match(p, /Done means: /);
@@ -343,7 +358,8 @@ test('the command line', () => {
   assert.equal(run('nope').code, 1);
   for (const help of [[], ['help'], ['-h'], ['--help']]) assert.equal(run(...help).code, 0);
   assert.equal(Object.keys(KINDS).length, 7);
-  assert.match(run('render', file).code, /--size is needed: one of 10x, 100x, delusional/);
+  assert.equal(run('render', file).code, 0);
+  assert.match(run('render', file).out, /^## 10x\n\n[\s\S]+## 100x\n\n[\s\S]+## Delusional\n\n/);
   assert.match(run('render', file, '--size', '1000x').code, /no card of size "1000x"/);
   assert.equal(run('render', file, '--size=100x').code, 0);
   assert.match(run('lint', join(skill, 'nope.json')).code, /can't read/);
@@ -362,13 +378,13 @@ test('the command line', () => {
 
 test('a file of placeholders is refused, line by line', () => {
   const f = whole();
-  f.map.form = { goal: f.cards[0].goal, material: 'x', limit: 'n/a', proof: '?' };
+  f.map.form = { goal: f.cards[0].goal, material: 'x', rules: 'n/a', proof: '?' };
   f.map.whys = ['a b', f.cards[0].goal, 'why why why'];
   f.map.assumptions = [{ assumed: 'x', kind: 'habit', because: 'yes yes yes' }, { assumed: 'One email.', kind: 'habit', because: 'It was a week of work.' }, { assumed: 'One email.', kind: 'limit', because: 'It stays a draft always.' }];
   f.map.constraint = 'time time time';
   f.map.premortem = [{ reason: 'bad bad bad', answer: 'ok' }, { reason: 'The export has no names.', answer: 'nothing yet' }];
   const t = lintReport(lint(f));
-  for (const re of [/map\.form\.material: missing/, /map\.form\.limit: missing/, /map\.form\.proof: missing/, /a line is under 3 words/, /map\.assumptions\[1\]: missing "assumed"/, /map\.assumptions\[1\]: missing "because"/, /two of them say the same thing/, /map\.constraint: missing/, /map\.premortem\[1\]: missing "reason"/, /map\.premortem\[1\]: missing "answer"/]) assert.match(t, re);
+  for (const re of [/map\.form\.material: missing/, /map\.form\.rules: missing/, /map\.form\.proof: missing/, /a line is under 3 words/, /map\.assumptions\[1\]: missing "assumed"/, /map\.assumptions\[1\]: missing "because"/, /two of them say the same thing/, /map\.constraint: missing/, /map\.premortem\[1\]: missing "reason"/, /map\.premortem\[1\]: missing "answer"/]) assert.match(t, re);
   assert.ok(!/map\.premortem\[2\]/.test(t), '"nothing yet" is an answer');
 });
 
@@ -470,6 +486,36 @@ test('the mode hook says nothing until the mode is on', () => {
 });
 
 test('EXAMPLES.md is what the gallery script writes', async () => {
-  const { gallery } = await import('../scripts/gallery.mjs');
+  const { gallery, page } = await import('../scripts/gallery.mjs');
   assert.equal(readFileSync(join(root, 'EXAMPLES.md'), 'utf8'), gallery(), 'run: npm run gallery');
+  assert.equal(readFileSync(join(skill, 'references', 'page.md'), 'utf8'), page(), 'run: npm run gallery');
+  const { readme } = await import('../scripts/gallery.mjs');
+  assert.equal(readFileSync(join(root, 'README.md'), 'utf8'), readme(), 'run: npm run gallery');
+});
+
+test('dist/delusional.zip is the skill as it is now, with nothing the Claude app can not fill in', async () => {
+  const { pack, forApp, ZIP } = await import('../scripts/pack.mjs');
+  assert.ok(readFileSync(ZIP).equals(pack()), 'run: npm run pack');
+  const md = forApp(readFileSync(join(skill, 'SKILL.md'), 'utf8'));
+  assert.ok(!md.includes('$ARGUMENTS') && !md.includes('CLAUDE_SKILL_DIR'));
+  const description = md.match(/^description: (.*)$/m)[1];
+  assert.ok(description.length <= 1024, 'the Claude app cuts a description at 1,024 characters');
+});
+
+test('form: the second form puts the picked size first, with every prompt in full, then "Just the prompts"', async () => {
+  const { formInput } = await import('../plugins/delusional/skills/delusional/scripts/delusional.mjs');
+  const whole = JSON.parse(readFileSync(join(skill, 'examples', 'lost-deals.json'), 'utf8'));
+  const q = formInput(whole).questions[0];
+  assert.equal(q.header, 'Run');
+  assert.deepEqual(q.options.map((o) => o.label), ['Delusional (Recommended)', '100x', '10x', 'Just the prompts']);
+  for (const o of q.options.slice(0, 3)) {
+    const flat = o.preview.replace(/\s+/g, ' ');
+    assert.ok(flat.includes('Done means:') && flat.includes('It has failed if:') && flat.includes('use everything you have') && flat.endsWith('what stopped you.'), o.label);
+    assert.ok(o.preview.split('\n').every((l) => l.length <= 76));
+    assert.ok(o.label.split(' ').length <= 5 && /^About .* by hand\. Checked by /.test(o.description));
+  }
+  assert.ok(q.header.length <= 12 && q.options.length <= 4);
+  const out = [];
+  assert.equal(main(['form', join(skill, 'examples', 'lost-deals.json')], (l) => out.push(l)), 0);
+  assert.deepEqual(JSON.parse(out.join('\n')), formInput(whole));
 });

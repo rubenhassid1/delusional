@@ -8,20 +8,61 @@ plugins/delusional/
   hooks/                         delusional mode: one sh script, run when a session starts
   skills/delusional/
     SKILL.md                     what Claude follows
-    references/method.md         the method: 19 ideas, where each comes from, what the skill does with it
+    references/method.md         the method: 27 ideas, where each comes from, what the skill does with it
+    references/file.md           every field of the file, and what the engine refuses
+    references/page.md           the page the person sees, for one example
     references/setup.md          the first 10 minutes
     references/checks.md         the 7 checks, and how an agent fakes each
     references/scout.md          the brief for the research agent
     references/referee.md        the brief for the agent that grades the result
-    examples/                    8 small asks, each with its map and three sizes
+    examples/                    8 small asks, each with its thinking and three sizes
     scripts/delusional.mjs       the engine: one file, no dependencies
 ```
 
 The skill folder is self-contained. It works as a Claude Code plugin, or copied alone into a skills folder.
 
+## What the person sees
+
+Four things, in this order:
+
+1. **A form**, within seconds of their ask. 4 questions, with Claude's guesses to click.
+2. **One page.** The ask to make instead, in full, ready to paste. Under it, why it is the ask. Under that, the two other sizes.
+3. **A second form.** Which one to run, or just the prompts.
+4. **The result.** How far it got, what proves it, what stopped it.
+
+The 4 questions of the first form, always in this order:
+
+| Header | The question | What it becomes |
+|---|---|---|
+| Goal | What is this for? | The `goal` of all three cards, word for word. |
+| All of it | What should "all of it" cover? | The `number` and `scope` of the two biggest cards. |
+| Rules | What must stay true, whatever I do? Several answers are allowed, and "none" is fine. | The `rules` line of every card. |
+| Proof | What would convince you the result is right? | The check of the `delusional` card. |
+
+## The steps
+
+These are the steps in [SKILL.md](../plugins/delusional/skills/delusional/SKILL.md), by number:
+
+```text
+0   Read the memory               who they are, their asks so far, their floor
+1   Count what there is           files and apps Claude can reach, counted
+2   Guess the goal                ask "why?" of the small ask, 3 to 5 times
+3   The form                      the 4 questions above. Claude stops until they answer
+4   Take the small ask apart      what it took for granted, the one thing in the way, the research
+5   Write the three sizes         biggest first, each with its hours, failure line and "for it to work" line
+6   Attack it                     how it would fail, how it would be faked, and which size Claude would run
+7   Check, then show the page     delusional lint, then delusional show
+8   The second form               delusional form: "Which one do I run?"
+9   Run it                        the prompt in 7 parts, run here
+10  Let someone else grade it     a new agent runs the check
+11  Write it down                 delusional log
+```
+
+The sizes are defined by what is removed from the small ask. `10x`: the first habit is gone. `100x`: every habit is gone. `delusional`: every habit and every limit that can be lifted are gone. Only the laws and the person's rules stay.
+
 ## Why there is an engine at all
 
-A model asked "did you think this through, and is the ask big enough and checkable?" will say yes to its own work. So that question is answered by a script.
+A model asked "did you think this through, and is the ask big enough and checkable?" will say yes to its own work. So that question is answered by a script, the engine.
 
 ```bash
 node plugins/delusional/skills/delusional/scripts/delusional.mjs lint plugins/delusional/skills/delusional/examples/lost-deals.json
@@ -34,24 +75,28 @@ delusional  READY
 REWRITE READY
 ```
 
-The skill shows you nothing until the last line says `REWRITE READY`. With no Node on the computer, a separate agent does this check from the same tables.
+The skill shows you nothing until the last line says `REWRITE READY`.
 
-## A file: one map, three cards
+With no Node on the computer, the skill works without the engine. Claude checks the file against [references/file.md](../plugins/delusional/skills/delusional/references/file.md) by hand, line by line, or gives it to a separate agent that has seen nothing else. It writes the page itself, in the layout of [references/page.md](../plugins/delusional/skills/delusional/references/page.md), and says once, at the end, that the check was done by hand.
+
+## A file: the thinking and three cards
 
 ```json
 { "map": { ... }, "cards": [ { "size": "10x" }, { "size": "100x" }, { "size": "delusional" } ] }
 ```
 
-## The map
+`map` is the field name for the thinking. The person never sees the file. They see the page that `delusional show` prints from it.
 
-The map is the thinking, written down so it can be checked and shown. Three cards with no map are refused: the thinking was skipped.
+## The thinking (`map`)
+
+The thinking is written down so it can be checked and shown. Three cards with no `map` are refused: the thinking was skipped.
 
 ```json
 {
   "form": {
     "goal": "Stop losing deals for reasons I can't see.",
     "material": "Every call I recorded, and the CRM for won or lost.",
-    "limit": "It never crossed my mind to ask about all of them at once.",
+    "rules": "Nothing leaves this folder. No customer is contacted.",
     "proof": "It predicts deals I hide from it."
   },
   "whys": [
@@ -75,13 +120,16 @@ The map is the thinking, written down so it can be checked and shown. Three card
   "premortem": [
     { "reason": "The patterns are so vague that they fit any deal.", "answer": "Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest." },
     { "reason": "What decides a deal is not said on the call.", "answer": "Nothing yet: it is the \"for it to work\" line." }
-  ]
+  ],
+  "pick": "delusional"
 }
 ```
 
-| It refuses a map when | Because |
+`form.material` holds the answer to "All of it". `pick` is the size the page shows first: the delusional one, unless its check can't be run this week, and never under the person's floor.
+
+| It refuses the thinking when | Because |
 |---|---|
-| one of the form's 4 answers is missing or a placeholder, or the goal there is not the goal on the cards | The form is shown every time. Each answer is in the file in the person's words, or marked "assumed: " when they skipped the form. That mark goes in `map.form` only. |
+| one of the form's 4 answers is missing or a placeholder, or the goal there is not the goal on the cards ("none" is a full answer to Rules) | The form is shown every time. Each answer is in the file in the person's words, or marked "assumed: " when they skipped the form. That mark goes in `map.form` only. |
 | `whys` has fewer than 3 lines, two that say the same, one under 3 words, or one that repeats the small ask | Each "why?" has to go one step up. |
 | the `goal` on the cards is not one of the `whys` | The goal is the line the person picked, word for word. |
 | there are fewer than 3 `assumptions`, two that say the same, a kind is not `law`, `limit` or `habit`, or a "because" is under 3 words | Nothing is taken for granted without its evidence. |
@@ -89,12 +137,23 @@ The map is the thinking, written down so it can be checked and shown. Three card
 | `constraint` is missing | A big ask is aimed at the one thing in the way. |
 | a size has no `hours` (a number, from 0.05 to 20,000), a `basis` has no number, a size is no more hours than the one before, or the biggest is under 2 times the small ask | The sizes are measured, and they go up. |
 | `premortem` has fewer than 2 reasons, two that say the same, or a reason with no answer ("nothing yet" is an answer) | It has to be attacked before it is shown. |
+| `pick` is not `10x`, `100x` or `delusional` | The page shows the recommended size first, so there has to be one. |
 
 It adds a note, and lets the file pass, when every assumption is called a habit, when the whys stop at the goal, and when the biggest size is under 100 times the small ask in hours.
 
-A file with one card and no map is checked as a card (`CARD READY`). `REWRITE READY` is only said of a whole file: the map and three cards. `map`, `render` and `log` refuse a file that isn't ready.
+A file with one card and no `map` is checked as a card (`CARD READY`). `REWRITE READY` is only said of a whole file: the thinking and three cards. `show`, `form`, `render` and `log` refuse a file that isn't ready.
 
-`delusional map <file>` prints the map as one page of text. It is what the skill shows before you pick a size. Examples of that page are in [`EXAMPLES.md`](../EXAMPLES.md), and the reasons for each part are in [the method](../plugins/delusional/skills/delusional/references/method.md).
+## The page
+
+`delusional show <file>` prints the page. It is Markdown (plain text with simple marks for headings and tables), and Claude writes it out as its own message, because the person can't see what a command prints. In this order:
+
+1. **Ask this instead.** The size in `pick`, with its hours by hand, and its full prompt in a block that can be copied. Then its "For it to work" line.
+2. **Why this is the ask.** The whys, with the goal marked. A table of what the small ask took for granted, and what happens to each. The one thing in the way today. How it would fail, and what in the card answers each reason. What the person said in the form.
+3. **The other sizes.** The two other cards in a table: hours by hand, the ask, what checks it, and when it has failed.
+
+`delusional map <file>` still works, as another name for `show`. A full example is in [references/page.md](../plugins/delusional/skills/delusional/references/page.md), and more are in [`EXAMPLES.md`](../EXAMPLES.md). The reasons for each part are in [the method](../plugins/delusional/skills/delusional/references/method.md).
+
+Right after the page comes the second form, "Which one do I run?". `delusional form <file>` writes it, so Claude only has to pass it on. Its options: the size shown first on the page, then the two others, then "Just the prompts". Each size shows its full prompt as a preview. Nothing runs until the person picks.
 
 ## A card
 
@@ -116,9 +175,12 @@ Each size of the ask is a card:
   },
   "fails_if": "Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal.",
   "true_if": "I lose for a few reasons that repeat, not for a new one each time.",
+  "rules": "Nothing leaves this folder. No customer is contacted.",
   "sources": [{ "url": "https://github.com/anthropics/knowledge-work-plugins", "why": "Anthropic's sales plugin, win-loss-review skill" }]
 }
 ```
+
+`rules` is the person's answer to the third question. Leave it out when they said "none".
 
 ## What the engine refuses in a card
 
@@ -140,11 +202,11 @@ Each size of the ask is a card:
 
 A card with no `sources` passes, with a note: the rewrite comes from memory, not from research.
 
-The engine reads English. It matches words, so it can be fooled by someone who tries. It is there to stop a model from showing you a wish by accident, and the second agent in step 12 is there for the rest.
+The engine reads English. It matches words, so it can be fooled by someone who tries. It is there to stop a model from showing you a wish by accident, and the second agent in step 10 is there for the rest.
 
 ## The prompt
 
-`render` turns a card into the prompt Claude runs. Always the same 6 parts:
+`render` turns a card into the prompt Claude runs. Always the same 7 parts:
 
 ```text
 <the ask>
@@ -155,12 +217,14 @@ The check is <who or what checks>, never your opinion or mine: <how>
 
 It has failed if: <fails_if>
 
-I'm giving you the goal, not the steps. Find the way yourself. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+
+Whatever you do: <rules>. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
 
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-It also prints a link, `https://claude.ai/code?prompt=...`, that opens Claude Code with the prompt typed in. The link never sends it.
+When a card has no `rules`, the sixth part starts at "Anything that sends". It also prints a link, `https://claude.ai/code?prompt=...`, that opens Claude Code with the prompt typed in. The link never sends it. With no `--size`, `render` prints all three prompts.
 
 ## The log, and the floor
 
@@ -199,7 +263,7 @@ In this order:
 
 ## Delusional mode
 
-`delusional mode on` writes `on` in the `mode` file of the memory folder. When a Claude Code session starts, the plugin's hook reads that file. If it says `on`, it gives Claude 5 lines of instruction. If not, it prints nothing.
+`delusional mode on` writes `on` in the `mode` file of the memory folder. When a Claude Code session starts, the plugin's hook (a small script Claude Code runs on its own) reads that file. If it says `on`, it gives Claude 5 lines of instruction. If not, it prints nothing.
 
 The hook is [one short sh script](../plugins/delusional/hooks/mode.sh). It reads one file and never writes.
 
@@ -207,7 +271,8 @@ The hook is [one short sh script](../plugins/delusional/hooks/mode.sh). It reads
 
 ```text
 delusional lint <file.json>       Was the thinking done, and can each ask be checked?
-delusional map <file.json>        The thinking on one page.
+delusional show <file.json>       The page: the ask to make instead, why, the other sizes. (map is another name for it.)
+delusional form <file.json>       The second form, ready to pass to the form tool.
 delusional render <file.json> --size 100x
 delusional log <file.json> --size 100x --result result.txt
 delusional score                  Your asks so far, and your floor.

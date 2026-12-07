@@ -3,7 +3,7 @@
     "form": {
       "goal": "Walk into the meeting knowing what they know.",
       "material": "Everything public from the last 30 days.",
-      "limit": "I had 10 minutes before the meeting.",
+      "rules": "Only public sources, each with its link and date.",
       "proof": "Every claim opens on a dated post."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "The brief is long and the 3 things are buried in it.",
         "answer": "Done names 1 brief and exactly 3 things."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://github.com/mvanhorn/last30days-skill",
           "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
         }
-      ]
+      ],
+      "rules": "Only public sources, each with its link and date."
     },
     {
       "small": "What's new with [COMPANY]?",
@@ -107,7 +109,8 @@
           "url": "https://github.com/mvanhorn/last30days-skill",
           "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
         }
-      ]
+      ],
+      "rules": "Only public sources, each with its link and date."
     },
     {
       "small": "What's new with [COMPANY]?",
@@ -129,7 +132,8 @@
           "url": "https://github.com/mvanhorn/last30days-skill",
           "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
         }
-      ]
+      ],
+      "rules": "Only public sources, each with its link and date."
     }
   ]
 }

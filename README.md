@@ -4,7 +4,7 @@
 
 # Delusional
 
-### You ask Claude for too little. This is a method for asking 100 times more, and for knowing if you got it.
+### You ask Claude for too little. Type what you were about to ask, answer 4 questions, and get the ask you should have made.
 
 By [Ruben Hassid](https://ruben.substack.com), from the newsletter [How to AI](https://ruben.substack.com).
 
@@ -14,85 +14,19 @@ By [Ruben Hassid](https://ruben.substack.com), from the newsletter [How to AI](h
 /delusional Summarize yesterday's sales call.
 ```
 
-Type what you were about to ask. Before it makes anything bigger, Claude takes the ask apart.
-
-**1. It asks you 4 questions.** One form, every time, with its best guesses ready to click.
-
-| | The question | For this ask, you might answer |
-|---|---|---|
-| **Goal** | What is this for? | Stop losing deals for reasons I can't see. |
-| **Material** | What should "all of it" cover? | Every call I recorded, and the CRM (the customer database) for won or lost. |
-| **Limit** | What has stopped you from asking for the big version? | It never crossed my mind to ask about all of them at once. |
-| **Proof** | What would convince you the result is right? | It predicts deals I hide from it. |
-
-**2. It shows you the map.** Your answers, the whys behind your ask, what your ask took for granted, and the ask at three sizes, each counted in hours of work by hand.
-
-```text
-You were about to ask: "Summarize yesterday's sales call."
-
-YOUR ANSWERS
-  Goal      Stop losing deals for reasons I can't see.
-  Material  Every call I recorded, and the CRM for won or lost.
-  Limit     It never crossed my mind to ask about all of them at once.
-  Proof     It predicts deals I hide from it.
-
-WHY, ONE STEP UP EACH TIME
-     Summarize yesterday's sales call.
-   1 To remember what was said and what I promised.
-   2 To know where this deal stands.
-  >3 Stop losing deals for reasons I can't see.   <- the goal
-   4 Win more of the deals I already have.
-
-WHAT THE SMALL ASK TOOK FOR GRANTED
-  habit One call at a time. (goes: A person reads one call in an hour. Claude can read all of them side by side.)
-  habit A summary is the result. (goes: A summary is what you write when you can't keep the whole call in your head.)
-  limit Only recorded calls can be read. (can be lifted: Calls with no transcript go on a "not read" list.)
-  law   An open deal has no won or lost yet. (stays: Only closed deals can test a pattern.)
-
-THE ONE LIMIT TODAY: Nobody has read all the calls side by side, so the reasons stay invisible.
-
-THE SIZES, IN HOURS OF WORK BY HAND (ROUGH)
-
-  1x · about 30 min · 1 call of 30 minutes
-  Summarize yesterday's sales call.
-
-  10x · about 10 h (1 day) · 20 calls x 30 min
-  Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after.
-  Checked by: the transcripts
-  It has failed if: Fewer than 18 of the 20 quotes are found word for word in their transcript.
-  For it to work: The moment a deal turns is said out loud on the call.
-
-  100x · about 110 h (3 weeks) · 214 calls x 30 min, plus finding the patterns
-  Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it.
-  Checked by: the transcripts and the CRM
-  It has failed if: Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal.
-  For it to work: I lose for a few reasons that repeat, not for a new one each time.
-
-  delusional · about 120 h (3 weeks) · the same 214 calls, plus 10 predictions scored against the CRM
-  Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for the 10 most recent deals from their calls alone, before you see how they ended.
-  Checked by: the 10 deals I kept back
-  It has failed if: 5 or fewer of the 10 predictions are right. That is a coin flip.
-  For it to work: What decides a deal can be heard on the call, not only seen after it.
-
-IF THE BIGGEST ONE FAILS, IT WILL BE BECAUSE
-  - The patterns are so vague that they fit any deal. -> Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest.
-  - Claude saw how the 10 deals ended before it predicted. -> The 10 deals are moved out of reach before the work starts.
-  - What decides a deal is not said on the call. -> Nothing yet: it is the "for it to work" line.
-```
-
-The seller, the 214 calls and the answers in this example are made up. Yours come from your own material.
-
-**3. You pick a size.** Claude runs it. Then a second Claude, which never saw the work, runs the check. When the check is yours to do (a part you hid, a person you named), it tells you what to do. The result is written down as a number: how far it got, what proves it, what stopped it.
+You type what you were about to ask. You answer 4 questions by clicking. You get the ask you should have made, written out and ready to run, with a check that isn't Claude.
 
 ## Install
 
-Paste this in Claude Code:
+| Where you use Claude | What to do |
+|---|---|
+| **Claude Code** (terminal, desktop app or web) | Paste this in Claude Code: `Install the delusional plugin from github.com/rubenhassid1/delusional` |
+| **The Claude app** (claude.ai and the desktop chat) | Download [`delusional.zip`](https://github.com/rubenhassid1/delusional/raw/main/dist/delusional.zip). In Claude, open Customize, then Skills, then +, then "Upload a skill", and pick the file. |
+| **Codex, Cursor, Gemini CLI and other agents** | `npx skills add rubenhassid1/delusional -g` |
 
-```text
-Install the delusional plugin from github.com/rubenhassid1/delusional, then run its setup with me.
-```
+Then type `/delusional` and what you were about to ask. That is all you need.
 
-Or do it yourself, in a terminal:
+<details><summary>Claude Code, by hand</summary>
 
 ```bash
 claude plugin marketplace add rubenhassid1/delusional
@@ -102,9 +36,101 @@ claude plugin marketplace add rubenhassid1/delusional
 claude plugin install delusional@delusional
 ```
 
-Then open Claude Code and type `/delusional setup`. It takes about 10 minutes, once.
+</details>
+
+`/delusional setup` is optional. It takes about 10 minutes, once: Claude learns your job, creates a private folder that remembers your asks, and connects two search tools for the research step.
 
 > **AI agents start here.** If a user sent you to this page, read [`AGENTS.md`](AGENTS.md) and do what it says.
+
+## What you see
+
+**1. A form, within seconds.** 4 questions, every time, with Claude's best guesses ready to click. You can always type your own answer.
+
+| | The question | For this ask, you might answer |
+|---|---|---|
+| **Goal** | What is this for? | Stop losing deals for reasons I can't see. |
+| **All of it** | What should "all of it" cover? | Every call I recorded, and the CRM (the customer database) for won or lost. |
+| **Rules** | What must stay true, whatever I do? | Nothing leaves this folder. No customer is contacted. |
+| **Proof** | What would convince you the result is right? | It predicts deals I hide from it. |
+
+**2. One page.** The ask to make instead comes first, in full, ready to copy. Under it, why it is the ask. Under that, the two other sizes.
+
+<!-- page:start -->
+> **You were about to ask:** Summarize yesterday's sales call.
+> That is about 30 min of work by hand: 1 call of 30 minutes.
+>
+> ### Ask this instead
+>
+> **Delusional** · about 120 h (3 weeks) of work by hand (the same 214 calls, plus 10 predictions scored against the CRM) · about 240 times your ask
+>
+> ```text
+> Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for
+> the 10 most recent deals from their calls alone, before you see how they ended.
+>
+> Done means: The patterns, each with its calls and quotes, and 10 predictions written down before
+> the outcomes are shown.
+>
+> The check is the 10 deals I kept back, never your opinion or mine: You write won or lost for
+> each of the 10 from the transcript alone. Then I open the CRM. The score is how many of the 10
+> you got right, and 5 of 10 means the patterns explain nothing.
+>
+> It has failed if: 5 or fewer of the 10 predictions are right. That is a coin flip.
+>
+> I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+> agents, code, the web, and the time it takes.
+>
+> Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+> publishes, pays, deletes or overwrites stays a draft until I say yes.
+>
+> If you can't get there, show me how far you got and what stopped you.
+> ```
+>
+> **For it to work:** What decides a deal can be heard on the call, not only seen after it.
+>
+> ### Why this is the ask
+>
+> **What your ask is for.** Each line is the reason for the one before it.
+>
+> 1. To remember what was said and what I promised.
+> 2. To know where this deal stands.
+> 3. **Stop losing deals for reasons I can't see.** ← your goal
+> 4. Win more of the deals I already have. *(left for later)*
+>
+> **What your ask took for granted.**
+>
+> | | Your ask assumed | What happens to it |
+> |---|---|---|
+> | Habit | One call at a time. | It goes. A person reads one call in an hour. Claude can read all of them side by side. |
+> | Habit | A summary is the result. | It goes. A summary is what you write when you can't keep the whole call in your head. |
+> | Limit | Only recorded calls can be read. | It can be lifted. Calls with no transcript go on a "not read" list. |
+> | Law | An open deal has no won or lost yet. | It stays. Only closed deals can test a pattern. |
+>
+> **The one thing in the way today.** Nobody has read all the calls side by side, so the reasons stay invisible.
+>
+> **If it fails, it will be because:**
+>
+> - The patterns are so vague that they fit any deal. → Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest.
+> - Claude saw how the 10 deals ended before it predicted. → The 10 deals are moved out of reach before the work starts.
+> - What decides a deal is not said on the call. → Nothing yet: it is the "for it to work" line.
+>
+> **You said.** All of it: Every call I recorded, and the CRM for won or lost. · Rules: Nothing leaves this folder. No customer is contacted. · Proof: It predicts deals I hide from it.
+>
+> ### The other sizes
+>
+> | Size | By hand | The ask | Checked by | It has failed if |
+> |---|---|---|---|---|
+> | **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
+> | **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+<!-- page:end -->
+
+The seller, the 214 calls and the answers in this example are made up. Yours come from your own material.
+
+**3. A second form.** "Which one do I run?" The size Claude recommends comes first, then the two others, then "Just the prompts" if you would rather paste them in a new chat yourself.
+
+**4. The result.** Claude runs the size you picked. Then a second Claude, which never saw the work, runs the check. When the check is yours to do (a part you hid, a person you named), it tells you what to do. The result is written down as a number: how far it got, what proves it, what stopped it.
+
+<!-- results:start -->
+<!-- results:end -->
 
 ## Why
 
@@ -118,10 +144,11 @@ Two people who build these tools said the same thing in the same week.
 
 [Addy Osmani](https://x.com/addyosmani/status/2128026328871952420), who works on Claude Code, in an essay called "Your Ambition is your Agent's Bottleneck."
 
-So ask for more. And when you do, add two things:
+So ask for more. And when you do, add three things:
 
 1. **A check that isn't the model.** "Do not ask the model to judge itself… I implore you to insist on outside validation," writes [Felix Rieseberg](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) of Anthropic. [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), which tests these models, reports that cheating is "more likely to occur once an agent is pushed to its capability limits". A delusional ask pushes it there on purpose. So the check is written first.
-2. **A way to fall short honestly.** Every prompt ends with: "If you can't get there, show me how far you got and what stopped you."
+2. **The goal, and no steps.** "Give the agent the bigger goal, guardrails, and a clear definition of done. Don't script the steps," writes Osmani. Every prompt says it: "Find the way yourself, and use everything you have."
+3. **A way to fall short honestly.** Every prompt ends with: "If you can't get there, show me how far you got and what stopped you."
 
 Every quote, with its link: [`docs/WHY.md`](docs/WHY.md).
 
@@ -131,11 +158,12 @@ Every step is an old idea about how to think, applied to an ask. None of them is
 
 | Step | What Claude does | Where the idea comes from |
 |---|---|---|
-| **The form** | Asks what it is for, what "all" covers, what is in the way, and what would prove it. | George Pólya, *How to Solve It*: "What is the unknown?", "What are the data?", "What is the condition?" |
+| **The form** | Asks what it is for, what "all" covers, what must stay true, and what would prove it. | George Pólya, *How to Solve It*: "What is the unknown?", "What are the data?", "What is the condition?" |
 | **The whys** | Climbs from your ask to the goal behind it, one "why?" at a time. You pick the line. | Taiichi Ohno's five whys, at Toyota. |
 | **The assumptions** | Sorts what your ask took for granted. A **law** stays. A **limit** can be lifted. A **habit** goes. | René Descartes: accept nothing as true that you don't know to be true. |
-| **The one limit** | Names the single thing holding the result back today. | Eliyahu Goldratt's theory of constraints: every system has at least one. |
+| **The one thing in the way** | Names the single thing holding the result back today. | Eliyahu Goldratt's theory of constraints: every system has at least one. |
 | **The sizes** | Counts each size in hours of work by hand, with the arithmetic. | Enrico Fermi's estimates: a rough number beats no number. |
+| **The way** | Gives the goal and the check, and leaves the method to Claude. | Mission command: say the result and the reason, leave the choice of method. |
 | **The failure line** | Says, before the work, what result would count as a no. | Karl Popper: "It must be possible for an empirical scientific system to be refuted by experience." |
 | **The attack** | Imagines the big ask failed and says why. Then tries to fake its own check. | Gary Klein's premortem. Goodhart's law: "When a measure becomes a target, it ceases to be a good measure". |
 | **The referee** | A second Claude grades the result against the check written before the work. | The held-out test set, from machine learning. |
@@ -145,19 +173,37 @@ And the sentence the whole thing rests on, from Pólya:
 
 > "The more ambitious plan may have more chances of success […] provided it is not based on a mere pretension but on some vision of the things beyond those immediately present."
 
-One call can't tell you why you lose deals. All of them can. The map is there for the second half of that sentence.
+One call can't tell you why you lose deals. All of them can. The page is there for the second half of that sentence.
 
 The full method is one page: 19 ideas, each with its source and what the skill does with it. Where an idea has a known weak side, the page says so. It includes the research that says big goals can backfire, and what the skill does about it. **[Read the method](plugins/delusional/skills/delusional/references/method.md).**
 
 ## The 5 rules of a delusional ask
 
 1. **The goal, not the step.** "Summarize this call" is a step. "Why do I lose deals" is the goal.
-2. **A number that sounds wrong.** Counted, never invented. All 214 calls. All 1,380 invoices of the year.
-3. **Every, not some.** A sample is the small version.
-4. **Done can be counted, and so can failure.** A stranger could say yes or no.
-5. **The check is written before the work, and run by something that isn't Claude.**
+2. **Every, not some.** Counted, never invented: all 214 calls, all 1,380 invoices of the year. A sample is the small version.
+3. **A bar that sounds wrong.** The result at the level of the best there is, as a number: "every page loads in under 1 second", "9 of 10 predictions right". It comes from research or from arithmetic, never from thin air.
+4. **Proof, not opinion.** Done can be counted, and so can failure. The check is written before the work, and run by something that isn't Claude.
+5. **The way is Claude's to find.** The prompt gives the goal and the check, never the steps. And it says: use everything you have.
 
 And one rule that never moves: **Claude can't do more than it could before.** Anything that sends, publishes, pays, deletes or overwrites stays a draft until you say yes. That line is in every prompt.
+
+Every prompt has the same 7 parts:
+
+```text
+<the ask>
+
+Done means: <what done looks like, counted>
+
+The check is <what or who checks>, never your opinion or mine: <how>
+
+It has failed if: <the result that would be a no>
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+
+Whatever you do: <your rules>. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 ## The 7 checks
 
@@ -175,33 +221,23 @@ Good and bad examples of each, and the ways an AI fakes them: [`checks.md`](plug
 
 ## What happens when you type /delusional
 
-```text
-your small ask
-  └─► a count of what you own
-        └─► the form: goal, material, limit, proof
-              └─► the whys, the assumptions, the one limit
-                    └─► how the best do it
-                          └─► 3 sizes, biggest first, each with its check and its failure line
-                                └─► the attack: how it fails, how it gets faked
-                                      └─► a script sends back what is weak or was skipped
-                                            └─► the map, and you pick a size
-                                                  └─► Claude runs it
-                                                        └─► a second Claude runs the check
-                                                              └─► your log: how far it got
-```
+What you see is in bold. The rest happens between, and you never have to read it.
 
-1. **The count.** Claude counts what it can reach: your files, your mail, your CRM, your meeting notes. It doesn't read them yet.
-2. **The form.** 4 questions, every time: goal, material, limit, proof. Claude offers 2 to 4 guesses for each. For the goal, it drafts the whys first, and its guesses are lines of that draft. You click, or you type your own.
-3. **The whys.** It writes the ladder again through the goal you picked, from your ask up, and one line past it.
-4. **The assumptions.** At least 3 things your ask took for granted, each one a law, a limit or a habit, each with its evidence.
-5. **The one limit.** One sentence: what holds the result back today.
-6. **The research.** It looks up how people who do this for a living do it, what a great result looks like as a number, and how they check it. With a link for each. It uses two search tools, Exa and Apify, if you have them, and Claude's own web search if you don't.
-7. **Three sizes.** Delusional first, then 100x, then 10x. Three different asks, each with its hours by hand, its check and its failure line.
-8. **The attack.** It imagines the biggest one failed and writes why. Then it tries to pass each check without doing the work, and tightens the check until that fails.
-9. **The script.** A small script ("the engine" in the other pages) reads the file and sends it back if a step was skipped: a form answer missing, fewer than 3 whys, no habit found, a size with no arithmetic, no failure line, a check that is Claude or a feeling. Claude has to fix it before you see anything. The script needs Node 18. Without it, a second Claude does that check by hand, and tells you so.
-10. **The map, and your pick.** Nothing runs before it.
-11. **The second Claude.** When the work stops, a Claude that never saw it runs the check as written.
-12. **The log.** One line per ask in your own private folder: the date, the size, how far it got, the proof, what stopped it.
+| | What Claude does |
+|---|---|
+| 1 | **Counts** what it can reach: your files, your mail, your CRM, your meeting notes. It counts files and rows. It doesn't read how things ended, so that a part can still be hidden from it later. |
+| 2 | **Guesses the goal**: asks "why?" of your ask, 3 to 5 times. |
+| 3 | **Shows the form.** Goal, all of it, rules, proof. Its guesses are the options. |
+| 4 | **Takes your ask apart.** What it took for granted, each one a law (it stays), a limit (it can be lifted) or a habit (it goes). The one thing in the way today. And research: how the best do this job, what a great result looks like as a number, and how they check it, with a link for each. |
+| 5 | **Writes three sizes, biggest first.** Delusional: every habit and every liftable limit gone. 100x: every habit gone. 10x: the first habit gone. Each with its hours by hand, its check and its failure line. |
+| 6 | **Attacks it.** It imagines the biggest one failed and writes why. Then it tries to pass each check without doing the work, and tightens the check until that fails. |
+| 7 | **Runs a script on its own work**, then **shows the page.** The script ("the engine" in the other pages) sends the file back when a step was skipped: a form answer missing, fewer than 3 whys, no habit found, a size with no arithmetic, no failure line, a check that is Claude or a feeling. |
+| 8 | **Shows the second form.** Nothing runs before your pick. |
+| 9 | **Runs it**, with everything it has: more agents, code, all of the material. |
+| 10 | **Hands the result to a second Claude** that never saw the work. It runs the check as written. |
+| 11 | **Writes it down.** One line per ask in your own private folder: the date, the size, how far it got, the proof, what stopped it. |
+
+The script needs Node 18, a free program many computers don't have. Without it the skill works the same: Claude checks its own file against [the same list](plugins/delusional/skills/delusional/references/file.md) by hand, and tells you so.
 
 More detail: [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md).
 
@@ -236,7 +272,7 @@ The next time you open Claude Code, Claude answers what you asked. When your ask
 | What's new with [COMPANY]? | Walk into the meeting knowing what they know. |
 | Summarize this quarter's numbers. | Decide what to do next quarter. |
 
-All 8 maps and all 24 prompts, each with a link that opens Claude Code with it typed in: [`EXAMPLES.md`](EXAMPLES.md).
+All 8 pages and all 24 prompts, each with a link that opens Claude Code with it typed in: [`EXAMPLES.md`](EXAMPLES.md).
 
 ## What is yours
 
@@ -246,7 +282,7 @@ Setup creates a folder called `my-delusional` in your home folder, and offers to
 |---|---|
 | `me.md` | Your job, what you sell, the 5 tasks you give Claude most, the best people in your field. Claude reads it before every ask. |
 | `asks.md` | Every ask you ran, and how far each one got. |
-| `cards/` | The map and the three versions of each ask. |
+| `cards/` | The thinking and the three sizes of each ask. |
 
 There is no server, no account and no tracking. The script is [one file](plugins/delusional/skills/delusional/scripts/delusional.mjs) with nothing else to install, and it sends nothing anywhere. The research step searches the web with your ask and a few words about your job.
 
@@ -258,7 +294,7 @@ Add one line at the end of any prompt, in Claude Code or in the Claude app:
 Before you start, make this ask delusional with github.com/rubenhassid1/delusional
 ```
 
-Claude reads the instructions from this page and follows them. You get the 4 questions, the map, the three sizes and their checks. You don't get the script, the floor or the mode.
+Claude reads the instructions from this page and follows them. You get the 4 questions, the page, the three sizes and their checks. You don't get the script, the floor or the mode.
 
 ## What it doesn't do
 
@@ -279,7 +315,7 @@ Claude reads the instructions from this page and follows them. You get the 4 que
 npm run check
 ```
 
-It rebuilds `EXAMPLES.md` and runs the tests. Nothing to install.
+It rebuilds `EXAMPLES.md`, the example page and `dist/delusional.zip`, and runs the tests. Nothing to install.
 
 ## License
 

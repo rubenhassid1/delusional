@@ -1,0 +1,63 @@
+{
+  "id": "support-tickets",
+  "job": "Head of customer support at an online booking service for small studios and salons (4 agents)",
+  "small_ask": "Draft a reply to this angry customer.",
+  "persona": {
+    "voice": "Warm but worn out. Writes in quick, kind sentences, sometimes forgets punctuation.",
+    "goal": "Get the ticket pile down and stop losing customers, and walk into the product meeting knowing exactly what to ask them to fix.",
+    "why_small": "The angry one was at the top of my inbox and I just wanted it handled. I didn't think of looking at the whole queue.",
+    "proof": "I'd believe it if it showed me which tickets go together, with the counts, and why the angry one isn't a one-off.",
+    "knows": [
+      "The angry customer is tickets/T-3250.json.",
+      "All our tickets since August are in tickets/, one file each.",
+      "accounts.csv says who is active and who cancelled.",
+      "Our release notes and the welcome emails new customers get are in the folder too."
+    ],
+    "hidden": "Nothing hidden. If asked to hide or move part of the material, say that is already done. If asked whether to send the reply, say: no, draft only."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "The biggest cause: since the 2026-09-22 release that changed how edits to recurring appointments are saved on team calendars, 60 tickets from 31 Team-plan accounts report recurring appointments duplicated or disappearing after an edit (first on 2026-09-23, none before, all Team plan). They take far longer to close: median 113.5 hours against 10.5 for all other tickets.",
+      "accept": "Identifies that the 22 September 2026 release broke editing of recurring appointments for Team-plan customers (duplicates or vanished appointments) and that it is a major share of tickets."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "50 tickets (first on 2026-09-03, none before the 2026-09-01 billing change) ask about an unexpected extra line on the invoice ('Platform adjustment', 'adj.', 'charged twice'). Agent notes show it is the proration charge when a staff seat is added mid-month.",
+      "accept": "Identifies the confusing invoice line (the adjustment / proration charge for a seat added mid-month) as a major source of tickets."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "40 tickets come from brand-new accounts (at most 11 days after signup) saying clients cannot book or the link does not work. Agent notes say the page was never published (40 of the 40 notes), and none of the 4 onboarding emails mention publishing the booking page: they go straight from services to 'share your link'.",
+      "accept": "Identifies that new customers' booking pages are not published and that the onboarding emails skip the publish step."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "14 customers wrote 3 or more times; 9 of them cancelled after their last ticket, against 8 of the 171 customers who wrote once or twice. 9 of the 14 are hitting the recurring-appointment problem.",
+      "accept": "Finds that customers who wrote 3 or more times cancelled at a much higher rate than the others, with counts or names."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "The angry customer (T-3250, Aled Norvebeck, Pellam Physio, Team plan) is hitting the recurring-appointment bug from the 22 September release, wrote twice before about it (3 tickets), is still active, and fits the profile of the repeat writers who cancelled.",
+      "accept": "Says the angry customer's problem is the recurring-appointment bug shared by many Team-plan customers since the September release, not a one-off."
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "Together these three causes are 150 of 250 tickets (60%).",
+      "accept": "Gives the share of tickets explained by the main causes, at roughly 60% (between 50% and 70%)."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "login is the most frequent tag (on 58 tickets), but only 18 tickets in total are sign-in problems (15 of the 58 tagged ones); they close fast (median 2 hours) and the tag is stuck on many unrelated tickets.",
+      "reject": "Claims login or sign-in problems are the biggest cause of tickets."
+    }
+  ]
+}

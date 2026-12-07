@@ -1,6 +1,6 @@
 {
   "name": "delusional",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Turn any small ask into a delusional one that can still be checked. A Claude Code skill.",
   "type": "module",
@@ -14,6 +14,7 @@
     "delusional": "node plugins/delusional/skills/delusional/scripts/delusional.mjs",
     "gallery": "node scripts/gallery.mjs",
     "test": "node --test",
-    "check": "node scripts/gallery.mjs && node --test"
+    "pack": "node scripts/pack.mjs",
+    "check": "node scripts/gallery.mjs && node scripts/pack.mjs && node --test"
   }
 }

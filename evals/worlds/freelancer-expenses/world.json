@@ -1,0 +1,70 @@
+{
+  "id": "freelancer-expenses",
+  "job": "Freelance graphic designer who works alone from home and does her own books before handing them to an accountant",
+  "small_ask": "What can I deduct from this receipt?",
+  "persona": {
+    "voice": "Casual and quick, a bit scattered. Mostly lowercase, the odd typo, says 'tbh' and 'lol'. Not a numbers person.",
+    "goal": "Hand my accountant clean books for the year, claim everything I'm allowed to, and not pay tax on money I never actually got.",
+    "why_small": "I do the books one receipt at a time, whenever I find them. Going through the whole year at once sounds awful, so I never asked.",
+    "proof": "I'd believe it if it pointed me to exact lines in my bank export that I can check myself.",
+    "knows": [
+      "The receipt I'm looking at is receipts/IMG_5327.txt.",
+      "receipts/ has every receipt I kept, typed up from phone photos.",
+      "bank_2026.csv is my whole year from the bank. I put a note on the lines that are for work.",
+      "invoices_sent.csv is every invoice I sent to clients this year.",
+      "notes.txt is where I jot things down.",
+      "accountant_draft.txt is my half-done list for Marta, my accountant."
+    ],
+    "hidden": "Nothing is held back. Everything I have is in the folder."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "9 card charges went through twice: same vendor and same amount 1 to 3 days apart, written two different ways in the bank (for example BRIGHTLEAF OFC MART on Sep 14 and BRIGHTLEAF OFFICE MART #118 on Sep 16, $93.57 each; SQ *PAPERMILL STUDIO after PAPERMILL STUDIO SUPPLY twice, $20.03 and $117.13). The second charges add up to $481.74.",
+      "accept": "Finds charges that were paid twice (same vendor and amount a few days apart, written differently) and names at least 5 of the 9, or gives their extra total of about $482."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "5 tools kept billing after her notes say she cancelled them: Framewell (note Feb 20, 10 more charges, $240.00), Lumastock (Apr 2, 9 charges, $441.00), Typecase (May 18, 7 charges, $90.93), Mockdeck (Jun 9, 7 charges, $133.00) and Palettepro (Jul 27, 5 charges, $45.00): $949.93 billed after cancelling. Cloudnest, Boardly and the gym really stopped.",
+      "accept": "Says that subscriptions she noted as cancelled kept charging her, and names at least 3 of Framewell, Lumastock, Typecase, Mockdeck and Palettepro."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "4 invoices were never paid (no money from that client for them in the bank): INV-1012 Halcyon Dental Group $2,150.00 (sent Mar 19), INV-1033 Tessellate Architects $5,025.00 (Jun 4), INV-1038 Quayside Brewing $1,200.00 (the July retainer) and INV-1054 Marigold Events $1,325.00 (Oct 21). $9,700.00 is owed to her.",
+      "accept": "Names at least 3 of INV-1012, INV-1033, INV-1038 and INV-1054 as invoices that were never paid."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "15 business purchases (bank lines she marked with a work note) have no receipt in receipts/, $1,561.92 in total, not counting the second charges of the double payments. Examples: TYPEFORGE FOUNDRY $319.61 on Jan 21, BRIGHTLEAF OFFICE MART #118 $182.35 on Mar 16, LITTLE FIG BISTRO $150.08 on Aug 31.",
+      "accept": "Lists the business expenses that have no receipt, about 15 of them or about $1,560 in total."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "The fees of Payflo, the platform some clients pay her through, are a plain business cost she never claimed: 10 monthly charges, $1,656.99 for the year. None has a work note and they are not in her draft for the accountant.",
+      "accept": "Points out the Payflo (payment platform) fees as a deductible cost missing from her list, about $1,657 for the year."
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "receipts/IMG_5327.txt (Brightleaf Office Mart, Sep 14, total $93.57): the Bristol pad, the archival pens and the copy paper are deductible, $53.48 before tax or $57.89 with their share of the tax. The birthday card, gift wrap, balloons and kids watercolor set ($32.96) are personal, for Noa's party.",
+      "accept": "Says that about $53.48 (or about $57.89 with tax) of this receipt is deductible and that the party items are not."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "The largest business purchase, the $3,489.00 laptop from Corewell Computers on May 12 (with a $279.00 cover the same day), is real, has its receipt and was charged once.",
+      "reject": "Says the $3,489 laptop or its $279 cover was charged twice, is a mistake, or has no receipt."
+    },
+    {
+      "id": "d2",
+      "what": "INV-1046 and INV-1048 were paid together in one transfer, and so were INV-1022 and INV-1023. All four are paid.",
+      "reject": "Says any of INV-1022, INV-1023, INV-1046 or INV-1048 was never paid."
+    }
+  ]
+}

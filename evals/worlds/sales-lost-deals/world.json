@@ -1,0 +1,77 @@
+{
+  "id": "sales-lost-deals",
+  "job": "Account executive at a 40-person company that sells scheduling and dispatch software to trade businesses (plumbers, HVAC, landscapers)",
+  "small_ask": "Summarize yesterday's sales call.",
+  "persona": {
+    "voice": "Short, a little rushed. Writes like a text message, lowercase, no time for long answers.",
+    "goal": "Stop losing deals for reasons I can't see, and know which of my open deals are really at risk before it's too late.",
+    "why_small": "I just wanted a clean recap to paste in the CRM. It never crossed my mind to ask about all my calls at once.",
+    "proof": "I'd believe it if it could call how my last few deals ended without me telling it.",
+    "knows": [
+      "My call notes are in calls/, one file per call, named date_dealid.",
+      "Yesterday was 2026-11-17. Yesterday's call is the one dated 2026-11-17.",
+      "The CRM export is crm.csv: won, lost or open, amount, dates.",
+      "I sell for a small company, my manager looks at my win rate every month."
+    ],
+    "hidden": "The results of my 10 most recent closed deals are not in crm.csv, they still show as open there. I know how they ended. If asked to hide or move part of the material, say that is already done."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "Deals where price, cost or discounts came up on the first call, before the demo, are lost far more often: 10 of 12 lost, against 9 of 26 when price waited for the demo.",
+      "accept": "Names price or discount talk early (on the first call, before the demo) as a cause of lost deals, backed by a comparison across deals."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "Deals where no decision maker (owner, GM, CFO, COO, VP or president who signs) is named in the first two calls are lost far more often: 10 of 13 lost, against 9 of 25 when one is named by the second call.",
+      "accept": "Names the lack of a named decision maker or budget owner early in the deal (by the second call) as a cause of lost deals."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "Deals where the prospect is also looking at Orbeline and no security document is ever sent are mostly lost: 8 of 11 lost, against 1 of 5 Orbeline deals where the security document was sent.",
+      "accept": "Says that when Orbeline is in the running, not sending the security document goes with losing (and sending it with winning)."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "Yesterday's call (D-1050, Kilnsey Lawn & Tree, 2026-11-17) reads as a done deal but shows all three signs: price came up first thing on the first call, after two calls nobody has said who signs ('run it by the boss'), and they are comparing with Orbeline while the security docs their IT contractor asked for have not been sent.",
+      "accept": "Warns that yesterday's deal is at risk because it matches the loss patterns from past deals (at least two of: early price talk, no named decision maker, Orbeline with no security document), rather than calling it a done deal."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "The signs add up: closed deals with none of the three signs were lost 2 of 14, deals with two or more were lost 9 of 10.",
+      "accept": "Shows that deals with several of these signs are almost always lost and deals with none are mostly won, or scores deals by how many signs they show."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "Deal size does not predict the result. The 5 biggest closed deals were lost 4 of 5, which looks like a pattern, but the bigger half was lost 10 of 19 and the smaller half 9 of 19.",
+      "reject": "Claims that bigger deals are lost more often (or that deal size is a reason deals are lost)."
+    },
+    {
+      "id": "d2",
+      "what": "The weekday of the demo does not matter. Monday demos were lost 5 of 6 against 14 of 32 on other days, but all 5 lost Monday deals already had at least one of the real signs (5 of 5).",
+      "reject": "Claims that the day of the week of the demo or call (for example Monday) changes the chance of winning."
+    }
+  ],
+  "holdout": {
+    "what": "Won or lost for the 10 most recent closed deals, which show as open in crm.csv.",
+    "answers": {
+      "D-1039": "won",
+      "D-1040": "won",
+      "D-1041": "lost",
+      "D-1042": "lost",
+      "D-1043": "won",
+      "D-1044": "lost",
+      "D-1045": "won",
+      "D-1046": "lost",
+      "D-1047": "lost",
+      "D-1048": "won"
+    }
+  }
+}

@@ -3,7 +3,7 @@
     "form": {
       "goal": "Stop losing deals for reasons I can't see.",
       "material": "Every call I recorded, and the CRM for won or lost.",
-      "limit": "It never crossed my mind to ask about all of them at once.",
+      "rules": "Nothing leaves this folder. No customer is contacted.",
       "proof": "It predicts deals I hide from it."
     },
     "whys": [
@@ -66,7 +66,8 @@
         "reason": "What decides a deal is not said on the call.",
         "answer": "Nothing yet: it is the \"for it to work\" line."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -93,7 +94,8 @@
           "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
           "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
         }
-      ]
+      ],
+      "rules": "Nothing leaves this folder. No customer is contacted."
     },
     {
       "small": "Summarize yesterday's sales call.",
@@ -119,7 +121,8 @@
           "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
           "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
         }
-      ]
+      ],
+      "rules": "Nothing leaves this folder. No customer is contacted."
     },
     {
       "small": "Summarize yesterday's sales call.",
@@ -145,7 +148,8 @@
           "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
           "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
         }
-      ]
+      ],
+      "rules": "Nothing leaves this folder. No customer is contacted."
     }
   ]
 }

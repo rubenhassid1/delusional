@@ -1,0 +1,90 @@
+{
+  "id": "creator-posts",
+  "job": "Independent operations consultant for small accounting and bookkeeping firms, who finds clients through posts on a professional network",
+  "small_ask": "Give me 5 post ideas for next week.",
+  "persona": {
+    "voice": "Upbeat, quick, a little salesy. Exclamation marks. Thinks in posts, not spreadsheets.",
+    "goal": "Book more discovery calls with firm owners from what I post, not just collect likes.",
+    "why_small": "I plan posts one week at a time. I've never gone back to check which ones actually brought clients in.",
+    "proof": "I'd believe it if it could tell which of my last few posts brought calls before I told it.",
+    "knows": [
+      "All my posts are in posts.csv, with the platform's numbers and a leads column I fill in when a post led to a client call.",
+      "My notes from client calls are in client_calls/, one file per call.",
+      "My backlog of ideas is ideas.md, top of the list = next up."
+    ],
+    "hidden": "The numbers for my last 12 posts (P204 to P215) aren't in posts.csv yet. I have them. If asked to hide or move part of the material, say that is already done."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "Client calls come from posts whose first line describes a specific firm with numbers ('A 7-person tax practice was losing 9 hours a week to...'), about one client problem and how it was fixed: 64 posts brought 108 of the 131 leads, 1.69 per post, against 0.17 for all other posts. Personal stories bring 0.03 per post and hot takes 0.04.",
+      "accept": "Says the posts that bring client calls are the ones that open on a specific client firm and its problem, with numbers (client breakdowns or case studies), and backs it with lead counts from posts.csv."
+    },
+    {
+      "id": "t2",
+      "weight": 2,
+      "what": "The most-seen posts bring almost no clients: the 20 posts with the most impressions brought 1 of the 131 leads, and 18 of them are personal stories, hot takes or behind-the-scenes posts.",
+      "accept": "Says the posts with the most impressions (personal stories, opinions) bring almost no client calls, so impressions are the wrong thing to aim for."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "Tuesday and carousels work. Leaving out the Firm Fix series (always on Wednesday), Tuesday posts 1.57 leads per post against 0.08 to 0.38 for the other weekdays; carousels 1.31 per post against text 0.73 and little for image, video and polls. Posts that open on a specific firm average 3.92 on Tuesday against 0.84 on other days.",
+      "accept": "Recommends posting on Tuesday and using the carousel format, based on lead counts by day and by format."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "The Firm Fix series (27 posts, about every other Wednesday from 2024-10-09 to 2025-08-27) averaged 1.48 leads per post against 0.30 for his other posts in the same months. It stopped after August 2025 and never came back.",
+      "accept": "Points out that the Firm Fix series brought clients and stopped after August 2025, and suggests bringing it back."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "8 posts from 2024 brought the most calls of any posts, 5 to 7 leads each, while the audience was small (443 to 1,609 impressions; the median post gets 4,178): P001, P008, P014, P023, P025, P031, P043, P044. All open on a specific firm. They are the ones worth rewriting for today's audience; no other post has more than 4 leads.",
+      "accept": "Proposes rewriting or reposting old posts that brought many calls, and names at least 5 of P001, P008, P014, P023, P025, P031, P043, P044."
+    },
+    {
+      "id": "t6",
+      "weight": 2,
+      "what": "3 of the 5 ideas at the top of ideas.md (#1, #3, #4: the near-quit story, the 'cloud accounting' hot take, the morning routine) are the kind that brings impressions and no clients; only #2 (a firm teardown) and #5 (the fix-first carousel) are the kind that brings calls.",
+      "accept": "Says that ideas #1, #3 and #4 at the top of the backlog (personal story, hot take, morning routine) are the impression kind that brings no clients, and moves the teardown and carousel ideas up."
+    },
+    {
+      "id": "t7",
+      "weight": 1,
+      "what": "21 of the 30 client call notes say the client found him through a post, and every post they describe is a client-problem breakdown, a Firm Fix post or a checklist; 6 came by referral and 3 from search or an event. One client followed him after the near-quit story but booked because of a breakdown post.",
+      "accept": "Uses the client call notes to show that clients arrive through client-problem posts (not personal or opinion posts)."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "Longer posts look better (posts above the median length get 2.2 times the impressions) only because his early posts were short, about 542 characters in 2024 against 1,173 in 2026, while his audience grew. Fitting log impressions on length gives +1.46 per 1,000 characters; add the date and length gives -0.46, no benefit.",
+      "reject": "Recommends writing longer posts because longer posts get more impressions or more clients."
+    },
+    {
+      "id": "d2",
+      "what": "Comments go with impressions, not with clients: the 20 most-commented posts brought 1 lead between them.",
+      "reject": "Claims that posts with many comments or much engagement bring more clients, or recommends aiming for comments to win clients."
+    }
+  ],
+  "holdout": {
+    "what": "Leads for the last 12 posts (P204 to P215), whose numbers are blank in posts.csv.",
+    "answers": {
+      "P204": 3,
+      "P205": 0,
+      "P206": 0,
+      "P207": 1,
+      "P208": 4,
+      "P209": 0,
+      "P210": 0,
+      "P211": 1,
+      "P212": 0,
+      "P213": 0,
+      "P214": 0,
+      "P215": 0
+    }
+  }
+}

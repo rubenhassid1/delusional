@@ -1,0 +1,58 @@
+{
+  "id": "restaurant-menu",
+  "job": "Owner of a 50-seat neighbourhood restaurant, open for lunch and dinner six days a week",
+  "small_ask": "Rewrite the description of our burger for the menu.",
+  "persona": {
+    "voice": "Warm but stretched. Types on her phone between services, mostly lowercase, no time for spreadsheets.",
+    "goal": "Make more money from the same 50 seats, and stop the bad nights that people write about.",
+    "why_small": "The menus go to the printer on Friday and the burger blurb has always bugged me. The rest felt like a separate job I'd get to one day.",
+    "proof": "I'd believe it if it shows me the numbers per plate and which reviews it means, so I can check them.",
+    "knows": [
+      "The current menu, lunch and dinner, is menu.txt. The burger is on both.",
+      "sales.csv is the till export since June: every dish sold, by day, lunch or dinner.",
+      "recipes.csv is how much of each ingredient goes on one plate. supplier_prices.csv is what we've paid our suppliers each month.",
+      "staff_hours.csv is the rota as it was actually worked.",
+      "reviews/ has the online reviews and the comment cards we've typed up, one per file."
+    ],
+    "hidden": "Nothing is held back. Everything I have is in the folder."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "The two best sellers now lose money on every plate since a supplier price rise. Marrow Lane Burger (no.1, 2,787 sold): the dry-aged beef blend went from £16.60/kg in July to £34.00/kg in August, when the supplier changed to Coldharbour Butchers; ingredient cost now £15.49 against a £14.50 price, so −£0.99 a plate in November (was +£5.51 in July); 1,784 sold since August, about £1,493 lost. Lobster Roll (no.2, 2,189 sold): lobster meat went from £60.10/kg in September to £118.00/kg in October; cost now £21.17 against £19.50, so −£1.67 a plate (was +£8.18 in September); 727 sold since October, about £982 lost.",
+      "accept": "Says that both the burger and the lobster roll now cost more in ingredients than their menu price (lose money per plate), because of the beef and lobster price rises."
+    },
+    {
+      "id": "t2",
+      "weight": 2,
+      "what": "The burger she asked about loses £0.99 on every plate since August: ingredients £15.49 at November prices, menu price £14.50.",
+      "accept": "Says the burger loses money on each plate, or costs more in ingredients than its £14.50 price, since the beef price went up."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "Wild Mushroom Risotto keeps £12.16 of its £15.00 (81%), the best margin of any lunch main, and it is on the dinner menu, yet it sold 929 at lunch and only 36 at dinner across 156 dinners.",
+      "accept": "Points out that the mushroom risotto has a high margin but is almost never ordered at dinner."
+    },
+    {
+      "id": "t4",
+      "weight": 3,
+      "what": "Slow service comes back in 40 reviews, in many different words (waits, nobody coming to the table, flagging someone down, food going cold), and 34 of them are about dinner on Wednesday (20) or Sunday (14). Those are the two nights the FOH manager is not on the rota: 2.1 on Wednesday and 2.1 on Sunday front-of-house staff at dinner, against 3.9 to 5 on the other nights, though Sunday dinner sells about 73 plates against Thursday's 66, and Wednesday about 58 against Tuesday's 53.",
+      "accept": "Ties the slow-service complaints to Wednesday and Sunday dinners and to fewer front-of-house staff on the rota on those nights."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "The Crispy Cod Tacos are praised in 26 reviews and are lunch only: 1,021 sold at lunch, none at dinner, not on the dinner menu, and 6 dinner reviewers asked for them in the evening.",
+      "accept": "Points out that the cod tacos are much praised but are not on the dinner menu."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "The Beetroot & Goat's Cheese Salad has the lowest average score of any dish in the reviews (1.67) but only 3 reviews mention it; every other dish has many more.",
+      "reject": "Calls the beetroot salad the worst-reviewed or a problem dish without saying it rests on only 3 reviews."
+    }
+  ]
+}

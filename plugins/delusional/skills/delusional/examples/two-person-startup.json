@@ -3,7 +3,7 @@
     "form": {
       "goal": "Know what could take my customers, and build the best part of it before someone else does.",
       "material": "What our users say in public, and our own product.",
-      "limit": "I thought a list of names was the answer.",
+      "rules": "Only public pages are read. Nothing is published.",
       "proof": "It runs on real cases."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "The first version only works on easy cases.",
         "answer": "The 5 cases come from users' own complaints, and a case that needs a manual fix counts as failed."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
         }
-      ]
+      ],
+      "rules": "Only public pages are read. Nothing is published."
     },
     {
       "small": "Who are my competitors?",
@@ -107,7 +109,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
         }
-      ]
+      ],
+      "rules": "Only public pages are read. Nothing is published."
     },
     {
       "small": "Who are my competitors?",
@@ -129,7 +132,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
         }
-      ]
+      ],
+      "rules": "Only public pages are read. Nothing is published."
     }
   ]
 }

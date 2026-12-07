@@ -5,7 +5,7 @@ You are doing the research for one ask. You were given a small ask, the goal beh
 ## Find three things
 
 1. **A method.** How do the best people in this field get this result? Look for someone who shows their work: a write-up, a repo, a talk, a thread with the prompt or the process in it.
-2. **A bar.** What does great look like, as a number? "Top teams answer in 4 minutes." "A good win/loss review covers every closed deal of the quarter."
+2. **A bar.** What is the best result anyone has shown for this, as a number? "Top teams answer in 4 minutes." "A good win/loss review covers every closed deal of the quarter." The ask will aim at that number, so it has to come from a page, never from you.
 3. **A check.** How do they know it worked? An audit, a benchmark, a holdout, a second person.
 
 ## Tools, in this order

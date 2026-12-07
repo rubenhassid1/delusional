@@ -3,7 +3,7 @@
     "form": {
       "goal": "Meetings with companies like my best customers.",
       "material": "My customer list, the emails I already sent, and the public web.",
-      "limit": "Researching one company takes me 20 minutes.",
+      "rules": "Nobody is contacted. Every email stays a draft.",
       "proof": "It finds customers I hid from it."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "The ranking only copies how my customers look on paper.",
         "answer": "10 customers are hidden, and the list has to put them in its top 200."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://github.com/anthropics/knowledge-work-plugins",
           "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
         }
-      ]
+      ],
+      "rules": "Nobody is contacted. Every email stays a draft."
     },
     {
       "small": "Find me 10 leads.",
@@ -107,7 +109,8 @@
           "url": "https://github.com/anthropics/knowledge-work-plugins",
           "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
         }
-      ]
+      ],
+      "rules": "Nobody is contacted. Every email stays a draft."
     },
     {
       "small": "Find me 10 leads.",
@@ -129,7 +132,8 @@
           "url": "https://github.com/anthropics/knowledge-work-plugins",
           "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
         }
-      ]
+      ],
+      "rules": "Nobody is contacted. Every email stays a draft."
     }
   ]
 }

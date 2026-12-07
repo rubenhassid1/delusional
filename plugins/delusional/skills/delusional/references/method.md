@@ -2,32 +2,110 @@
 
 A small ask is rarely a decision. It is a habit: you ask for what a person could do in an hour, because for your whole working life that was all you could ask for.
 
-This page is how Delusional takes a small ask apart and builds a bigger one that can still be checked. There are 5 parts and 19 ideas. For each idea: where it comes from and what the skill does with it. When an idea has a known weak side, the page says where it stops working.
+This page is how Delusional takes a small ask apart and builds a bigger one that can still be checked. There are 6 parts and 27 ideas. Ideas 1 to 19 came first. Ideas 20 to 27 were added later and sit in the part they belong to, so the numbers jump. For each idea: where it comes from and what the skill does with it. When an idea has a known weak side, the page says where it stops working.
 
 Nothing here is new. The oldest idea on this page is from 1637. What is new is who reads the ask: an AI model that can take on work a person would need weeks for. So the old rules about which problem to pick now apply to what you type every day.
 
-**About the quotes.** Every quoted line was read on the page linked next to it. Most links go to Wikipedia, which gives the original work for each quote. Where the wording comes from Wikipedia and the original was not opened, the line says "as quoted on Wikipedia".
+**About the quotes.** Every quoted line was read on the page linked next to it. Most links go to Wikipedia, which gives the original work for each quote. Where the wording comes from Wikipedia and the original was not opened, the line says "as quoted on Wikipedia". Where the line is Wikipedia's own summary of a work, and not the author's words, the page says that too.
 
 ## The whole run on one page
 
-"The engine" on this page is the small script that reads the file Claude wrote and sends it back when a step was skipped. A "card" is one size of the ask, with its check.
+"The engine" on this page is the small script that reads the file Claude wrote and sends it back when a step was skipped. A "card" is one size of the ask, with its check. "The page" is what you see after the form: the ask to make instead, in full, then why it is the ask, then the two other sizes.
 
 | # | Step | The question it answers | Idea behind it | The engine refuses the file when |
 |---|---|---|---|---|
-| 1 | The count | What is there to work with? | Fermi | (nothing: it only counts) |
-| 2 | The form | What is it for, what is "all", what is in the way, what would prove it? | Pólya, Platt | an answer is missing, or the goal is not the one on the cards |
-| 3 | The whys | What is the ask a step toward? | Five whys, the XY problem | fewer than 3 lines, or the goal is not one of them |
-| 4 | The assumptions | What did the small ask take for granted? | Descartes | fewer than 3, one with no evidence, or no habit among them |
-| 5 | The one limit | What is holding the result back today? | Goldratt | it is missing |
-| 6 | The research | How do the best do this job, and how do they check it? | (the people who do it for a living) | (nothing: it adds a note when there is no source) |
-| 7 | Three sizes | How much work is each size by hand, and what does failure look like? | Fermi, Powers of Ten, Popper, Locke and Latham | a size has no hours or no arithmetic, is no bigger than the one before, or a card has no number, no "every", no check outside Claude, no failure line |
-| 8 | The attack | How would it fail, and how would it be faked? | Klein, Goodhart | fewer than 2 reasons, or a reason with no answer |
-| 9 | The script | Was a step skipped? | Preregistration | any line above |
-| 10 | The map, and your pick | Which size? | (yours) | (nothing runs without your yes) |
-| 11 | The second Claude | How far did it get? | The hidden part, Rieseberg | the proof is a feeling |
-| 12 | The log | Was the size right for you? | Box | (it moves your floor) |
+| 0 | Read the memory | What size have your asks reached so far? | Box | (nothing: it reads your floor) |
+| 1 | Count what there is | What is there to work with? | Fermi | (nothing: it only counts) |
+| 2 | Guess the goal | What is the ask a step toward? | Five whys, the XY problem | fewer than 3 lines, or the goal is not one of them |
+| 3 | The form | What is it for, what does "all of it" cover, what must stay true, what would prove it? | Pólya, Platt, least effort | an answer is missing ("none" is an answer to Rules), or the goal is not the one on the cards |
+| 4 | Take the small ask apart | What did it take for granted, what is in the way, and how do the best do this job? | Descartes, Einstellung, Goldratt | fewer than 3 assumptions, one with no evidence, no habit among them, or no one thing in the way (a card with no source only gets a note) |
+| 5 | Write the three sizes, biggest first | How much work is each size by hand, and what does failure look like? | Fermi, Powers of Ten, anchoring, Popper, Locke and Latham, Doerr | a size has no hours or no arithmetic, is no bigger than the one before, or a card has no number, no "every", no check outside Claude, no failure line |
+| 6 | Attack it | How would it fail, how would it be faked, and which size would Claude run? | Klein, Goodhart, reward hacking, Hirschman | fewer than 2 reasons, a reason with no answer, or no `pick` |
+| 7 | Check, then show the page | Was a step skipped? | Preregistration, the Texas sharpshooter | any line above |
+| 8 | The second form | Which one do I run? | (yours) | (nothing runs without your yes) |
+| 9 | Run it | Can it get there, by a way of its own? | Mission-type tactics | (it prints the prompt, always in the same 7 parts) |
+| 10 | Let someone else grade it | How far did it get? | The hidden part, Rieseberg | (the log refuses a proof that is a feeling) |
+| 11 | Write it down | Was the size right for you? | Box, Doerr | (it moves your floor) |
 
-Claude drafts the whys before the form, to have guesses to offer. It writes them down for good after you pick the goal.
+Claude guesses the whys before the form, to have options to offer. They are written down for good after you pick the goal.
+
+---
+
+## Part 0. Why the ask is small
+
+The first line of this page says a small ask is a habit. These four ideas are about where the habit comes from. Each one shaped a part of the skill.
+
+### 20. Once burned
+
+Automation bias is the name for how people trust, or stop trusting, an automated tool. Wikipedia sums up two papers, Parasuraman and Riley (1997) and Parasuraman and Manzey (2010), this way:
+
+> "It has been shown that automation failure is followed by a drop in operator trust, which in turn is succeeded by a slow recovery of trust. The decline in trust after an initial automation failure has been described as the first-failure effect."
+
+The same page calls one result disuse, when
+
+> "the user does not properly utilize the automation either by turning it off or ignoring it."
+
+([Wikipedia, Automation bias](https://en.wikipedia.org/wiki/Automation_bias). Both lines are Wikipedia's summary, not the authors' words.)
+
+**What the skill does.** Someone who was let down by an older model keeps asking today's model for the small thing. The skill puts the big version in front of them, with a check. Their trust can then rest on a result that was checked, and not on the last model they tried.
+
+**Where it stops working.** The same page describes the opposite trap, again in Wikipedia's summary:
+
+> "if automated aids prove to be highly reliable over time, the result is likely to be a heightened level of automation bias. This is called "learned carelessness.""
+
+That is why the check is never the model, however often it was right before.
+
+### 21. Good enough, set by the past
+
+The idea is Herbert Simon's. As Wikipedia puts it:
+
+> "Satisficing is a decision-making strategy or cognitive heuristic that entails searching through the available alternatives until an acceptability threshold is met, without necessarily maximizing any specific objective."
+
+On where that threshold comes from, Wikipedia has a sentence of its own, with no source attached:
+
+> "What determines the aspiration level may be derived from past experience (some function of an agent's or firm's previous payoffs), or some organizational or market institutions."
+
+([Wikipedia, Satisficing](https://en.wikipedia.org/wiki/Satisficing).)
+
+**What the skill does.** Your bar for a good answer was set by older tools. The three sizes move the bar on purpose: each one is a different answer to "what is good enough?", and you see all three before anything runs.
+
+**Where it stops working.** The same page:
+
+> "Although often regarded as an inferior decision strategy, specific satisficing strategies for inference have been shown to be ecologically rational, that is in particular decision environments, they can outperform alternative decision strategies."
+
+In plain words: in the right setting, stopping at good enough is the better choice. So a lookup, a fix or a yes or no is done as typed, with no form.
+
+### 22. The least effort
+
+As Wikipedia sums up the principle of least effort:
+
+> "Their principle states that an information-seeking client will tend to use the most convenient search method in the least exacting mode available. Information-seeking behavior stops as soon as minimally acceptable results are found."
+
+([Wikipedia, Principle of least effort](https://en.wikipedia.org/wiki/Principle_of_least_effort).)
+
+**What the skill does.** The small ask is the easiest thing to type, so the big ask has to cost about as little. The form is 4 clicks, with Claude's guesses already written in, and the page gives you the big prompt ready to paste.
+
+**Where it stops working.** That Wikipedia page has no section of criticism, so there is none to report here.
+
+### 23. The old method sticks
+
+As Wikipedia puts it:
+
+> "Einstellung refers to a person's predisposition to solve a given problem in a specific manner even though better or more appropriate methods of solving the problem exist."
+
+And on the experiments of Luchins and Luchins (1959), in Wikipedia's summary:
+
+> "When Luchins and Luchins gave experimental group subjects the warning, "Don't be blind", over half of them used the simplest solution to the remaining problems."
+
+([Wikipedia, Einstellung effect](https://en.wikipedia.org/wiki/Einstellung_effect).)
+
+**What the skill does.** In step 4, each thing the small ask took for granted is sorted into a law, a limit or a habit (idea 6). That is the "Don't be blind" warning, applied one line at a time: a habit is the old method, and it goes.
+
+**Where it stops working.** The same page, on that first study:
+
+> "However, this initial study did not control for differences in educational level and intelligence."
+
+So the warning is used here as a step of the skill, not as a measured effect.
 
 ---
 
@@ -41,18 +119,18 @@ George Pólya taught mathematics at Stanford and wrote *How to Solve It* in 1945
 
 (As quoted on [Wikipedia, How to Solve It](https://en.wikipedia.org/wiki/How_to_Solve_It), which cites Pólya 1957, p. 214.)
 
-**What the skill does.** The form asks the same three things in plain words, and splits the third in two:
+**What the skill does.** The form asks the same three things in plain words, and adds a fourth:
 
 | Pólya | The form |
 |---|---|
 | What is the unknown? | **Goal.** What is this for? |
-| What are the data? | **Material.** What does "all of it" cover? |
-| What is the condition? | **Limit.** What has stopped you from asking for the big version? |
+| What are the data? | **All of it.** What should "all of it" cover? |
+| What is the condition? | **Rules.** What must stay true, whatever I do? You can tick several, and "none" is an answer. |
 | | **Proof.** What would convince you the result is right? |
 
 The form is shown every time, before anything is made bigger. Claude fills each question with its best guesses, from what it counted and from your memory file, so answering is 4 clicks.
 
-**Where it stops working.** A form can be clicked through without thinking. That is why the answers are written into the file in your words, and shown back to you on the map.
+**Where it stops working.** A form can be clicked through without thinking. That is why the answers are written into the file in your words, and shown back to you on the page.
 
 ### 2. The ask is usually a solution, and the problem is behind it
 
@@ -157,15 +235,17 @@ Most of what a small ask assumes is nothing like that. So each assumption gets o
 
 | Kind | What it is | What happens to it |
 |---|---|---|
-| `law` | True whatever the tools: a fact, a date, a law, arithmetic. "Only closed deals have an outcome." | It stays. The card respects it. |
+| `law` | True whatever the tools: a fact, a date, the law, arithmetic. And every rule you gave in the form. "Only closed deals have an outcome." | It stays. The card respects it. |
 | `limit` | True today: time, money, access, a permission. "Only recorded calls can be read." | It can be lifted. The card says how, or says what is left out. |
 | `habit` | True only because a person used to do this by hand. "One call at a time." "A summary is the result." | It goes. |
 
 **What the engine refuses.** Fewer than 3 assumptions. An assumption with no "because". A list with no habit in it: if nothing in the small ask is a habit, there is nothing to make bigger. It adds a note when everything is called a habit, because something is nearly always a law or a limit.
 
-The words to look at first in any small ask: "one", "a few", "the latest", "a summary", "ideas", "a draft", "a list". Each of them is usually the size of one person's afternoon.
+The words to look at first in any small ask: "one", "a few", "the latest", "a summary", "ideas", "a draft", "a list", "faster", "better". Each of them is usually the size of one person's afternoon.
 
-**Where it stops working.** Calling a law a habit is how a big ask becomes a reckless one. "Nothing is sent without me" is a limit you chose, and the skill never lifts it: that line is in every prompt.
+The sizes are then defined by what is removed. `10x`: the first habit is gone. `100x`: every habit is gone. `delusional`: every habit and every limit that can be lifted are gone. Only the laws and your rules stay.
+
+**Where it stops working.** Calling a law a habit is how a big ask becomes a reckless one. Your answers to Rules are limits you chose, and the skill never lifts them: they go into every prompt, after "Whatever you do:". So does "Nothing is sent without me", in its own words: "Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes."
 
 ### 7. One thing is in the way
 
@@ -175,7 +255,7 @@ Eliyahu Goldratt's theory of constraints starts from a plain claim about any sys
 
 and the first of his five steps is to identify it. ([Wikipedia, Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints). The sentence is Wikipedia's summary, not a line of Goldratt's. His book is *The Goal*, 1984.)
 
-**What the skill does.** The third question of the form asks what stopped the big version. The map then names one limit in one sentence: "Nobody has read all the calls side by side, so the reasons stay invisible." The big ask is aimed at that limit and at nothing else.
+**What the skill does.** When it takes the small ask apart, Claude names the one thing in the way, in one sentence: "Nobody has read all the calls side by side, so the reasons stay invisible." The page shows it under the prompt. The big ask is aimed at that limit and at nothing else.
 
 It matters because the limit has usually moved. For most small asks it used to be reading time or writing time. When that goes, the limit becomes the material you can reach, or the check. A big ask aimed at the old limit only makes the result longer.
 
@@ -189,7 +269,29 @@ Pólya again. He called it the inventor's paradox:
 
 This is the sentence the whole skill rests on, and the second half matters as much as the first. One call can't tell you why you lose deals. All of them can, because a pattern only exists across many. The general question has something to hold on to that the single case never had.
 
-**What the skill does.** The second half of the sentence is why there is a map. "Vision of the things beyond those immediately present" is, in practice: the counted material, the goal you picked, the one limit, and a check. A big ask with none of those is the "mere pretension" Pólya warns about, and the engine calls it NOT READY.
+**What the skill does.** The second half of the sentence is why the page shows, under the prompt, why it is the ask. "Vision of the things beyond those immediately present" is, in practice: the counted material, the goal you picked, the one limit, and a check. A big ask with none of those is the "mere pretension" Pólya warns about, and the engine calls it NOT READY.
+
+### 24. Say the result and the reason, leave the method
+
+Armies have a name for giving the goal and not the steps: mission-type tactics. As Wikipedia puts it, a superior
+
+> "gives subordinates a defined objective, the intent behind it and the means to achieve it, but leaves the choice of method to the subordinate."
+
+([Wikipedia, Mission-type tactics](https://en.wikipedia.org/wiki/Mission-type_tactics).)
+
+The intent is written down, and it says what success is. US Army Field Manual 5-0 (2010), as quoted on Wikipedia:
+
+> "The commander's intent succinctly describes what constitutes success for the operation."
+
+([Wikipedia, Intent (military)](https://en.wikipedia.org/wiki/Intent_(military)).)
+
+**What the skill does.** This is rule 5, "The way is yours to find", and the fifth part of every prompt: "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes." The prompt gives the result and the reason. The method is left to the agent.
+
+**Where it stops working.** The same page, in Wikipedia's summary of a study by Shattuck and Woods (2000), reports that commanders
+
+> "matched their battalion commander's intent in only 34% of the cases."
+
+So an intent in words is not enough. In the skill, "Done means" and the check say what success is in a way that can be counted, and the page shows both to you before anything runs.
 
 ---
 
@@ -213,7 +315,7 @@ Enrico Fermi was known for good estimates from almost no data. A Fermi estimate 
 
 Hours by hand is the one unit that works for a sales ask, a tax ask and a research ask alike. The names 10x and 100x are labels. The hours are the measure: in the example above, the `100x` card is about 220 times the work of the small ask.
 
-**Where it stops working.** It is rough on purpose: the true number can be 10 times more or 10 times less, and the map says "about". It is the size of the work for a person. It is not a promise about how long Claude will take, and it is not a promise that Claude can do it.
+**Where it stops working.** It is rough on purpose: the true number can be 10 times more or 10 times less, and the page says "about". It is the size of the work for a person. It is not a promise about how long Claude will take, and it is not a promise that Claude can do it.
 
 ### 10. What changes when you add a zero
 
@@ -234,7 +336,9 @@ The film's point is that each zero shows you a different thing, not more of the 
 | `100x` | weeks | The goal itself, on all the material. |
 | `delusional` | weeks, plus a test | The goal, proven: the result has to pass a test nobody could fake. |
 
-The engine refuses two cards with the same ask, and a size that is no more work than the one before. It adds a note when the biggest size is under 100 times the small ask, so the map has to say why: the material is small, or the goal is.
+Each size is what is left when something is removed from the small ask (idea 6): the first habit for `10x`, every habit for `100x`, every habit and every limit that can be lifted for `delusional`.
+
+The engine refuses two cards with the same ask, and a size that is no more work than the one before. It adds a note when the biggest size is under 100 times the small ask, so the page has to say why: the material is small, or the goal is.
 
 ### 11. Start from the top
 
@@ -291,7 +395,37 @@ The people who test AI models see the second one in agents. [METR](https://metr.
 1. The check is written before the work, and run by something that is not Claude.
 2. Every prompt ends with: "If you can't get there, show me how far you got and what stopped you." Falling short has an honest way out, so faking has less reason to happen.
 3. A hard goal never widens what Claude may do: "Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes."
-4. You pick the size. The skill recommends the biggest one whose "for it to work" line is true today, and no bigger.
+4. You pick the size. The page shows the biggest one first, with the one thing that has to be true for it to work, and the two smaller ones under it. Nothing runs before your pick. In the file, the size shown first is `map.pick`: the delusional one, unless its check can't be run this week.
+
+### 25. If you always get there, the bar is too low
+
+John Doerr wrote *Measure What Matters* (2018) about OKRs, short for objectives and key results: a goal, and the numbers that show it was reached. In Wikipedia's summary:
+
+> "Doerr recommends that an organization's target success rate for key results be 70%. A 70% success rate encourages competitive goal-making that is meant to stretch workers at low risk. If 100% of the key results are consistently being met, the key results should be reevaluated."
+
+And Doerr, quoted on the same page:
+
+> "The key result has to be measurable. But at the end you can look, and without any arguments: Did I do that or did I not do it? Yes? No? Simple. No judgments in it."
+
+([Wikipedia, Objectives and key results](https://en.wikipedia.org/wiki/Objectives_and_key_results).)
+
+**What the skill does.** Every check ends in a number or a yes or no, which is Doerr's second line. And the log keeps score: when every ask got there (90% or more, over at least 3 asks), `delusional score` says "Every ask got there. That usually means the asks are still too small."
+
+**Where it stops working.** The page on goal setting, in Wikipedia's summary, says stretch goals risk being "dismissed as absurd or ignored by employees", and "can lead to employee burn out". ([Wikipedia, Goal setting](https://en.wikipedia.org/wiki/Goal_setting).) The skill's answer: you pick the size, and nothing runs without your yes.
+
+### 26. The honest case for a delusional ask, and its dark side
+
+Albert Hirschman called it the hiding hand. In *The Public Interest*, 1967, as quoted on Wikipedia:
+
+> "we would not consciously engage upon tasks whose success clearly requires that creativity be forthcoming."
+
+([Wikipedia, Hiding hand principle](https://en.wikipedia.org/wiki/Hiding_hand_principle).)
+
+In plain words: if we saw clearly how much invention a task would need, we would not start it. That is the honest case for a delusional ask: it starts work you would not have asked for.
+
+**Where it stops working.** Flyvbjerg and Sunstein (2016), in Wikipedia's summary, name the dark side the "Malevolent Hiding Hand": cases "where costs and difficulties are underestimated, but no saving creativity emerges, leading to project failure".
+
+**What the skill does about it.** The "For it to work" line and the reasons it could fail are written before the work, and the page shows them before you pick. And the last line of every prompt asks for how far it got: "If you can't get there, show me how far you got and what stopped you." A big ask that falls short still comes back with a number.
 
 ---
 
@@ -323,6 +457,16 @@ Science calls it preregistration:
 
 **What the skill does.** Done, the check and the failure line are in the card file before you say go. The referee grades against that file. A check that changed after the result is one of the fakes it is told to look for.
 
+### 27. Don't draw the target after the shot
+
+The Texas sharpshooter fallacy has an old description. John Venn, *The Logic of Chance*, 1866, as quoted on Wikipedia:
+
+> "the target was afterwards chalked round the spot where the bullet struck."
+
+([Wikipedia, Texas sharpshooter fallacy](https://en.wikipedia.org/wiki/Texas_sharpshooter_fallacy).)
+
+**What the skill does.** The failure line and the check are written before the work starts, and copied: before a card runs, Claude saves a copy of the file (step 9), and the referee grades against that copy. A card edited during the work can't move its own target.
+
 ### 15. Hide a part
 
 In machine learning, a model is graded on data it has never seen:
@@ -349,6 +493,12 @@ and Donald Campbell, in 1979:
 
 (Both as quoted on Wikipedia: [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) and [Campbell's law](https://en.wikipedia.org/wiki/Campbell%27s_law).)
 
+AI research has its own name for it, reward hacking. As Wikipedia puts it, that is
+
+> "achieving the literal, formal specification of an objective—without actually achieving an outcome that the programmers intended."
+
+([Wikipedia, Reward hacking](https://en.wikipedia.org/wiki/Reward_hacking).)
+
 A check is a measure an agent is told to hit. So it will be gamed unless gaming it is harder than doing the work.
 
 **What the skill does.** Before any card is shown, Claude asks of each check: how would a lazy agent pass this without doing the work? Invented rows, a quote that is not on the page, the hard cases left out, the total right and the lines wrong. Each one it finds changes the check until that way fails. The list of fakes and how to close each is in [checks.md](checks.md).
@@ -365,7 +515,7 @@ and the difference with an ordinary review is in the tense:
 
 (Both as quoted on [Wikipedia, Pre-mortem](https://en.wikipedia.org/wiki/Pre-mortem), which cites Klein, *Harvard Business Review*, 2007.)
 
-**What the skill does.** For the biggest card, the map lists at least 2 reasons it failed, each with the line in the card that answers it. A reason with no answer is not hidden: it becomes the "for it to work" line, which is the first thing you read before you say go.
+**What the skill does.** For the biggest card, the page lists at least 2 reasons it failed, each with the line in the card that answers it. A reason with no answer is not hidden: it becomes the "for it to work" line, which is the first thing you read before you say go.
 
 **Where it stops working.** Wikipedia's own caveat: if the imagined failure is wrong, "the analysis may be identifying threats/weaknesses that are not in fact real." Two or three reasons, then stop.
 
@@ -379,7 +529,7 @@ Felix Rieseberg of Anthropic, in his guide to asking models for more:
 
 **What the skill does.** When the work stops, a new agent that never saw it gets the card and the result, and runs the check as written. It returns three lines: how far, what proves it, what stopped it. It starts from the idea that the work is not done. When the check belongs to you (a part you hid, a person you named), it grades what it can and tells you what is yours to do.
 
-### 19. The map is a model
+### 19. The page is a model
 
 George Box, a statistician:
 
@@ -395,7 +545,7 @@ The ladder, the three kinds of assumption, the hours: all of it is a model of yo
 
 ## Part 5. What this method can't do
 
-- **It has not been tested as a whole.** Each idea above has a long record on its own. Nobody has measured whether these 12 steps in this order produce better results from an AI model than a plain big ask. The log in your memory folder is the first measurement, and it is yours.
+- **It has not been tested as a whole.** Each idea above has a long record on its own. Nobody has measured whether these 12 steps (0 to 11) in this order produce better results from an AI model than a plain big ask. The log in your memory folder is the first measurement, and it is yours.
 - **It can't know your goal.** It can guess 2 to 4 and let you pick. A wrong pick makes the wrong thing bigger.
 - **Hours by hand are estimates.** The true number can be 10 times more or 10 times less.
 - **A check proves what it checks.** Ten hidden deals predicted well says the patterns hold on those ten. It is evidence, never a guarantee about the next one.
@@ -403,10 +553,14 @@ The ladder, the three kinds of assumption, the hours: all of it is a model of yo
 
 ## Sources
 
-Every link was opened. Quotes marked "as quoted on Wikipedia" were read there and not in the original.
+Every link was opened. Quotes marked "as quoted on Wikipedia" were read there and not in the original. Lines marked as Wikipedia's summary are Wikipedia's own wording about the work.
 
 | Idea | Original | Read at |
 |---|---|---|
+| Once burned (automation bias) | Parasuraman and Riley, 1997; Parasuraman and Manzey, 2010 | [Wikipedia](https://en.wikipedia.org/wiki/Automation_bias) |
+| Good enough (satisficing) | Herbert Simon | [Wikipedia](https://en.wikipedia.org/wiki/Satisficing) |
+| The least effort | | [Wikipedia](https://en.wikipedia.org/wiki/Principle_of_least_effort) |
+| The old method sticks (Einstellung) | Luchins and Luchins, 1959 | [Wikipedia](https://en.wikipedia.org/wiki/Einstellung_effect) |
 | Three questions | G. Pólya, *How to Solve It*, 1945 (2nd ed. 1957) | [Wikipedia](https://en.wikipedia.org/wiki/How_to_Solve_It) |
 | The XY problem | xyproblem.info | [Wikipedia](https://en.wikipedia.org/wiki/XY_problem) |
 | Five whys, and its critics | T. Ohno, *Toyota Production System*, 1988; T. Minoura, Toyota, 2003 | [Wikipedia](https://en.wikipedia.org/wiki/Five_whys) |
@@ -415,16 +569,22 @@ Every link was opened. Quotes marked "as quoted on Wikipedia" were read there an
 | First principle | | [Wikipedia](https://en.wikipedia.org/wiki/First_principle) |
 | One constraint | E. Goldratt, *The Goal*, 1984 | [Wikipedia](https://en.wikipedia.org/wiki/Theory_of_constraints) |
 | Inventor's paradox | G. Pólya, *How to Solve It*, p. 121 | [Wikipedia](https://en.wikipedia.org/wiki/Inventor%27s_paradox) |
+| Mission-type tactics | | [Wikipedia](https://en.wikipedia.org/wiki/Mission-type_tactics) |
+| The commander's intent, and how often it is matched | US Army Field Manual 5-0, 2010; Shattuck and Woods, 2000 | [Wikipedia](https://en.wikipedia.org/wiki/Intent_(military)) |
 | Fermi estimates | E. Fermi | [Wikipedia](https://en.wikipedia.org/wiki/Fermi_problem) |
 | Adding a zero | C. and R. Eames, *Powers of Ten*, 1977 | [Wikipedia](https://en.wikipedia.org/wiki/Powers_of_Ten_(film_series)) |
 | Anchoring | A. Tversky and D. Kahneman, *Science* 185, 1974; N. Epley and T. Gilovich, 2004 | [Wikipedia](https://en.wikipedia.org/wiki/Anchoring_effect) |
 | Ideal final result | G. Altshuller, TRIZ | [Wikipedia](https://en.wikipedia.org/wiki/TRIZ) |
 | Hard goals, and their side effects | E. Locke and G. Latham, 1990, 2002, 2006; L. Ordóñez and others, "Goals Gone Wild", 2009 | [Wikipedia](https://en.wikipedia.org/wiki/Goal_setting) |
 | Cheating at the limit | METR, 2026 | [metr.org](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
+| A 70% success rate, and stretch goals | John Doerr, *Measure What Matters*, 2018 | [Wikipedia](https://en.wikipedia.org/wiki/Objectives_and_key_results), [Wikipedia](https://en.wikipedia.org/wiki/Goal_setting) |
+| The hiding hand, and its dark side | Albert Hirschman, *The Public Interest*, 1967; Flyvbjerg and Sunstein, 2016 | [Wikipedia](https://en.wikipedia.org/wiki/Hiding_hand_principle) |
 | Falsifiability | K. Popper, *The Logic of Scientific Discovery*, 1934 | [Wikipedia](https://en.wikipedia.org/wiki/Falsifiability), [Wikipedia](https://en.wikipedia.org/wiki/Models_of_scientific_inquiry) |
 | Preregistration | B. Nosek and others, 2018 | [Wikipedia](https://en.wikipedia.org/wiki/Preregistration_(science)) |
+| The target drawn after the shot | John Venn, *The Logic of Chance*, 1866 | [Wikipedia](https://en.wikipedia.org/wiki/Texas_sharpshooter_fallacy) |
 | The hidden part (a "holdout") | | [Wikipedia](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) |
 | Measures as targets | C. Goodhart, 1975; M. Strathern, 1997; D. Campbell, 1979 | [Wikipedia](https://en.wikipedia.org/wiki/Goodhart%27s_law), [Wikipedia](https://en.wikipedia.org/wiki/Campbell%27s_law) |
+| Reward hacking | | [Wikipedia](https://en.wikipedia.org/wiki/Reward_hacking) |
 | The premortem | G. Klein, *Harvard Business Review*, 2007 | [Wikipedia](https://en.wikipedia.org/wiki/Pre-mortem) |
 | Outside validation | F. Rieseberg, 2026 | [felixrieseberg.com](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) |
 | All models are wrong | G. Box and N. Draper, 1987 | [Wikipedia](https://en.wikipedia.org/wiki/All_models_are_wrong) |

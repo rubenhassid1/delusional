@@ -26,9 +26,15 @@ At the end, tell them to start a new session (or to type `/reload-plugins`), so 
 
 ## 2. They added this repo to the end of a prompt
 
-Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you: steps 0 to 10, then stop for their pick, then steps 11 to 13. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
+Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you, steps 0 to 11. It stops twice for them. At step 3, the form asks 4 questions: Goal, All of it, Rules, Proof. At step 8, after the page, the second form asks "Which one do I run?". Run nothing they haven't picked. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
 
-You have no engine in this case, so follow the "No Node here?" list in the skill: ask the 4 questions of step 3 after the count and the ladder (steps 1 and 2) and before you make anything bigger, check the file against the two tables in step 7, and when you run a card, build the prompt in the 6 parts of step 11, with its last two lines word for word. Say once that the check was done by hand.
+You have no engine in this case, so follow the "No Node here?" list in the skill:
+
+- Ask the 4 questions of step 3 after the count and the guessed goal (steps 1 and 2), and before you make anything bigger.
+- Check the file yourself against [`references/file.md`](plugins/delusional/skills/delusional/references/file.md), line by line. It must have a `pick`, the size you recommend.
+- Write the page yourself, as your message, in the layout of [`references/page.md`](plugins/delusional/skills/delusional/references/page.md): the recommended prompt first, then why it is the ask, then the two other sizes.
+- When you run a card, build the prompt in the 7 parts of step 9, with its fixed lines word for word.
+- Say once, at the end, that the check was done by hand.
 
 ## 3. You are another agent, or they want the skill only
 
@@ -36,4 +42,4 @@ The folder `plugins/delusional/skills/delusional/` is the whole skill: `SKILL.md
 
 ## Working on this repo itself
 
-The skill is `plugins/delusional/skills/delusional/`. The engine is `scripts/delusional.mjs` inside it (Node 18 or later, no dependencies, no build). `EXAMPLES.md` is written by `scripts/gallery.mjs` from the card files: never edit it by hand. Run `npm run check` before you commit. Bump `version` in both `plugin.json` and `marketplace.json` when the skill changes.
+The skill is `plugins/delusional/skills/delusional/`. The engine is `scripts/delusional.mjs` inside it (Node 18 or later, no dependencies, no build). `EXAMPLES.md` and `references/page.md` are written by `scripts/gallery.mjs` from the card files: never edit them by hand. Run `npm run check` before you commit. Bump `version` in both `plugin.json` and `marketplace.json` when the skill changes.

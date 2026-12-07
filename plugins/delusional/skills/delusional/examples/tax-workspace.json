@@ -3,7 +3,7 @@
     "form": {
       "goal": "A return my accountant can file without chasing me.",
       "material": "Every tax document of the year, and the bank and card statements.",
-      "limit": "A mistake here costs money, so I kept the ask small.",
+      "rules": "Amounts are exact to the cent. Nothing is filed or sent.",
       "proof": "My accountant says yes."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "A document is missing and the workspace hides it.",
         "answer": "Every missing document is listed, with a drafted email asking for it."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://x.com/JJEnglert/status/2041901304725774805",
           "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
         }
-      ]
+      ],
+      "rules": "Amounts are exact to the cent. Nothing is filed or sent."
     },
     {
       "small": "What can I deduct?",
@@ -107,7 +109,8 @@
           "url": "https://x.com/JJEnglert/status/2041901304725774805",
           "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
         }
-      ]
+      ],
+      "rules": "Amounts are exact to the cent. Nothing is filed or sent."
     },
     {
       "small": "What can I deduct?",
@@ -129,7 +132,8 @@
           "url": "https://x.com/JJEnglert/status/2041901304725774805",
           "why": "JJ Englert's prompt: \"Help me set up a bookkeeping workspace for my taxes.\""
         }
-      ]
+      ],
+      "rules": "Amounts are exact to the cent. Nothing is filed or sent."
     }
   ]
 }

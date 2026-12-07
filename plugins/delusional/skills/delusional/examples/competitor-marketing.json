@@ -3,7 +3,7 @@
     "form": {
       "goal": "A marketing plan built on what already works for someone else.",
       "material": "Their public pages and ads, and my own site.",
-      "limit": "I thought ideas were all Claude could give.",
+      "rules": "Nothing is published or sent. Only what anyone can see from outside is used.",
       "proof": "Every claim opens on a live page."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "The plan copies what only a big brand can do.",
         "answer": "Only what every winner does and no loser does goes in the plan."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://github.com/dansugc/reverse-engineer-marketing",
           "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
         }
-      ]
+      ],
+      "rules": "Nothing is published or sent. Only what anyone can see from outside is used."
     },
     {
       "small": "Give me marketing ideas.",
@@ -107,7 +109,8 @@
           "url": "https://github.com/dansugc/reverse-engineer-marketing",
           "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
         }
-      ]
+      ],
+      "rules": "Nothing is published or sent. Only what anyone can see from outside is used."
     },
     {
       "small": "Give me marketing ideas.",
@@ -129,7 +132,8 @@
           "url": "https://github.com/dansugc/reverse-engineer-marketing",
           "why": "\"Steal the playbook: reverse engineer calai.app, then build a 30-day plan for my app (myapp.com) with 10 ad hooks adapted from their winners and 3 UGC video briefs.\""
         }
-      ]
+      ],
+      "rules": "Nothing is published or sent. Only what anyone can see from outside is used."
     }
   ]
 }

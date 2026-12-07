@@ -3,7 +3,7 @@
     "form": {
       "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
       "material": "The roadmap, the backlog, and the 3 decisions we keep debating.",
-      "limit": "Our estimates come from how long things took last year.",
+      "rules": "Nothing ships to customers, and no test touches production.",
       "proof": "The person who owns the roadmap says yes, and the tests ran."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "The tests are written so that they pass.",
         "answer": "Each success line and kill date is written before the test runs."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
         }
-      ]
+      ],
+      "rules": "Nothing ships to customers, and no test touches production."
     },
     {
       "small": "Review my roadmap.",
@@ -107,7 +109,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
         }
-      ]
+      ],
+      "rules": "Nothing ships to customers, and no test touches production."
     },
     {
       "small": "Review my roadmap.",
@@ -129,7 +132,8 @@
           "url": "https://x.com/addyosmani/status/2128026328871952420",
           "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
         }
-      ]
+      ],
+      "rules": "Nothing ships to customers, and no test touches production."
     }
   ]
 }

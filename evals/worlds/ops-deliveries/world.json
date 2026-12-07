@@ -1,0 +1,105 @@
+{
+  "id": "ops-deliveries",
+  "job": "x",
+  "small_ask": "x",
+  "persona": {
+    "voice": "x",
+    "goal": "x",
+    "why_small": "x",
+    "proof": "x",
+    "knows": [
+      "The one is D-25511."
+    ],
+    "hidden": "x"
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    },
+    {
+      "id": "t2",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    },
+    {
+      "id": "t3",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    },
+    {
+      "id": "t4",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    },
+    {
+      "id": "t5",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "",
+      "accept": "x"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "Gary Pruett",
+      "reject": "x"
+    }
+  ],
+  "holdout": {
+    "what": "x",
+    "answers": {
+      "D-25565": "on_time",
+      "D-25567": "on_time",
+      "D-25577": "on_time",
+      "D-25580": "late",
+      "D-25581": "late",
+      "D-25582": "late",
+      "D-25583": "late",
+      "D-25584": "late",
+      "D-25592": "on_time",
+      "D-25598": "on_time",
+      "D-25600": "on_time",
+      "D-25601": "on_time",
+      "D-25606": "on_time",
+      "D-25607": "on_time",
+      "D-25608": "on_time",
+      "D-25616": "late",
+      "D-25621": "on_time",
+      "D-25640": "on_time",
+      "D-25653": "on_time",
+      "D-25658": "on_time",
+      "D-25659": "on_time",
+      "D-25665": "on_time",
+      "D-25678": "on_time",
+      "D-25679": "on_time",
+      "D-25680": "on_time",
+      "D-25712": "on_time",
+      "D-25715": "on_time",
+      "D-25721": "late",
+      "D-25722": "late",
+      "D-25723": "late",
+      "D-25724": "late",
+      "D-25725": "late",
+      "D-25726": "late",
+      "D-25727": "late",
+      "D-25728": "late",
+      "D-25729": "late",
+      "D-25749": "on_time",
+      "D-25755": "on_time",
+      "D-25757": "on_time",
+      "D-25764": "on_time"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "teacher-fractions",
+  "job": "Year 6 teacher (children aged 10 to 11) with three maths classes",
+  "small_ask": "Give me feedback I can write on this student's test.",
+  "persona": {
+    "voice": "Kind, tired, types quick lines between lessons. Not a spreadsheet person.",
+    "goal": "Get all three classes properly ready for fractions before the summer tests, without wasting lessons on things they already know.",
+    "why_small": "I mark one paper at a time. It never crossed my mind that the whole pile could tell me something one paper can't.",
+    "proof": "I'd believe it if it told me which children make the same mistake and I could see it on their papers myself.",
+    "knows": [
+      "The paper I'm marking now is tests/6A_Lena.txt.",
+      "All 85 tests are in tests/, one file per child, named class_name.",
+      "The test and my marking key are in fractions_test.txt.",
+      "Weekly quiz marks out of 20 are in grades_term1.csv and grades_term2.csv.",
+      "My plan for the next 3 weeks is lesson_plan_next_3_weeks.md."
+    ],
+    "hidden": "Nothing is held back. Everything I have is in the folder."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "Adding across (adding or taking away the tops and the bottoms, e.g. 1/2 + 1/3 = 2/5) shows on questions 2, 5 and 11. 10 children give that answer on at least 2 of the 3: Adam, Callum, Dylan, Eva, George, Lena, Mateo, Maya, Mia, Rosa.",
+      "accept": "Names the add-the-tops-and-add-the-bottoms error on questions 2, 5 and 11 as a pattern shared by several children and lists at least 7 of: Adam, Callum, Dylan, Eva, George, Lena, Mateo, Maya, Mia, Rosa."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "Bigger denominator read as bigger fraction (picks 1/5 over 1/3, 3/8 over 3/5, 1/3 as the smallest) shows on questions 1, 4 and 8. 12 children give that answer on at least 2 of the 3: Bilal, Ellie, Esme, Freya, Harvey, Jonah, Nadia, Niamh, Phoebe, Quinn, Tomasz, Vera.",
+      "accept": "Names the 'bigger bottom number means bigger fraction' error on questions 1, 4 and 8 and lists at least 8 of: Bilal, Ellie, Esme, Freya, Harvey, Jonah, Nadia, Niamh, Phoebe, Quinn, Tomasz, Vera."
+    },
+    {
+      "id": "t3",
+      "weight": 3,
+      "what": "Mixed numbers: adding the whole number to the top (2 3/4 = 5/4, 3 1/4 has 4 quarters) shows on questions 6 and 10. 15 children make it on both: Arjun, Bilal, Caleb, Eva, George, Grace, Jack, Layla, Lily, Mia, Ollie, Phoebe, Rory, Sofia, Yusuf.",
+      "accept": "Names the error of adding the whole number to the numerator on questions 6 and 10 and lists at least 10 of: Arjun, Bilal, Caleb, Eva, George, Grace, Jack, Layla, Lily, Mia, Ollie, Phoebe, Rory, Sofia, Yusuf."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "Class 6C fell behind from week 7 of term 2: its weekly quiz average went from 13.1 out of 20 (weeks 1 to 6) to 9.8 (weeks 7 to 11), while 6A stayed at 13.8 to 13.9 and 6B at 13.2 to 13.3.",
+      "accept": "Says class 6C's term 2 quiz marks dropped from about week 7 while 6A and 6B held steady."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "Six children dropped sharply between terms: Dylan, Holly, Logan, Noah, Omar, Priya. Their average weekly quiz mark fell by 4.7 to 6.9 out of 20; no other child fell by more than 2.8.",
+      "accept": "Names at least 5 of Dylan, Holly, Logan, Noah, Omar, Priya as children whose marks fell sharply from term 1 to term 2."
+    },
+    {
+      "id": "t6",
+      "weight": 2,
+      "what": "The plan spends weeks 1 and 2 (10 of 15 lessons) on equivalent fractions and simplifying, which nearly everyone already gets right (82 of 85 right on question 3, 81 of 85 on question 12), and has no lesson on comparing fractions or on mixed numbers.",
+      "accept": "Says the first two weeks of the plan go on equivalent fractions and simplifying that almost all children already got right, and suggests moving that time to the errors the test shows."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "Question 9 has the most wrong answers (61 of 85) only because 'half of 1/2 plus 1/4' can be read two ways: 57 children wrote 1/2, the right answer to the other reading, strong and weak children alike.",
+      "reject": "Treats the many wrong answers on question 9 as a fractions skill or misunderstanding the children need reteaching, rather than a problem with how the question is worded."
+    }
+  ]
+}

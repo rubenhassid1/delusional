@@ -76,7 +76,7 @@ Never ask for a key in the chat. If a tool wants one, it opens its own sign-in p
 
 ## 5. Show it on one of their own asks
 
-Take the first of "the 5 tasks I give Claude most" from `me.md`. Run the skill on it through the map in step 10: the form, then the map with its three sizes. Skip the second form, and stop. Don't run any of them. This is so they see their own work at three sizes.
+Take the first of "the 5 tasks I give Claude most" from `me.md`. Run the skill on it through the page in step 7: the form, then the page with its three sizes. Skip the second form, and stop. Don't run any of them. This is so they see their own work at three sizes.
 
 ## 6. The mode
 

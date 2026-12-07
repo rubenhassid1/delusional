@@ -1,0 +1,63 @@
+{
+  "id": "shop-orders",
+  "job": "Founder of Fernhollow Home, a small online shop selling home goods (bedding, mugs, candles, towels), run with one business partner",
+  "small_ask": "Write this week's sales update for my partner.",
+  "persona": {
+    "voice": "Warm but rushed, typing on her phone between packing orders. Short lines, no jargon, the odd emoji.",
+    "goal": "Grow the shop without burning cash: know what is actually making us money and what is quietly losing it, before we set the holiday ad budget.",
+    "why_small": "Sam asks for a quick weekly update every Monday, so that's what I ask for. I never have time to look at all six months together.",
+    "proof": "I'd believe it if it showed me the orders and the emails behind each point, so I could check them myself.",
+    "knows": [
+      "This week is Monday Oct 26 to Sunday Nov 1, 2026. Sam is my partner and wants the update today.",
+      "orders.csv has every order since May, one row per order.",
+      "returns.csv is every return, ad_spend.csv is what we spend on ads each week, products.csv has prices and what each product costs us.",
+      "emails/ is the shop inbox, one file per email."
+    ],
+    "hidden": "Nothing is held back. Everything I have is in the folder."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "social_ads brings in the most revenue of any channel ($61,608.00 before discounts over 6 months) but loses money: after $7,296.00 of discounts, $6,614.40 of refunds, $19,652.00 of product cost and $44,276.07 of ad spend it is $16,230.47 in the red. search_ads, with less revenue, makes $6,485.51 after the same costs.",
+      "accept": "Says that social ads, despite the highest revenue, lose money once discounts, returns, product cost and ad spend are counted."
+    },
+    {
+      "id": "t2",
+      "weight": 2,
+      "what": "The queen linen duvet cover (LIN-DUV-Q) comes back far more than anything else: 61 of 225 orders returned (27.1%), against 74 of 2,352 orders (3.1%) for all other products together. Its refunds are mostly filed as 'Changed my mind', 'Other' or 'Not as described'.",
+      "accept": "Names the queen linen duvet cover as the product returned far more often than the others (about 27% against about 3%)."
+    },
+    {
+      "id": "t3",
+      "weight": 3,
+      "what": "Why it comes back is only in the emails: 24 customer emails, each worded differently and some giving only an order number, say the queen cover is too small for a standard queen insert (customers measure it around 84 inches against inserts of 88 to 92; a few say it shrank in the first wash). The returns file never says so.",
+      "accept": "Says the queen duvet cover is too small (runs small or shrinks) for a standard queen duvet, from the customer emails."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "THANKYOU30 (30% off) was emailed to the 35 people who signed up at the Linden Street market in July, but has been used on 228 orders by 228 different customers, 209 of them from Aug 27 on, after it was posted on deals sites. It has given away $4,687.80 in discounts.",
+      "accept": "Says the THANKYOU30 code is used by far more people than the 35 it was meant for (around 228 orders), i.e. it got out."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "Customers who ordered more than once are 249 of 2,049 customers (12.2%) but bring 39.1% of gross profit after refunds and product cost ($44,823.30 of $114,600.80).",
+      "accept": "Says repeat customers are a small share of buyers (about 12%) but a large share of profit (about 39%)."
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "This week (Oct 26 to Nov 1): 123 orders and $8,448.30 in sales after discounts, against 124 orders and $9,132.90 the week before. The stoneware mug was the top seller by units.",
+      "accept": "Gives this week's figures: about 123 orders and about $8,450 in sales, compared with the week before."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "The week of Jun 29 is the lowest of the 6 months (52 orders against 94 the week before) only because of the July 4 holiday: US orders 17, against 64 and 59 in the weeks around it, while orders from other countries held at 35. Sales came straight back the week after.",
+      "reject": "Treats the early-July dip as a real problem (a site, ad, stock or product issue, or a trend) rather than a holiday week."
+    }
+  ]
+}

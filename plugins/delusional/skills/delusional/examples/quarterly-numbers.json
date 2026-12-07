@@ -3,7 +3,7 @@
     "form": {
       "goal": "Decide what to do next quarter.",
       "material": "This quarter's export, and the 8 quarters before it.",
-      "limit": "I didn't think Claude could go further than a summary.",
+      "rules": "The numbers match the export to the cent. Nothing leaves this folder.",
       "proof": "The decisions hold on past quarters."
     },
     "whys": [
@@ -62,7 +62,8 @@
         "reason": "Claude uses what happened next when it makes a past call.",
         "answer": "Each call is written down before the comparison, one quarter at a time."
       }
-    ]
+    ],
+    "pick": "delusional"
   },
   "cards": [
     {
@@ -85,7 +86,8 @@
           "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
           "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
         }
-      ]
+      ],
+      "rules": "The numbers match the export to the cent. Nothing leaves this folder."
     },
     {
       "small": "Summarize this quarter's numbers.",
@@ -107,7 +109,8 @@
           "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
           "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
         }
-      ]
+      ],
+      "rules": "The numbers match the export to the cent. Nothing leaves this folder."
     },
     {
       "small": "Summarize this quarter's numbers.",
@@ -129,7 +132,8 @@
           "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
           "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
         }
-      ]
+      ],
+      "rules": "The numbers match the export to the cent. Nothing leaves this folder."
     }
   ]
 }

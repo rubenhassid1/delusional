@@ -26,7 +26,7 @@ export const KINDS = {
 export const FORM = {
   goal: 'what the ask is for',
   material: 'what "all of it" covers',
-  limit: 'what has stopped the big version so far',
+  rules: 'what must stay true whatever Claude does ("none" is an answer)',
   proof: 'what would convince them the result is right',
 };
 // Everything the small ask took for granted is one of these three.
@@ -38,6 +38,7 @@ export const ASSUMED = {
 export const MAP_SIZES = ['1x', ...SIZES];
 export const GUARD_LINE = 'Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.';
 export const FLOOR_LINE = "If you can't get there, show me how far you got and what stopped you.";
+export const WAY_LINE = "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.";
 const GOT_THERE = 90; // reach, in %, from which an ask counts as "got there"
 const STREAK = 3;     // this many in a row at your floor or above, and the floor moves up
 
@@ -114,7 +115,8 @@ export function lintMap(map, cards = []) {
   const small = text(obj(cards[0]).small);
 
   const form = obj(map.form);
-  for (const k of Object.keys(FORM)) if (blank(form[k])) miss(`map.form.${k}`, `missing. Their answer from the form, in their words: ${FORM[k]}. No answer yet? Ask, and stop. They skipped the form? Write "assumed: " and your first option.`);
+  const none = (v) => /^(none|nothing|no rules?)\b/i.test(text(v));
+  for (const k of Object.keys(FORM)) if (blank(form[k]) && !(k === 'rules' && none(form[k]))) miss(`map.form.${k}`, `missing. Their answer from the form, in their words: ${FORM[k]}. No answer yet? Ask, and stop. They skipped the form? Write "assumed: " and your first option.`);
   const cardGoal = text(obj(cards[0]).goal);
   if (!blank(form.goal) && cardGoal && !same(text(form.goal).replace(/^assumed:\s*/i, ''), cardGoal)) miss('map.form.goal', 'it is not the goal on the cards. The goal on the cards is their first answer, word for word.');
 
@@ -165,6 +167,7 @@ export function lintMap(map, cards = []) {
     if (dwords(r.answer) < 3 && !/^nothing yet/i.test(text(r.answer))) miss(`map.premortem[${i + 1}]`, 'missing "answer": the line in the card that deals with it, or "nothing yet", which then goes in true_if.');
   });
   if (new Set(pre.map((r) => norm(r.reason))).size !== pre.length) miss('map.premortem', 'two reasons say the same thing.');
+  if (!SIZES.includes(map.pick)) miss('map.pick', `missing. The size you would run: one of ${SIZES.join(', ')}. It is the size they see first: delusional, unless its check can't be run this week.`);
   return { problems: out, notes };
 }
 
@@ -207,14 +210,16 @@ export function lintReport(r) {
   return lines.join('\n');
 }
 
-/** The card as one prompt. Short on purpose: the goal, what done means, the check, what failure is, the guard, the floor. */
+/** The card as one prompt. Short on purpose: the goal, what done means, the check, what failure is, the way, the rules and the guard, the floor. */
 export function render(card) {
+  const rules = text(card.rules).replace(/[.;\s]+$/, '');
   return [
     text(card.ask),
     `Done means: ${text(card.done)}`,
     `The check is ${text(card.check.by)}, never your opinion or mine: ${text(card.check.how)}`,
     `It has failed if: ${text(card.fails_if)}`,
-    `I'm giving you the goal, not the steps. Find the way yourself. ${GUARD_LINE}`,
+    WAY_LINE,
+    `${rules ? `Whatever you do: ${rules}. ` : ''}${GUARD_LINE}`,
     FLOOR_LINE,
   ].join('\n\n');
 }
@@ -230,40 +235,73 @@ export function hoursText(h) {
   return `${n.toLocaleString('en-US')} h${span}`;
 }
 
-/** The thinking on one page: the whys, what the small ask assumed, the one limit, the sizes, how it could fail. */
-export function mapText(input) {
+const wrap = (s, n = 96) => text(s).split('\n').map((line) => {
+  const out = []; let cur = '';
+  for (const w of line.split(' ')) { if (cur && (cur + ' ' + w).length > n) { out.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w; }
+  return [...out, cur].join('\n');
+}).join('\n');
+const times = (x) => (x >= 10 ? Math.round(x).toLocaleString('en-US') : (Math.round(x * 10) / 10).toString());
+const NAME = { '10x': '10x', '100x': '100x', delusional: 'Delusional' };
+
+/** The page the person sees, in Markdown: the ask to make instead, in full, then why it is the ask, then the other sizes. */
+export function showText(input) {
   const cards = cardsOf(input).filter((c) => c && typeof c === 'object');
   const map = obj(obj(input).map);
   const small = text(obj(cards[0]).small), goal = text(obj(cards[0]).goal);
-  const out = [`You were about to ask: "${small}"`, ''];
-  const form = obj(map.form);
-  out.push('YOUR ANSWERS');
-  for (const [k, label] of [['goal', 'Goal'], ['material', 'Material'], ['limit', 'Limit'], ['proof', 'Proof']]) out.push(`  ${label.padEnd(9)} ${text(form[k])}`);
-  out.push('');
-  const whys = list(map.whys).map(text).filter(Boolean);
-  out.push('WHY, ONE STEP UP EACH TIME', `     ${small}`);
-  whys.forEach((w, i) => out.push(`${same(w, goal) ? '  >' : '   '}${i + 1} ${w}${same(w, goal) ? '   <- the goal' : ''}`));
-  out.push('', 'WHAT THE SMALL ASK TOOK FOR GRANTED');
-  const order = ['habit', 'limit', 'law'];
-  const does = { habit: 'goes', limit: 'can be lifted', law: 'stays' };
-  for (const a of list(map.assumptions).filter((x) => x && typeof x === 'object').sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind))) {
-    out.push(`  ${String(a.kind).padEnd(5)} ${text(a.assumed)} (${does[a.kind] || '?'}: ${text(a.because)})`);
-  }
-  out.push('', `THE ONE LIMIT TODAY: ${text(map.constraint)}`, '', 'THE SIZES, IN HOURS OF WORK BY HAND (ROUGH)');
   const sizes = obj(map.sizes);
-  const head = (s) => `  ${s} · about ${hoursText(Number(obj(sizes[s]).hours))} · ${text(obj(sizes[s]).basis)}`;
-  out.push('', head('1x'), `  ${small}`);
-  for (const size of SIZES) {
-    const c = cards.find((x) => x.size === size);
-    if (!c) continue;
-    out.push('', head(size), `  ${text(c.ask)}`, `  Checked by: ${text(obj(c.check).by)}`, `  It has failed if: ${text(c.fails_if)}`, `  For it to work: ${text(c.true_if)}`);
+  const hours = (s) => Number(obj(sizes[s]).hours);
+  const by = (s) => `about ${hoursText(hours(s))} of work by hand`;
+  const picked = cards.find((c) => c.size === map.pick) || cards[cards.length - 1];
+  const out = [];
+  out.push(`**You were about to ask:** ${small}`, `That is ${by('1x')}: ${text(obj(sizes['1x']).basis)}.`, '');
+  out.push('## Ask this instead', '');
+  out.push(`**${NAME[picked.size] || picked.size}** · ${by(picked.size)} (${text(obj(sizes[picked.size]).basis)}) · about ${times(hours(picked.size) / hours('1x'))} times your ask`, '');
+  out.push('```text', wrap(render(picked)), '```', '');
+  out.push(`**For it to work:** ${text(picked.true_if)}`, '');
+  out.push('## Why this is the ask', '');
+  out.push('**What your ask is for.** Each line is the reason for the one before it.', '');
+  const whys = list(map.whys).map(text).filter(Boolean);
+  const at = whys.findIndex((w) => same(w, goal));
+  whys.forEach((w, i) => out.push(`${i + 1}. ${i === at ? `**${w}** ← your goal` : w}${at >= 0 && i > at ? ' *(left for later)*' : ''}`));
+  out.push('', '**What your ask took for granted.**', '', '| | Your ask assumed | What happens to it |', '|---|---|---|');
+  const order = ['habit', 'limit', 'law'];
+  const does = { habit: 'It goes.', limit: 'It can be lifted.', law: 'It stays.' };
+  for (const a of list(map.assumptions).filter((x) => x && typeof x === 'object').sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind))) {
+    out.push(`| ${cell(a.kind).replace(/^./, (c) => c.toUpperCase())} | ${cell(a.assumed)} | ${does[a.kind] || ''} ${cell(a.because)} |`);
   }
+  out.push('', `**The one thing in the way today.** ${text(map.constraint)}`, '');
   const pre = list(map.premortem).filter((r) => r && typeof r === 'object');
   if (pre.length) {
-    out.push('', 'IF THE BIGGEST ONE FAILS, IT WILL BE BECAUSE');
-    for (const r of pre) out.push(`  - ${text(r.reason)} -> ${text(r.answer)}`);
+    out.push('**If it fails, it will be because:**', '');
+    for (const r of pre) out.push(`- ${text(r.reason)} → ${text(r.answer)}`);
+    out.push('');
   }
-  return out.join('\n');
+  const form = obj(map.form);
+  out.push(`**You said.** All of it: ${text(form.material)} · Rules: ${text(form.rules)} · Proof: ${text(form.proof)}`, '');
+  const others = SIZES.map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
+  if (others.length) {
+    out.push('## The other sizes', '', '| Size | By hand | The ask | Checked by | It has failed if |', '|---|---|---|---|---|');
+    for (const c of others) out.push(`| **${NAME[c.size]}** | about ${hoursText(hours(c.size))} | ${cell(c.ask)} | ${cell(obj(c.check).by)} | ${cell(c.fails_if)} |`);
+  }
+  return out.join('\n').replace(/\n+$/, '');
+}
+export const mapText = showText; // the old name
+
+/** The second form, as the input of an AskUserQuestion call: the size to run first, then the two others, then "Just the prompts". */
+export function formInput(input) {
+  const cards = cardsOf(input).filter((c) => c && typeof c === 'object');
+  const map = obj(obj(input).map);
+  const picked = cards.find((c) => c.size === map.pick) || cards[cards.length - 1];
+  const rest = [...SIZES].reverse().map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
+  const option = (c) => ({
+    label: `${NAME[c.size]}${c === picked ? ' (Recommended)' : ''}`,
+    description: `About ${hoursText(Number(obj(obj(map.sizes)[c.size]).hours))} of work by hand. Checked by ${text(obj(c.check).by)}.`,
+    preview: wrap(render(c), 76),
+  });
+  return { questions: [{ question: 'Which one do I run?', header: 'Run', multiSelect: false, options: [
+    option(picked), ...rest.map(option),
+    { label: 'Just the prompts', description: 'All three, ready to paste in a new chat. Nothing is run, nothing is logged.' },
+  ] }] };
 }
 
 /** A link that opens Claude Code with the prompt typed in. It never sends it. */
@@ -410,9 +448,10 @@ const HELP = `delusional <command>
 
   lint <cards.json>     Was the thinking done, and is each rewrite a big ask that can be checked?
                         Last line: REWRITE READY, or what to fix.
-  map <cards.json>      The thinking on one page: the whys, what the small ask assumed, the sizes, how it could fail.
-  render <cards.json> --size 100x
-                        The card as one prompt, and a link that opens Claude Code with it typed in.
+  show <cards.json>     The page the person sees: the ask to make instead, in full, why it is the ask, the other sizes.
+  form <cards.json>     The second form ("Which one do I run?"), as the input of one AskUserQuestion call.
+  render <cards.json> [--size 100x]
+                        The card as one prompt, and a link that opens Claude Code with it typed in. No size: all three.
   log <cards.json> --size 100x --result <result.txt>
                         Write down what came back. The result file holds 3 lines: REACH: 62 / PROOF: ... / STOPPED: ...
                         (or --reach 62 --proof '...' --stopped '...', in single quotes). --again logs a second run.
@@ -462,7 +501,7 @@ export function main(argv, print = console.log) {
   const str = (v) => (v === true || v === undefined ? '' : String(v));
   switch (cmd) {
     case 'lint': { const r = lint(readCards(f._[0])); print(lintReport(r)); return r.ready ? 0 : 1; }
-    case 'map': {
+    case 'show': case 'map': {
       const input = readCards(f._[0]);
       if (!isSet(input)) { print('This file is one card, with no map. The map needs { "map": {...}, "cards": [...] }.'); return 1; }
       const r = lint(input);
@@ -470,9 +509,21 @@ export function main(argv, print = console.log) {
       print(mapText(input));
       return 0;
     }
+    case 'form': {
+      const input = readCards(f._[0]);
+      if (!isSet(input)) { print('This file is one card. The form needs { "map": {...}, "cards": [...] }.'); return 1; }
+      const r = lint(input);
+      if (!r.ready) { print(lintReport(r)); return 1; }
+      print(JSON.stringify(formInput(input), null, 1));
+      return 0;
+    }
     case 'render': {
       const input = readCards(f._[0]);
       if (isSet(input) && !lint(input).ready) { print(lintReport(lint(input))); return 1; }
+      if (isSet(input) && (!f.size || f.size === true)) { // no size: all three, smallest first
+        for (const c of SIZES.map((s) => cardsOf(input).find((x) => x.size === s))) print(`## ${NAME[c.size]}\n\n${render(c)}\n\nOpen it in Claude Code: ${link(render(c))}\n`);
+        return 0;
+      }
       const card = pick(input, f.size);
       const problems = lintCard(card);
       if (problems.length) { print(`This card is not ready:\n${problems.map((p) => `  - ${p}`).join('\n')}`); return 1; }

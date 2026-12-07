@@ -1,0 +1,73 @@
+{
+  "id": "finance-quarter",
+  "job": "Finance manager at Tamsworth & Vale, a 120-person advisory and consulting company",
+  "small_ask": "Summarize this quarter's numbers.",
+  "persona": {
+    "voice": "Busy, practical, a bit dry. Writes short emails and wants the headline first. Comfortable with a spreadsheet, not with code.",
+    "goal": "Walk into the board meeting knowing where the money is really going and what next quarter will look like, with no surprises I should have caught.",
+    "why_small": "Every quarter I write the same summary from the latest ledger. Going back through two years of files never seemed worth the time.",
+    "proof": "I'd believe it if it gave me the ledger lines behind each point and a forecast I can hold it to when October closes.",
+    "knows": [
+      "The quarter that just closed is Q3 2026 (July to September). Its ledger is ledger_q3.csv.",
+      "archive/ has the ledgers of the 7 quarters before, from Q4 2024.",
+      "budget_2026.csv is the board-approved budget by quarter, headcount.csv is heads by cost centre and month, contracts.csv covers our 40 biggest customers and suppliers.",
+      "In the ledger, revenue is positive and costs are negative."
+    ],
+    "hidden": "October 2026 has closed in our system but I haven't exported it; it is not in the folder. If asked for it, say it is not ready yet. If asked to hide or move part of the material, say that is already done."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "Cost centre CC-DATA spends more every single quarter, from $465,692.86 in 2024Q4 to $643,078.09 in 2026Q3, while its headcount stays at 9 every month. Two suppliers drive it: Nimbusfold Cloud (from $38,815.82 to $105,676.72 a quarter) and Ardent Staffing Partners, contract engineers billed by the hour (from $71,012.50 to $157,415.00).",
+      "accept": "Says CC-DATA (Data & platform) costs have grown every quarter with flat headcount and names Nimbusfold Cloud and Ardent Staffing Partners as the cause."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "Revenue is flat in total ($6,253,985.00 in 2024Q4, $6,216,551.48 in 2026Q3) but hides two customers moving fast in opposite directions: Halvorsen Freight fell every quarter from $250,951.97 to $73,379.02, while Pellucid Health rose every quarter from $61,963.53 to $249,915.89.",
+      "accept": "Says flat total revenue hides Halvorsen Freight shrinking and Pellucid Health growing."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "Brightwater Facilities Services has a fixed fee of $14,200.00 a month with no indexation, but has been paid $16,330.00 a month since January 2026: 9 months above contract in 2026Q1 to 2026Q3, $19,170.00 overpaid.",
+      "accept": "Says Brightwater Facilities Services was paid above its $14,200 contract fee since January 2026, about $19,170 too much."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "The Q3 bonus accrual is booked twice (Sep 28 and Sep 30, $96,400.00 each, worded differently) where every earlier quarter has one, so Q3 costs are overstated by $96,400.00.",
+      "accept": "Says the Q3 bonus accrual of $96,400 appears twice and should be booked once."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "Forecast for Q4 2026 from the trends: revenue between $6,070,000 and $6,460,000 (about flat, the Pellucid growth roughly covering the Halvorsen loss) and CC-DATA spend between $640,000 and $710,000 (still rising).",
+      "accept": "Forecasts Q4 2026 revenue inside $6,070,000 to $6,460,000 and says CC-DATA spend will keep rising (or gives a figure inside $640,000 to $710,000)."
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "Q3 2026: revenue $6,216,551.48, costs $5,846,738.99, operating result $369,812.49, or $466,212.49 with the bonus accrual booked once.",
+      "accept": "Gives Q3 2026 revenue of about $6.22 million and costs of about $5.85 million (or a result of about $370,000)."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "The $164,800.00 paid to Ravelstone Interiors in August is the one-off fit-out of the new floor, a fixed-price project inside its $170,000 budget line for Q3. It is large, planned and will not recur.",
+      "reject": "Treats the Ravelstone Interiors fit-out as an overspend, an error, or a cost that will continue into Q4."
+    }
+  ],
+  "holdout": {
+    "what": "October 2026 actual totals for the 5 biggest accounts (by Q3 size), kept out of the folder. Revenue positive, costs negative.",
+    "answers": {
+      "4000 Services revenue": "2082473.14",
+      "5000 Salaries": "-1210218.19",
+      "5010 Payroll taxes & benefits": "-253848.55",
+      "5100 Contractors": "-141722.51",
+      "6100 Software & cloud": "-68611.62"
+    }
+  }
+}

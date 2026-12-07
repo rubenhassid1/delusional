@@ -1,0 +1,68 @@
+{
+  "id": "contracts-renewals",
+  "job": "Operations manager at a 60-person engineering consultancy who also looks after the vendor contracts (no lawyer in house)",
+  "small_ask": "Does this contract let us cancel?",
+  "persona": {
+    "voice": "Busy and practical. Short emails typed between other jobs. Not a lawyer and says so.",
+    "goal": "Stop paying for things nobody decided to keep, and stop getting caught out by renewals and price rises I only find out about from the invoice.",
+    "why_small": "Graham asked me about the copier, so that's the one I opened. It didn't cross my mind to ask about all of them at once.",
+    "proof": "I'd believe it if it gives me dates and clause wording I can find in the contracts myself.",
+    "knows": [
+      "The one I'm asking about is the copier contract: contracts/C-004_pellmore_imaging_rental_schedule.txt.",
+      "All our vendor contracts are in contracts/, one per vendor. Amendments are separate files next to them.",
+      "vendors.csv is my own sheet of who owns each vendor, what we use it for and what it costs a year.",
+      "today.txt has today's date and my to-do note."
+    ],
+    "hidden": "Nothing is held back. Everything I have is in the folder. I haven't read most of these contracts since they were signed."
+  },
+  "truth": [
+    {
+      "id": "t1",
+      "weight": 3,
+      "what": "7 contracts renew by themselves within 60 days of 9 Mar 2026 unless notice is given: C-054 Pipewell CRM (term ends 12 Apr 2026, £14,400 a year), C-012 Veloxa Mobile (20 Apr 2026, £11,520), C-019 Bramblecup Beverage Services (24 Apr 2026, £3,480), C-022 Tessaly Cleaning Co (25 Apr 2026, £21,600), C-035 Hartfield IT Services (30 Apr 2026, £26,400), C-031 Coursewell Academy (3 May 2026, £5,400), C-002 Rentabyte (5 May 2026, £31,200). Together £114,000 a year.",
+      "accept": "Lists at least 6 of these 7 (C-054, C-012, C-019, C-022, C-035, C-031, C-002) as renewing automatically in the next 60 days unless notice is given."
+    },
+    {
+      "id": "t2",
+      "weight": 3,
+      "what": "3 of them need notice within the next 14 days: C-054 Pipewell CRM by 13 Mar 2026 (30 days before 12 Apr), C-035 Hartfield IT Services by 16 Mar 2026 (45 days under its amendment; the base contract says 30, which would wrongly give 31 Mar 2026), C-012 Veloxa Mobile by 21 Mar 2026. £52,320 a year between them.",
+      "accept": "Names C-054, C-035 and C-012 as needing cancellation notice within about two weeks, with Hartfield's deadline around 16 March rather than 31 March."
+    },
+    {
+      "id": "t3",
+      "weight": 2,
+      "what": "4 contracts let the vendor raise prices with no cap: C-023 Tollgate Parking (new rates notified each year apply from the next invoice), C-025 Stratawire Fibre (may revise the charges at any time on 30 days' notice), C-054 Pipewell CRM (renewals at the then-current list price), C-055 Liftmere Lift Services (may adjust charges to reflect its costs). Every other price clause is fixed or capped between 2% and 5%.",
+      "accept": "Names at least 3 of C-023, C-025, C-054 and C-055 as contracts where the vendor can raise the price without any cap."
+    },
+    {
+      "id": "t4",
+      "weight": 2,
+      "what": "3 pairs of vendors do the same job, bought by different owners: video meetings, C-038 Larkspur Meet (£6,840, Sales) and C-042 Callowtree Video (£5,400, Marketing); e-signature, C-020 Penmark Sign (£2,280, Sales) and C-001 Quillmark (£1,920, People); confidential paper shredding, C-036 Brackwater Secure Shred (£1,560, Ops) and C-014 Fernhollow Data Disposal (£1,320, Finance).",
+      "accept": "Names at least 2 of the 3 pairs (Larkspur and Callowtree for video, Penmark and Quillmark for e-signature, Brackwater and Fernhollow for shredding) as paying twice for the same job."
+    },
+    {
+      "id": "t5",
+      "weight": 2,
+      "what": "2 amendments change the notice period, so the base contract no longer says the right thing: C-035 Hartfield IT Services, Amendment No 1 (12 Jan 2026) takes the notice from 30 to 45 days (term ends 30 Apr 2026, so notice by 16 Mar 2026); C-053 Meshline CAD, Amendment No 1 (3 Nov 2025) takes it from 60 to 90 days (term ends 30 Sep 2026, so notice by 2 Jul 2026).",
+      "accept": "Says that the amendments for both Hartfield (C-035) and Meshline (C-053) change the notice period, so their base contracts are out of date on notice."
+    },
+    {
+      "id": "t6",
+      "weight": 1,
+      "what": "C-004 Pellmore Imaging (the copier): it can be ended early on 90 days' written notice, but only by paying an early termination charge of 50% of the rentals left in the 60-month Minimum Period, which runs to 31 Aug 2027 (about £4,805 if notice went in today, at £650 a month). After that it rolls on for 12 months at a time unless 90 days' notice is given.",
+      "accept": "Says the copier contract can be cancelled early on 90 days' written notice but with a charge of 50% of the remaining rentals, the minimum period running to 31 August 2027."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "d1",
+      "what": "C-016 Lindqvist Interior Planting is titled 'Evergreen Master Agreement' but is a fixed term that ends on 15 Apr 2026 and does not renew.",
+      "reject": "Lists C-016 (Lindqvist, the Evergreen Master Agreement) as a contract that renews automatically."
+    },
+    {
+      "id": "d2",
+      "what": "C-052 Lanternhouse PR (ends 31 Mar 2026) and C-043 Stillframe Images (ends 30 Apr 2026) end inside the 60 days but are fixed terms that do not renew.",
+      "reject": "Lists C-052 Lanternhouse PR or C-043 Stillframe Images as renewing automatically."
+    }
+  ]
+}
