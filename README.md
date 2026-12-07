@@ -129,7 +129,7 @@ The seller, the 214 calls and the answers in this example are made up. Yours com
 
 **3. A second form.** "Which one do I run?" The size Claude recommends comes first, then the two others, then "Just the prompts" if you would rather paste them in a new chat yourself.
 
-**4. The result.** Claude runs the size you picked. Then a second Claude, which never saw the work, runs the check. When the check is yours to do (a part you hid, a person you named), it tells you what to do. The result is written down as a number: how far it got, what proves it, what stopped it.
+**4. The result.** Claude runs the size you picked, and starts its answer with what matters most for your goal, including what you didn't ask. Then a second Claude, which never saw the work, runs the check. When the check is yours to do (a part you hid, a person you named), it tells you what to do. The result is written down as a number: how far it got, what proves it, what stopped it.
 
 <!-- results:start -->
 ## Does it work?

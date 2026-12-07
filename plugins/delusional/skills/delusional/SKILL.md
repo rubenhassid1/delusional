@@ -33,7 +33,7 @@ Four things, in this order. Everything else you do happens between them, and the
 1. **A form**, within seconds of their ask. 4 questions, with your guesses to click.
 2. **One page.** The ask to make instead, in full, ready to paste. Under it, why it is the ask. Under that, the two other sizes.
 3. **A second form.** Which one to run, or just the prompts.
-4. **The result.** How far it got, what proves it, what stopped it.
+4. **The result.** What matters most for their goal, with what they didn't ask on top. Then how far it got, what proves it, what stopped it.
 
 Be quick before the first form: count, guess, ask. From their answers to the page, aim for 2 minutes.
 
@@ -78,7 +78,7 @@ Run `delusional home`. In that folder, read `me.md` (who they are) and run `delu
 
 Look at what you can reach: the files in this folder, and the apps connected to this session (mail, drive, CRM, meeting notes, calendar). Count it: how many calls, customers, invoices, pages, posts. One or two commands. Count records, not lines: a row with a line break inside it is still one row. That count is rule 2.
 
-Then open one or two pieces, to know what this material is and whose work it is: a count alone makes you guess the wrong job. Stop there. Don't read it all yet, and don't look at how things ended (won or lost, paid or unpaid): a check may later hide part of it from you, and that only works if you never saw it. If you did see it, say so under the page. Do notice what is not there: results that are blank or not in yet are a hidden part that already exists.
+Then open one or two pieces, to know what this material is and whose work it is: a count alone makes you guess the wrong job. Stop there. Don't read it all yet, and don't look at how things ended (won or lost, paid or unpaid): a check may later hide part of it from you, and that only works if you never saw it. Do count how many are finished (closed, paid, rated), never which way they went: the form needs that number. If you did see it, say so under the page. Do notice what is not there: results that are blank or not in yet are a hidden part that already exists.
 
 Nothing to reach? Don't make a number up. Use "every" ("every invoice of the year"), and the material becomes the `true_if` line.
 
