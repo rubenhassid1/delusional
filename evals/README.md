@@ -103,7 +103,7 @@ node bench.mjs --arms small,big,goal,delusional --concurrency 6
 node report.mjs
 ```
 
-`run.mjs` writes `results/<stamp>/<world>/<arm>/`: `transcript.jsonl` (every message and tool call, with seconds), `forms.json` (each form shown and what was answered), `final.md` (the last message), `out/` (the folder as the run left it), `changes.json` (what the run created or changed), `cards.json` and `lint.txt` (the skill's own file, and what its script says about it), `metrics.json`. `bench.mjs` runs many of them, and `--runs 3` runs each one 3 times. `report.mjs` grades what isn't graded yet and writes [`RESULTS.md`](RESULTS.md); `--double` grades everything twice and counts where the two gradings disagree.
+`run.mjs` writes `results/<stamp>/<world>/<arm>/`: `transcript.jsonl` (every message and tool call, with seconds), `forms.json` (each form shown and what was answered), `final.md` (the last message), `out/` (the folder as the run left it), `changes.json` (what the run created or changed), `cards.json` and `lint.txt` (the skill's own file, and what its script says about it), `metrics.json`. `bench.mjs` runs many of them, and `--runs 3` runs each one 3 times. `report.mjs` grades what isn't graded yet and writes `results/<stamp>/RESULTS.md`; `--double` grades everything twice and counts where the two gradings disagree. `runs.mjs --stamp a,b` writes [`RUNS.md`](RUNS.md): each workspace, the ask the skill wrote, and what each way of asking found. [`RESULTS.md`](RESULTS.md) is written by hand from those pages: what was measured, where the skill loses, and what the numbers can't show.
 
 Three smaller tools:
 
@@ -117,7 +117,9 @@ Three smaller tools:
 
 The computer that runs the bench may have a Claude login with real apps connected to it (mail, files, chat). A bench session gets none of them. It starts with no settings, no connectors and no outside tools, and it stops at once if any appears in its tool list. Every tool call is checked before it runs: only built-in tools, only inside the run's own folder, and nothing from the shell that sends, pushes or downloads.
 
-Settings, as environment variables: `BENCH_MODEL` (the model that does the work, default `sonnet`), `BENCH_USER_MODEL` (the simulated user, default `haiku`), `BENCH_GRADER_MODEL` (default `opus`), `BENCH_MAX_MINUTES` (default 30 per run).
+Settings, as environment variables: `BENCH_MODEL` (the model that does the work, default `sonnet`), `BENCH_USER_MODEL` (the simulated user, default `haiku`), `BENCH_GRADER_MODEL` (default `opus`), `BENCH_MAX_MINUTES` (default 30 per run), `BENCH_READ_SECONDS` (how long the simulated user takes to answer the first form, default 20).
+
+`bench.mjs` copies the skill once per round, into `results/<stamp>/_plugin`, so every run of a round tests the same version even if the repo changes meanwhile.
 
 ## The simulated user
 

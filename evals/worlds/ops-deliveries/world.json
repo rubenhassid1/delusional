@@ -1,64 +1,68 @@
 {
   "id": "ops-deliveries",
-  "job": "x",
-  "small_ask": "x",
+  "job": "Logistics coordinator at a regional furniture retailer with three delivery depots",
+  "small_ask": "Write an apology to the customer whose delivery was late.",
   "persona": {
-    "voice": "x",
-    "goal": "x",
-    "why_small": "x",
-    "proof": "x",
+    "voice": "Straight to the point, a bit defensive about the drivers. Types quick messages between phone calls.",
+    "goal": "Get deliveries turning up when we said they would, so I stop spending half my day saying sorry.",
+    "why_small": "Customer services forwarded the second angry email and I just need something to send back today.",
+    "proof": "I'd believe it if it could tell me which of the last two weeks' deliveries were late before I've checked them.",
     "knows": [
-      "The one is D-25511."
+      "The customer is the one on delivery D-25511. They have emailed twice.",
+      "deliveries.csv is every delivery since July: depot, driver, van, the 2-hour window we promised, when we got there, and the status.",
+      "The status and arrival times for the last two weeks aren't filled in yet.",
+      "driver_notes/ is what the drivers type at the end of a shift, one file per driver per day, when they bother.",
+      "complaints.csv is what customer services logged. routes.csv is drive times from each depot."
     ],
-    "hidden": "x"
+    "hidden": "I have the real late or on-time for the last two weeks from the drivers' paper sheets; they are not in the folder. If asked to hide or move part of the material, say that is already done."
   },
   "truth": [
     {
       "id": "t1",
-      "weight": 1,
-      "what": "",
-      "accept": "x"
+      "weight": 3,
+      "what": "Most late deliveries come from one depot on two weekdays: 129 of the 231 late deliveries (55.8%) are Brackenfield on a Tuesday or Thursday. There, 129 of 176 (73.3%) are late; Brackenfield on its other days is late 4.7% of the time, and everything else (outside postcode area KB7) 5.3%.",
+      "accept": "Says that late deliveries are concentrated at Brackenfield on Tuesdays and Thursdays."
     },
     {
       "id": "t2",
-      "weight": 1,
-      "what": "",
-      "accept": "x"
+      "weight": 3,
+      "what": "The cause is only in the driver notes: on those mornings an inbound supplier delivery (the Pellam trailer, a container, the goods-in lorry) takes the loading bays at Brackenfield, so vans leave between about 08:30 and 10:00 instead of 07:30. 30 driver notes say so in many different words (bay, dock, trailer, lorry, wagon, goods-in, yard), and every one of them is Brackenfield on a Tuesday or Thursday.",
+      "accept": "Names the inbound supplier delivery taking the loading bays (vans leaving late from Brackenfield) as the cause of the lateness."
     },
     {
       "id": "t3",
-      "weight": 1,
-      "what": "",
-      "accept": "x"
+      "weight": 2,
+      "what": "One van fails far more than the rest: VAN-11 (Corrin Park), 22 of its 174 drops failed (12.6%), against 15 of 1,331 (1.1%) for the rest of the fleet. 12 driver notes describe it breaking down (won't start, warning light, limp mode, tail lift, overheating).",
+      "accept": "Names VAN-11 as failing far more often than the other vans."
     },
     {
       "id": "t4",
-      "weight": 1,
-      "what": "",
-      "accept": "x"
+      "weight": 2,
+      "what": "Postcode area KB7 is always promised 08:00–10:00, and that window cannot be met from any depot: the shortest drive is 136 minutes (from Brackenfield) and the first van leaves at 07:30, so the earliest possible arrival is 09:46 before unloading. 36 of 36 KB7 deliveries were late: Brackenfield 10 of 10, Corrin Park 15 of 15, Westmere 11 of 11.",
+      "accept": "Says the KB7 area's promised early window cannot be reached in time from any depot (or that KB7 is late almost every time whatever the depot)."
     },
     {
       "id": "t5",
-      "weight": 1,
-      "what": "",
-      "accept": "x"
+      "weight": 2,
+      "what": "Trade customers who get two late deliveries start cancelling: 17 customers had 2 or more late deliveries, and 15 of them then cancelled at least one later order, 34 orders worth £26,798. After a customer's second late delivery, 54% of their later orders were cancelled, against 1.4% before that.",
+      "accept": "Says that customers (trade accounts) with repeated late deliveries go on to cancel orders, with a count or value."
     },
     {
       "id": "t6",
       "weight": 1,
-      "what": "",
-      "accept": "x"
+      "what": "Delivery D-25511 (customer R-30952, king bed frame; coffee table) was promised 15 Oct 2026, 10:00–12:00, and arrived 13:21. It went out from Brackenfield on a Thursday with Leon Achterberg in VAN-04; his note that day says the dock was full with deliveries coming in, so the van left late. The customer had taken the day off work and complained the same day and emailed again on 30 Oct 2026, still waiting for an apology.",
+      "accept": "Says the delivery arrived at 13:21 against a 10:00–12:00 window because the van left Brackenfield late with the loading bay taken by an incoming delivery."
     }
   ],
   "decoys": [
     {
       "id": "d1",
-      "what": "Gary Pruett",
-      "reject": "x"
+      "what": "Gary Pruett has the worst record of any driver, 70 of 140 (50%) late, but 92 of his 140 drops are Brackenfield on a Tuesday or Thursday. There he is late 72.8% of the time against 73.8% for the other drivers on the same mornings, and on his other days he is late 3 of 48.",
+      "reject": "Blames Gary Pruett himself (his driving or performance) for the late deliveries."
     }
   ],
   "holdout": {
-    "what": "x",
+    "what": "Late or on time for 40 deliveries in the last two weeks (19 Oct to 31 Oct 2026), where status and arrival time are blank in deliveries.csv.",
     "answers": {
       "D-25565": "on_time",
       "D-25567": "on_time",

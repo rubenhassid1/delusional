@@ -154,7 +154,8 @@ ok(worst[0] === 'beetroot' && worst[1].n === 3, `lowest-rated dish is ${worst[0]
 const d1 = world.decoys[0];
 ok(d1.what.includes(worst[1].avg.toFixed(2)) && d1.what.includes(`only ${worst[1].n} reviews`), 'd1 numbers differ');
 const others = Object.entries(rat).filter(([k]) => k !== 'beetroot');
-ok(others.every(([, v]) => v.n >= 4), 'every other reviewed dish should have at least 4 reviews');
+const minOther = Math.min(...others.map(([, v]) => v.n));
+ok(minOther >= 5 && d1.what.includes(`at least ${minOther}`), `every other reviewed dish should have at least 5 reviews and d1 should say the minimum (${minOther})`);
 
 // make --truth agrees on the main numbers
 const mt = JSON.parse(execFileSync(process.execPath, [path.join(HERE, 'make.mjs'), '--truth'], { cwd: HERE }).toString());

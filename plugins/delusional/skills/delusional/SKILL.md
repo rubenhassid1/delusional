@@ -20,9 +20,11 @@ $ARGUMENTS
 | exactly `on` or `off` | Run `delusional mode on` or `delusional mode off`. Say in one line what changes: when it's on, you end a small ask with the bigger one. |
 | exactly `review` | Run `delusional score` and read `asks.md` in the memory folder. Tell them their floor, what stopped the asks that fell short (group the reasons), and the one ask to make next. |
 | nothing | Use the last thing they asked for in this conversation. If you ended your last answer with a "Bigger:" line, use the ask that line was about. This is not their yes: you still show both forms. Nothing to use? Ask "What were you about to ask?" and stop. |
-| anything else | That is the small ask, even when it starts with one of the words above ("review my roadmap"). Follow the steps below. |
+| anything else | That is the small ask, even when it starts with one of the words above ("review my roadmap"). Follow the steps below. A long prompt they pasted is a small ask too: in the file, `small` is one line that sums it up, and every rule in it (a tone, a length, a thing not to say) becomes a ticked option of the `Rules` question. |
 
-**When the ask is already the right size.** A lookup ("what's the capital of Peru"), a fix ("this formula is broken") or a yes or no has no bigger version worth their time. Say "This one is the right size." and do it as typed. No form, nothing logged.
+**Only 3 asks are already the right size**, and each is answered in a line with nothing to open: a fact you know ("what's the capital of Peru"), one broken thing to fix ("this formula is broken"), a yes or no about this conversation ("did you save it?"). Say "This one is the right size." and do it as typed. No form, nothing logged.
+
+Everything else has a bigger version: a summary, a draft, a list, ideas, a review, a plan, a cleanup, and any question that needs a file opened or that someone will act on. "Does this contract let us cancel?" is a yes or no with every contract they hold behind it. They typed `/delusional`: when you hesitate, follow the steps. Nothing missing here makes an ask the right size either: no form tool, no engine, a small folder.
 
 ## What they see
 
@@ -37,16 +39,16 @@ Be quick before the first form: count, guess, ask. From their answers to the pag
 
 ## The 5 rules of a delusional ask
 
-1. **The goal, not the step.** "Summarize this call" is a step. "Why do I lose deals" is the goal.
+1. **The goal, not the step.** "Summarize this call" is a step. "Summarize all 214 calls" is the same step, 214 times. "Why do I lose deals" is the goal, and the ask is for its answer.
 2. **Every, not some.** Counted, never invented: all 214 calls, all 1,380 invoices of the year. A sample is the small version.
 3. **A bar that sounds wrong.** The result at the level of the best there is, as a number: "every page loads in under 1 second", "9 of 10 predictions right". It comes from the research or from arithmetic. Never make it up.
 4. **Proof, not opinion.** Done can be counted, and so can failure. The check is written before the work, and run by something that isn't you.
-5. **The way is yours to find.** The prompt gives the goal and the check, never the steps. And it says: use everything you have.
+5. **The way is yours to find.** The prompt gives the goal and the check, never the steps. It says: use everything you have, go through all of it, and tell me what I didn't think to ask.
 
 **It can't do more than before.** Delusional is about the size of the result. It never means acting without their yes. These three lines end every prompt, word for word:
 
 ```text
-I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers.
 
 Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
 
@@ -59,6 +61,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 **No Node here, or the command fails?** Many people have no Node, and every step still happens: the form, the page, the second form, the run, the check. A missing engine is never a reason to skip one, or to call the ask "the right size". Only these change:
 
+- The memory folder is `$DELUSIONAL_HOME` when it is set. Otherwise the nearest `.delusional` folder from here up, else `~/my-delusional`. Neither there? They have no memory yet.
 - Still write the file (step 5). Check it yourself against [references/file.md](references/file.md), line by line. If you can start a subagent, give it the file and that page and let it do the check: it has seen nothing else.
 - Write the page yourself, in the layout of [references/page.md](references/page.md).
 - Write each prompt in the 7 parts shown in step 9.
@@ -73,9 +76,9 @@ Run `delusional home`. In that folder, read `me.md` (who they are) and run `delu
 
 ### 1. Count what there is
 
-Look at what you can reach: the files in this folder, and the apps connected to this session (mail, drive, CRM, meeting notes, calendar). Count it: how many calls, customers, invoices, pages, posts. One or two commands. That count is rule 2.
+Look at what you can reach: the files in this folder, and the apps connected to this session (mail, drive, CRM, meeting notes, calendar). Count it: how many calls, customers, invoices, pages, posts. One or two commands. Count records, not lines: a row with a line break inside it is still one row. That count is rule 2.
 
-Then open one or two pieces, to know what this material is and whose work it is: a count alone makes you guess the wrong job. Stop there. Don't read it all yet, and don't look at how things ended (won or lost, paid or unpaid): a check may later hide part of it from you, and that only works if you never saw it. If you did see it, say so under the page.
+Then open one or two pieces, to know what this material is and whose work it is: a count alone makes you guess the wrong job. Stop there. Don't read it all yet, and don't look at how things ended (won or lost, paid or unpaid): a check may later hide part of it from you, and that only works if you never saw it. If you did see it, say so under the page. Do notice what is not there: results that are blank or not in yet are a hidden part that already exists.
 
 Nothing to reach? Don't make a number up. Use "every" ("every invoice of the year"), and the material becomes the `true_if` line.
 
@@ -91,6 +94,8 @@ Ask "why?" of the small ask, 3 to 5 times. Each answer is one line, and the reas
    4 Win more of the deals I already have.
 ```
 
+Climb until a line is no longer about the thing being made (the summary, the email, the wording) and is about what they are after: more money, fewer customers lost, time back, less risk. "A better burger description" climbs to "sell more burgers", then to "make more from every table". Stopping at "better descriptions for the whole menu" is the step again, only longer.
+
 These are guesses. You can't find a reason you don't know about, so the form settles it. Don't print the ladder: it goes in the form.
 
 ### 3. The form. Every time.
@@ -101,10 +106,10 @@ In the same message, just before that call, start the research: one subagent in 
 
 | Header | The question | The options |
 |---|---|---|
-| `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. |
+| `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. At most one option is about the thing they asked for: the others say what it is for. |
 | `All of it` | `What should "all of it" cover?` | 2 to 4 scopes from your count, with their numbers: "All 214 calls and the CRM", "All 214 calls", "The last 20 calls". The biggest you can reach comes first. |
 | `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
-| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "It predicts a part I hide", "[A person] says yes", "A count anyone can redo". The hardest one to fake that they can do today comes first. |
+| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "It predicts a part I hide", "[A person] says yes", "A count anyone can redo". The hardest one to fake that they can do today comes first. Offer "a part I hide" only when there are at least 100 finished cases (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Then offer a recount by a second Claude that starts from the files. |
 
 How to write an option: the `label` is 1 to 5 words, the `description` is the full line in their words. Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
 
@@ -130,7 +135,7 @@ Three short pieces of thinking. They go in the file, and on the page under the p
 | Kind | What it is | What happens to it |
 |---|---|---|
 | `law` | True whatever the tools: a fact, a date, the law, arithmetic. And every rule they just gave you in the form. | It stays. Every card respects it. |
-| `limit` | True today: time, money, access, a permission. | It can be lifted, and the card says how. |
+| `limit` | True today: time, money, access, a permission. | It can be lifted, and the card says how. One that can't be lifted is a law. |
 | `habit` | True only because a person used to do this by hand. | It goes. |
 
 At least one is a habit, or there is nothing to make bigger. Rarely are all of them habits.
@@ -151,6 +156,10 @@ The sizes come straight from step 4:
 
 Write `delusional` first, then walk down. If you start from the small ask and work up, every size stays close to it. Three different asks, never one ask with bigger adjectives.
 
+**Ask for the goal's answer, not for a bigger pile of the step.** They asked for a thank-you email, and the goal is to keep donors giving. 112 thank-you emails with 0 mistakes is the step, 112 times. The ask is: who stopped giving, why, what that costs, and what to send to each of them. What they typed comes last in the ask, made from what was found ("then write the thank-you from it"), or not at all.
+
+So `done` says what they will hold, in this order: what is true (each finding with its count, what it is worth in money, time or people, and where it comes from), what to do about it, then the thing they asked for. A `done` that is only "all 112, exact" is the wrong ask.
+
 Test the `delusional` bar before you keep it: would a careful professional promise this number to a client? Then it is too low, and it belongs to `100x`. They asked for "faster": `10x` is the score the field calls good, `100x` is the fastest site of its kind, and `delusional` is every page on screen in under a second on a cheap phone, because a page that size can't arrive sooner. Say where each number comes from in `number`: the link, or the arithmetic.
 
 For each size, also write:
@@ -168,6 +177,8 @@ Before anyone sees it:
 **It already failed.** Imagine the `delusional` card was run and failed. Write at least 2 reasons, and next to each the line of the card that deals with it. A reason nothing deals with gets "nothing yet", and becomes that card's `true_if`.
 
 **It was faked.** For each card: how would a lazy agent pass this check without doing the work? Made-up rows, a quote that isn't on the page, the hard cases left out, its own grading? If you find a way, tighten the check until that way fails. The list of fakes is in [references/checks.md](references/checks.md).
+
+**It only checks the copying.** "Every total ties to the cent", "every quote is in its file", "every line fits": those prove the result was copied right. They don't prove it is the answer, or that nothing bigger was missed. Keep them, and add what tests the answer: someone who starts from the material and the goal, recounts each finding, and looks for what is missing.
 
 Then choose `map.pick`, the size they see first: `delusional`. They came for that one, and every prompt ends with a way to fall short honestly. Step down to `100x` only when the `delusional` check can't be run this week (the person isn't there, there is nothing to hide, the tool doesn't exist), and say so under the page. Never under their floor.
 
@@ -206,7 +217,14 @@ Never run a card they haven't picked. No `AskUserQuestion` tool? End the page wi
 
 ### 9. Run it
 
-For a `holdout` card, first ask them to move the hidden part where you can't open it, and wait until they say it is done. Copy the file before you start (`<file>.before.json`): the referee gets the copy, so a card edited during the work can't grade itself.
+Copy the file before you start (`<file>.before.json`): the referee gets the copy, so a card edited during the work can't grade itself.
+
+A `holdout` card needs a part you have not seen. They picked that proof, so don't ask again:
+
+1. **A part is already out of reach**: they said they kept some back, or some results are blank or not in yet. Use that part as it is.
+2. **Otherwise, split it yourself.** A short script moves that part into a folder named `hidden`, and prints nothing from it. Hide a tenth of the finished cases, never more than a fifth. Fewer than 100 finished cases? Hide nothing: tell them in one line that there are too few to hide any, and have the referee recount every finding from the files instead. You never open that folder. The referee does, after your predictions are saved. Tell them in one line before you start, and again in the result: this is weaker than hiding it themselves, because you know where the file is.
+
+Save your predictions to a file before anything from the hidden part is opened, by you or by anyone. The hidden part is one test of the answer. It is not the work: the findings on everything else still come first.
 
 ```bash
 delusional render <file.json> --size <size>
@@ -223,18 +241,24 @@ The check is <check.by>, never your opinion or mine: <check.how>
 
 It has failed if: <fails_if>
 
-I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers.
 
 Whatever you do: <rules>. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
 
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Run that prompt yourself, here, as if they had just typed it. What you make goes in the folder they are working in, never in the memory folder. Mean the fifth part: split the work between agents, write code for what code does better, go through all of the material and not a sample. Work until it is done or something outside you stops it. If you have to make the ask smaller along the way, say so the moment you do it. Never shrink it quietly.
+Run that prompt yourself, here, as if they had just typed it. What you make goes in the folder they are working in, never in the memory folder. Mean the fifth part:
+
+- **Words are read, not searched.** Calls, emails, notes, reviews, CVs: every one is read in full. More than you can read in one go? Split them in batches, one agent per batch, at the same time, and each brings back what it found with the quote and the file name. A keyword count is a search: people say the same thing in ten different ways, and a search finds one. "Approximate, from matching phrases" is not a finding: read them, or don't claim it.
+- **Tables are counted by code**, every row. Then cross every file with every other one. What matters is usually where two of them meet: the orders and the emails, the donors and the call notes, the prices and the sales.
+- **Look for what they didn't ask.** Before you call it done, go through the material once more with only their goal in mind: what in here matters for it and is not in your result? What is losing money, about to be missed, said by many people in different words, or true of the very thing they asked about? Each one gets its count and where it is. This list is part of the result, at its top.
+
+Work until it is done or something outside you stops it. If you have to make the ask smaller along the way, say so the moment you do it. Never shrink it quietly.
 
 ### 10. Let someone else grade it
 
-When the work stops, send a new subagent with the brief in [references/referee.md](references/referee.md), the copy of the card, and where the result is. It has no memory of the work. It runs the check as written and returns three lines: `REACH`, `PROOF`, `STOPPED`. Wait for it before you say anything: never end your turn on "waiting for the referee".
+When the work stops, send a new subagent with the brief in [references/referee.md](references/referee.md), the copy of the card, and where the result is. It has no memory of the work. It runs the check as written and returns three lines: `REACH`, `PROOF`, `STOPPED`. It may add a fourth, `MISSED`: something that matters for the goal and is not in the result. Then go and get it, check it yourself against the material, and add it to the result. Once: no second referee. Wait for the referee before you say anything: never end your turn on "waiting for the referee".
 
 When the check belongs to the user (a part they hid, a person they named), the referee grades what it can and says what the user has to do. Tell them, and wait. Log once, when their answer is in.
 
@@ -248,17 +272,18 @@ Save the referee's three lines to a file, exactly as they came, and give the fil
 delusional log <file.json> --size <size> --result <result.txt>
 ```
 
-If the memory folder is the top of its own git repo and has a remote, save it:
+If the memory folder is the top of its own git repo and has a remote, save it. If it isn't, say nothing about it:
 
 ```bash
 cd "$(delusional home)" && [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$(pwd -P)" ] && git add . && git commit -q -m "One more ask" && git push -q
 ```
 
-Then tell them: where the result is, the 3 things in it they most need to know, and in 4 lines at most how far it got, what proves it, what stopped it, and what would have to be true to get the rest. If the engine printed `FLOOR MOVED UP`, say that too. End there. Don't ask if they want more.
+Then tell them: where the result is, the 3 things in it they most need to know (what they didn't ask and matters most comes first, with its numbers), and in 4 lines at most how far it got, what proves it, what stopped it, and what would have to be true to get the rest. If the engine printed `FLOOR MOVED UP`, say that too. End there. Don't ask if they want more.
 
 ## How to talk
 
 - Plain words, short lines. No "ambitious", "bold", "unlock", "game-changing".
+- Never show a field name from the file (`true_if`, `fails_if`, `map.pick`). Say what it is: "the 'for it to work' line", "the failure line".
 - Never name the method while you run it: no "premortem", no "first principles", no author. They see a form, a page and a result. If they ask why a step exists, answer from [references/method.md](references/method.md).
 - Report the number the check gave, never a rounder or kinder one. A delusional ask that gets to 40% is a normal result: say 40%, and what stopped it.
 - If the check was not run, the work is not done. Say "not checked yet".

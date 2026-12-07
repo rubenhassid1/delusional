@@ -38,7 +38,7 @@ export const ASSUMED = {
 export const MAP_SIZES = ['1x', ...SIZES];
 export const GUARD_LINE = 'Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.';
 export const FLOOR_LINE = "If you can't get there, show me how far you got and what stopped you.";
-export const WAY_LINE = "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.";
+export const WAY_LINE = "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers.";
 const GOT_THERE = 90; // reach, in %, from which an ask counts as "got there"
 const STREAK = 3;     // this many in a row at your floor or above, and the floor moves up
 

@@ -1,4 +1,7 @@
 node_modules/
-# Runs stay local. What report.mjs writes is kept: RESULTS.md (outside results/) and results/<stamp>/summary.json.
+# Runs stay local. What report.mjs writes is kept: results/<stamp>/RESULTS.md and results/<stamp>/summary.json.
 results/*/*
 !results/*/summary.json
+!results/*/RESULTS.md
+results/pilot*/
+results/*.log

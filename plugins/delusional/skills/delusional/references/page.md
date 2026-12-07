@@ -27,7 +27,9 @@ you got right, and 5 of 10 means the patterns explain nothing.
 It has failed if: 5 or fewer of the 10 predictions are right. That is a coin flip.
 
 I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
-agents, code, the web, and the time it takes.
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
 
 Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
 publishes, pays, deletes or overwrites stays a draft until I say yes.

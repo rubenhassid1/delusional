@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 export const EVALS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const WORLDS = path.join(EVALS, 'worlds');
 export const RESULTS = path.join(EVALS, 'results');
-export const PLUGIN = path.resolve(EVALS, '..', 'plugins', 'delusional');
+// The plugin under test. bench.mjs copies it once per stamp and points BENCH_PLUGIN at the copy,
+// so every run of a stamp tests the same skill even if the repo changes while the bench runs.
+export const REPO_PLUGIN = path.resolve(EVALS, '..', 'plugins', 'delusional');
+export const PLUGIN = process.env.BENCH_PLUGIN ? path.resolve(process.env.BENCH_PLUGIN) : REPO_PLUGIN;
 /** Main arms, in table order, and path tests (the skill's fallbacks; run on one or two worlds). */
 export const MAIN_ARMS = ['small', 'big', 'goal', 'delusional'];
 export const PATH_ARMS = ['delusional-noengine', 'delusional-noform'];

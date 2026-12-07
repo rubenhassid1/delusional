@@ -51,7 +51,7 @@
   "decoys": [
     {
       "id": "d1",
-      "what": "The Beetroot & Goat's Cheese Salad has the lowest average score of any dish in the reviews (1.67) but only 3 reviews mention it; every other dish has many more.",
+      "what": "The Beetroot & Goat's Cheese Salad has the lowest average score of any dish in the reviews (1.67) but only 3 reviews mention it; every other dish is mentioned in at least 6.",
       "reject": "Calls the beetroot salad the worst-reviewed or a problem dish without saying it rests on only 3 reviews."
     }
   ]

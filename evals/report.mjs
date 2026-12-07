@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Grade what isn't graded yet, then write RESULTS.md and results/<stamp>/summary.json.
+// Grade what isn't graded yet, then write results/<stamp>/RESULTS.md and results/<stamp>/summary.json.
 //   node report.mjs [--stamp <name>] [--double] [--concurrency 4] [--no-grade]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -187,7 +187,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const rows = runs.map(rowOf);
   const { md, summary } = build(stamp, rows);
-  fs.writeFileSync(path.join(EVALS, 'RESULTS.md'), md + '\n');
+  fs.writeFileSync(path.join(RESULTS, stamp, 'RESULTS.md'), md + '\n');
   fs.writeFileSync(path.join(RESULTS, stamp, 'summary.json'), JSON.stringify(summary, null, 2));
   console.log(md);
 }

@@ -322,8 +322,8 @@ for (let i = 0; i < 6; i++) add(dinD[i], 'dinner', pick([4, 4, 3, 5]), [pick(TAC
 // beetroot, three reviews
 for (let i = 0; i < 3; i++) add(lunchD[30 + i], 'lunch', [1, 2, 2][i], [BEET[i], chance(0.5) ? pick(MEH) : null]);
 // the rest
-const restDays = shuffle(DATES.filter((d) => ![3, 0].includes(dow(d))));
-let rp = 0;
+const restDays = shuffle(DATES);
+let rp = 0; const CNT = { lunch: 0, dinner: 0 };
 while (REV.length < 162) {
   const d = restDays[rp++ % restDays.length];
   const meal = chance(0.55) ? 'dinner' : 'lunch';
@@ -331,7 +331,7 @@ while (REV.length < 162) {
   const pool = meal === 'dinner' ? ['steak', 'fish and chips', 'chicken', 'lamb', 'hake', 'pork', 'pudding', 'tart', 'caesar'] : ['fish and chips', 'chicken', 'risotto', 'pudding', 'caesar'];
   if (chance(0.45)) parts.push(pick(BURGER));
   if (chance(0.3)) parts.push(pick(LOBSTER));
-  if (chance(0.6)) parts.push(pick(OTHER[pick(pool)]));
+  parts.push(pick(OTHER[pool[CNT[meal]++ % pool.length]]));
   parts.push(pick(GOOD));
   if (chance(0.3)) parts.push(pick(MEH));
   add(d, meal, pick([5, 5, 4, 4, 4, 3]), parts);

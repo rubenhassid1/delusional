@@ -16,9 +16,9 @@ export function gallery() {
   const out = [
     '# 8 small asks, made delusional',
     '',
-    'Each small ask below is shown with the page Claude prints for it, then at three sizes. Every prompt names what checks it and what failure looks like, and ends with the same two lines.',
+    'Each small ask below is shown with the page Claude prints for it, then at three sizes. Every prompt names what checks it and what failure looks like, and ends with the same three lines.',
     '',
-    'The people, the answers and the counts in the maps are made up, to show the shape. Yours come from the form and from your own material.',
+    'The people, the answers and the counts on these pages are made up, to show the shape. Yours come from the form and from your own material.',
     '',
     'The links open Claude Code with the prompt typed in. Nothing is sent until you press Enter.',
     '',

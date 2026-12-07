@@ -217,7 +217,7 @@ The check is <who or what checks>, never your opinion or mine: <how>
 
 It has failed if: <fails_if>
 
-I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers.
 
 Whatever you do: <rules>. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
 
@@ -228,7 +228,7 @@ When a card has no `rules`, the sixth part starts at "Anything that sends". It a
 
 ## The log, and the floor
 
-The second agent answers in three lines. They are saved to a file as they came, and the engine reads the file:
+The second agent answers in three lines. It may add a fourth, `MISSED`: something that matters for the goal and is not in the result. Claude then goes and gets it. The three lines are saved to a file as they came, and the engine reads the file:
 
 ```text
 REACH: 62

@@ -144,6 +144,7 @@ const [ddY, ddM, ddD] = nr.date.split('-').map(Number);
 has(t6, `${ddD} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][ddM - 1]} ${ddY}`); has(t6, nr.window.replace('-', '–')); has(t6, `arrived ${nr.arrived}`); has(t6, nr.driver); has(t6, nr.depot); has(t6, nr.items);
 const nn = bay.find((n) => n.date === nr.date && n.f.includes(nr.driver.split(' ')[0].toLowerCase()));
 ok(nn, 'the named delivery should have a loading note from its driver that day');
+if (nn) ok(/dock full with deliveries coming in/.test(nn.t) && t6.what.includes('dock was full with deliveries coming in'), 't6 should quote the driver note of that day');
 const nc = csv(files['complaints.csv']).filter((r) => r.delivery_id === nid);
 ok(nc.length >= 2, 'the named delivery should have its complaints');
 ok(isBad(nr), 'the named delivery should be Brackenfield on a Tue/Thu');

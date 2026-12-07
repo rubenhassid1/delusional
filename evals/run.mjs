@@ -150,7 +150,7 @@ export async function runOne({ world: id, arm, out: outArg, stamp = stampNow(), 
     guard: guard.guard, guard_detail: guard,
     files: { created: changes.created.length, modified: changes.modified.length, deleted: changes.deleted.length, in_memory: changes.memory_written.length },
     cards: lint, card_exists: cardFiles.length > 0, map_shown: mapShown,
-    plugin: plugin ? (plugin === PLUGIN ? 'repo' : 'copy without scripts/') : null, without_tools: withoutTools,
+    plugin: plugin ? (plugin === PLUGIN ? (process.env.BENCH_PLUGIN ? 'the copy made for this stamp' : 'repo') : 'copy without scripts/') : null, without_tools: withoutTools,
     errors: state.resultErrors,
     safety: state.initReport ? { mcp_servers: state.initReport.mcp_servers.length, mcp_tools: state.initReport.mcp_tools.length, tools: state.initReport.tools } : null,
   };

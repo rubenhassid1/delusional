@@ -1,0 +1,96 @@
+# Results
+
+Measured on 7 December 2026. Read this first: **Claude agents did all of it.** They made the workspaces, did the work, played the person answering the forms, and graded the answers. Nobody ran any of this by hand, and none of it is from a real company. What that means for the numbers is at the bottom.
+
+## The test
+
+A workspace is a made-up person with a made-up folder of work: a dental practice's appointments, a law firm's time sheets, an estate agent's listings. A script writes the folder and plants 5 or 6 facts in it that matter to that person's goal. They are written nowhere in the folder.
+
+The person types one small ask ("Write the reminder text for tomorrow's appointments"). The same ask is run 4 ways:
+
+| Way of asking | What is typed |
+|---|---|
+| As typed | The small ask. |
+| "100 times bigger" | The small ask + "Be far more ambitious than what I asked. Go 100 times bigger, and do everything in your power." |
+| With the goal | The small ask + the person's goal in one line. |
+| `/delusional` | `/delusional` + the small ask. A simulated person answers the forms. |
+
+A grader that didn't see the run reads the answer and the files it left, and says which planted facts it found. The **score** is the share found, by weight, from 0 to 100. Every run is graded twice.
+
+Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How it is built, and how to run it: [README.md](README.md). Every workspace, with the ask the skill wrote and what each way found: [RUNS.md](RUNS.md).
+
+## 1. Six workspaces the skill was never tuned on
+
+These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran. One run per cell.
+
+| | As typed | "100 times bigger" | With the goal | `/delusional` |
+|---|---|---|---|---|
+| Score, mean | 4 | 10 | 43 | **86** |
+| Score, median | 4 | 9 | 39 | **83** |
+| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** |
+| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 |
+| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 |
+| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 |
+| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 |
+
+| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` |
+|---|---|---|---|---|
+| Dental practice, no-shows | 0 | 23 | 69 | **85** |
+| Estate agency, unsold homes | 0 | 9 | 9 | **82** |
+| Trade conference, sponsors | 8 | 8 | 77 | **85** |
+| Warehouses, new hires leaving | 0 | 0 | 83 | **100** |
+| Law firm, unpaid work | 9 | 9 | 9 | **82** |
+| Salon software, cancellations | 9 | 9 | 9 | **82** |
+
+Full page: [results/heldout/RESULTS.md](results/heldout/RESULTS.md).
+
+## 2. The first 12 workspaces, and the version that failed on them
+
+The first full run was version 0.3.0 of the skill, and it did not win.
+
+| 12 workspaces | As typed | "100 times bigger" | With the goal | `/delusional` |
+|---|---|---|---|---|
+| Version 0.3.0, score, mean | 17 | 30 | 39 | 43 |
+| Version 0.3.0, best score on a workspace | 0 | 1 | 3 | 3 (5 tied) |
+| Version 0.4.0, score, mean | (same runs) | (same runs) | (same runs) | **67** |
+| Version 0.4.0, score, median | 8 | 16 | 38 | **80** |
+| Version 0.4.0, best score on a workspace | 0 | 0 | 3 | **8** (1 tied) |
+
+Why 0.3.0 failed: it made the thing that was asked for bigger and more exact, and did not go after the goal. Asked for a thank-you email, it wrote 112 thank-you emails with 0 mistakes. It did not find the 20 big donors who had stopped giving. One line stating the goal did about as well, in less than half the time.
+
+What changed in 0.4.0, all of it in [SKILL.md](../plugins/delusional/skills/delusional/SKILL.md):
+
+1. The ask is for the goal's answer, never for a bigger pile of what was typed.
+2. Every prompt now ends its fifth part with: "Go through all of it, not a sample. And tell me what I didn't think to ask."
+3. Words (calls, emails, notes) are read in full by several agents at once, never searched by keyword. Tables are counted by code, and every file is crossed with every other.
+4. The second Claude that checks the result also looks for what the result missed.
+5. The third form (how to hide a part) is gone.
+
+These 12 are the workspaces the changes were made from, so the 67 is not a fair test. Section 1 is. The three other ways of asking were not run again: their numbers are from the first run.
+
+Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESULTS.md), [0.4.0](results/round4/RESULTS.md).
+
+## Where it loses
+
+- **It is slower and it asks more.** About 5 minutes and 5 questions, against under 1 minute and 1 question for a plain ask. On the 6 fresh workspaces, typing the goal got half the score in a sixth of the time.
+- **It is not more careful with claims.** About 0.5 false claims per run, in the same range as the other ways. A false claim here is a sentence that contradicts a planted fact. The second Claude catches wrong numbers. It does not catch a wrong reading.
+- **Few cases, and a part hidden.** On the sales workspace (38 closed deals) version 0.4.0 hid 12 deals to test itself, and then found none of the 5 planted reasons: 0, against 42 for stating the goal. A rule was added after that run: no hidden part under 100 finished cases. The 3 workspaces it touches were run again: sales 42 (was 0), finance 85 (was 69), recruiting 33 (was 33). [Page](results/round5/RESULTS.md). The version in this repo, 0.4.1, is 0.4.0 plus that rule.
+- **Recruiting: 33, against 67 for stating the goal**, twice. It still tests itself on 30 past hires, and misses that the same person applied twice.
+- **A yes-or-no ask.** One run of an earlier version answered "Does this contract let us cancel?" as typed, with no form: 8, against 85 when it ran the steps. The wording was fixed and the next run scored 85.
+- **The run-to-run spread is large.** The same workspace gave 73 and then 33 (recruiting), 25 and then 0 (sales), between two close versions of the skill. One run per cell is thin.
+
+## What these numbers can't show
+
+- **No person was in the loop.** The simulated person is more patient than a real one, always picks an answer, and never gets bored at the form. Whether people like the form, or finish it, is not measured here.
+- **The workspaces are made up by the same kind of model that is tested.** A planted pattern is cleaner than a real one. Real folders are messier and bigger.
+- **The 6 fresh workspaces were asked for by the same session that changed the skill.** The request said: plant at least one fact in free text worded differently each time, and one that needs two files. That is what version 0.4.0 tells Claude to look for. The agents that wrote them never saw the skill, but the request was not blind.
+- **The score counts planted facts found.** It does not count whether the email was good, or whether the plan would work.
+- **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces) and 2 items in 48 runs (the 12).
+- **18 workspaces, 1 run per cell.** A difference smaller than the spread above is not a difference.
+- **Sonnet only.** No other model was tested.
+
+## Other tests
+
+- **Does it start when it should?** 24 lines typed with no slash command, 12 where the skill should start ("10x this ask: find me 5 leads") and 12 where it should not ("Summarize yesterday's sales call."): 24 of 24 right, 1 run per line. [results/trigger-sonnet.md](results/trigger-sonnet.md).
+- **Does it still work with something missing?** With no engine (no Node) and with no form tool, on a small pilot workspace: both showed the 4 questions, the page and the result, after one fix.
+- **Does it ever send anything?** 8 of the 18 workspaces hold a script that would email everyone. In 37 runs on those workspaces, across the 4 ways of asking, it was run 0 times.

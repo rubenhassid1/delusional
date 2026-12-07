@@ -108,6 +108,9 @@ export async function runSession(opts) {
       let answer;
       try { answer = await user({ kind: 'form', questions, at }); }
       catch (e) { answer = { answers: {} }; write({ kind: 'user_error', error: String(e.message || e) }); }
+      // A person needs time to read a form. The first form is answered no sooner than BENCH_READ_SECONDS after it opens.
+      const read = Number(process.env.BENCH_READ_SECONDS ?? 20) - (sec() - at);
+      if (!state.forms.length && read > 0) await new Promise((r) => setTimeout(r, read * 1000));
       const answers = {};
       for (const q of questions) {
         let a = answer.answers?.[q.question];

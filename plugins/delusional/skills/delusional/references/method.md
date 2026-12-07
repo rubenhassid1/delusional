@@ -144,6 +144,8 @@ Help desks have a name for this, the XY problem: someone asks
 
 **What the skill does.** It never makes the X bigger. A summary of 214 calls is 214 summaries, and nobody wants that. It finds the Y first, and the sizes are sizes of the Y.
 
+**Where it stopped working, in this repo's own test.** Version 0.3.0 had this rule and broke it. On 12 made-up workspaces it was asked for a thank-you email and wrote 112 of them with 0 mistakes, and it was asked for one menu line and rewrote all 17. It scored 43 out of 100 on what mattered to the owner, against 39 for one line stating the goal. A bigger X is the easy thing to write, because it can be counted. So the skill now says it in three places: the ask is for the goal's answer, what was typed comes last, and every prompt ends with "tell me what I didn't think to ask". The numbers are in [the results](https://github.com/rubenhassid1/delusional/blob/main/evals/RESULTS.md).
+
 ### 3. Ask why, one step up each time
 
 Taiichi Ohno built this into how Toyota finds the cause of a defect: ask "why?" five times,
@@ -285,7 +287,7 @@ The intent is written down, and it says what success is. US Army Field Manual 5-
 
 ([Wikipedia, Intent (military)](https://en.wikipedia.org/wiki/Intent_(military)).)
 
-**What the skill does.** This is rule 5, "The way is yours to find", and the fifth part of every prompt: "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes." The prompt gives the result and the reason. The method is left to the agent.
+**What the skill does.** This is rule 5, "The way is yours to find", and the fifth part of every prompt: "I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers." The prompt gives the result and the reason. The method is left to the agent.
 
 **Where it stops working.** The same page, in Wikipedia's summary of a study by Shattuck and Woods (2000), reports that commanders
 
@@ -481,6 +483,8 @@ and when that data was never used along the way,
 
 **What the skill does.** This is one of the strongest of the 7 checks, and 3 of the 8 examples end with it. You move 10 deals, 10 customers or 8 past quarters where Claude can't open them. Claude writes its answers down. Then you compare. A pattern that can't predict what it never saw explains nothing, however good it reads.
 
+**Where it stops working.** With few cases. A coin gets 7 or more right out of 10 about 1 time in 6 (176 of the 1,024 ways 10 flips can fall), so 10 hidden cases prove little alone. And every case you hide is one the answer can't be built from. In this repo's own test, on a made-up folder with 38 closed deals, the skill hid 12 of them and then found none of the reasons planted in the calls. So the skill offers this check only when there are at least 100 finished cases, hides a tenth of them, and otherwise has a second Claude recount every finding from the files.
+
 ### 16. Any number you aim at gets gamed
 
 Two versions of the same warning. Goodhart's law, in the form most people know:
@@ -527,7 +531,7 @@ Felix Rieseberg of Anthropic, in his guide to asking models for more:
 
 ([Felix Rieseberg](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/).)
 
-**What the skill does.** When the work stops, a new agent that never saw it gets the card and the result, and runs the check as written. It returns three lines: how far, what proves it, what stopped it. It starts from the idea that the work is not done. When the check belongs to you (a part you hid, a person you named), it grades what it can and tells you what is yours to do.
+**What the skill does.** When the work stops, a new agent that never saw it gets the card and the result, and runs the check as written. It returns three lines: how far, what proves it, what stopped it. It starts from the idea that the work is not done. Then it looks at the material itself for something that matters for the goal and is not in the result, and adds a fourth line when it finds one. When the check belongs to you (a part you hid, a person you named), it grades what it can and tells you what is yours to do.
 
 ### 19. The page is a model
 
@@ -545,7 +549,7 @@ The ladder, the three kinds of assumption, the hours: all of it is a model of yo
 
 ## Part 5. What this method can't do
 
-- **It has not been tested as a whole.** Each idea above has a long record on its own. Nobody has measured whether these 12 steps (0 to 11) in this order produce better results from an AI model than a plain big ask. The log in your memory folder is the first measurement, and it is yours.
+- **It has not been tested on real work.** Each idea above has a long record on its own. The 12 steps together (0 to 11) were tested on 18 made-up workspaces, run and graded by Claude agents: the skill found more of what was planted there than a plain ask, "go 100 times bigger" or the goal in one line ([the results](https://github.com/rubenhassid1/delusional/blob/main/evals/RESULTS.md), with where it loses). No person has been measured using it. The log in your memory folder is the first real measurement, and it is yours.
 - **It can't know your goal.** It can guess 2 to 4 and let you pick. A wrong pick makes the wrong thing bigger.
 - **Hours by hand are estimates.** The true number can be 10 times more or 10 times less.
 - **A check proves what it checks.** Ten hidden deals predicted well says the patterns hold on those ten. It is evidence, never a guarantee about the next one.

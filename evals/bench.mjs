@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { ARMS, DEFAULT_ARMS, EVALS, RESULTS, listWorlds, runDirFor, stampNow } from './lib/world.mjs';
+import { ARMS, DEFAULT_ARMS, EVALS, RESULTS, REPO_PLUGIN, listWorlds, runDirFor, stampNow } from './lib/world.mjs';
 import { args } from './run.mjs';
 
 const a = args(process.argv.slice(2));
@@ -17,6 +17,12 @@ const runs = Number(a.runs || 1);
 const concurrency = Number(a.concurrency || 6);
 const logs = path.join(RESULTS, stamp, '_logs');
 fs.mkdirSync(logs, { recursive: true });
+// One copy of the plugin per stamp: every run of this stamp tests the same skill.
+const frozen = path.join(RESULTS, stamp, '_plugin');
+if (!process.env.BENCH_PLUGIN) {
+  if (!fs.existsSync(frozen)) fs.cpSync(REPO_PLUGIN, frozen, { recursive: true });
+  process.env.BENCH_PLUGIN = frozen;
+}
 
 const jobs = [];
 for (const w of worlds) for (const arm of arms) for (let k = 1; k <= runs; k++) {

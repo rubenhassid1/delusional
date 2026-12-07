@@ -77,7 +77,9 @@ claude plugin install delusional@delusional
 > It has failed if: 5 or fewer of the 10 predictions are right. That is a coin flip.
 >
 > I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
-> agents, code, the web, and the time it takes.
+> agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+> what I didn't think to ask: what you found that matters most for this, biggest first, with its
+> numbers.
 >
 > Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
 > publishes, pays, deletes or overwrites stays a draft until I say yes.
@@ -130,6 +132,35 @@ The seller, the 214 calls and the answers in this example are made up. Yours com
 **4. The result.** Claude runs the size you picked. Then a second Claude, which never saw the work, runs the check. When the check is yours to do (a part you hid, a person you named), it tells you what to do. The result is written down as a number: how far it got, what proves it, what stopped it.
 
 <!-- results:start -->
+## Does it work?
+
+It was tested on 18 made-up workspaces: a dental practice's appointments, a law firm's time sheets, an estate agent's listings. Each folder has 5 or 6 facts planted in it that matter to its owner. The owner types one small ask, 4 different ways, and a grader counts the planted facts each answer found.
+
+**Claude agents did all of it**: they made the folders, did the work, answered the forms and graded. No person ran these, and no real company is in them.
+
+On the 6 workspaces the skill was never tuned on:
+
+| Asked as | Planted facts found, of 100 | Minutes |
+|---|---|---|
+| The small ask, as typed | 4 | 0.5 |
+| + "Go 100 times bigger, and do everything in your power." | 10 | 1.2 |
+| + the goal, in one line | 43 | 0.9 |
+| `/delusional` + the small ask | **86** | 5.1 |
+
+One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
+
+> Find the cause of stalled listings across all 160 listings, 2,154 enquiries, 179 price cuts, 431 valuations, 282 local sales and 59 viewing notes. Say what it costs us, what to change, and which portal earns its £1,790 a month. Then give the Hadleys the evidence on price, a plan for 14 Elm Road, and its listing.
+
+It came back with the listing, and with what nobody asked for. 68 of the 160 homes went on more than 5% above the agency's own valuation, and took a median of 153 days against 31. 21 viewing notes said the home looked bigger online, all of them on homes photographed in-house. One portal costs £531 per viewing, against £124 for the other. The second Claude that checked the work found one more thing it had missed (valuation reports sent late lose the seller), so the run was scored 50%, and said so.
+
+Where it loses, in short:
+
+- It takes about 5 minutes and 5 answers. A plain ask takes under 1 minute.
+- The first version tested (0.3.0) did not beat "state your goal in one line": 43 against 39. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
+- It makes about as many false claims as a plain ask: 3 of its 6 runs here had one.
+- On 3 of the first 12 workspaces, stating the goal did better.
+
+All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->
 
 ## Why
@@ -175,15 +206,15 @@ And the sentence the whole thing rests on, from Pólya:
 
 One call can't tell you why you lose deals. All of them can. The page is there for the second half of that sentence.
 
-The full method is one page: 19 ideas, each with its source and what the skill does with it. Where an idea has a known weak side, the page says so. It includes the research that says big goals can backfire, and what the skill does about it. **[Read the method](plugins/delusional/skills/delusional/references/method.md).**
+The full method is one page: 27 ideas, each with its source and what the skill does with it. Where an idea has a known weak side, the page says so. It includes the research that says big goals can backfire, and what the skill does about it. **[Read the method](plugins/delusional/skills/delusional/references/method.md).**
 
 ## The 5 rules of a delusional ask
 
-1. **The goal, not the step.** "Summarize this call" is a step. "Why do I lose deals" is the goal.
+1. **The goal, not the step.** "Summarize this call" is a step. "Summarize all 214 calls" is the same step, 214 times. "Why do I lose deals" is the goal, and the ask is for its answer.
 2. **Every, not some.** Counted, never invented: all 214 calls, all 1,380 invoices of the year. A sample is the small version.
 3. **A bar that sounds wrong.** The result at the level of the best there is, as a number: "every page loads in under 1 second", "9 of 10 predictions right". It comes from research or from arithmetic, never from thin air.
 4. **Proof, not opinion.** Done can be counted, and so can failure. The check is written before the work, and run by something that isn't Claude.
-5. **The way is Claude's to find.** The prompt gives the goal and the check, never the steps. And it says: use everything you have.
+5. **The way is Claude's to find.** The prompt gives the goal and the check, never the steps. It says: use everything you have, go through all of it, and tell me what I didn't think to ask.
 
 And one rule that never moves: **Claude can't do more than it could before.** Anything that sends, publishes, pays, deletes or overwrites stays a draft until you say yes. That line is in every prompt.
 
@@ -198,7 +229,7 @@ The check is <what or who checks>, never your opinion or mine: <how>
 
 It has failed if: <the result that would be a no>
 
-I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes.
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me what I didn't think to ask: what you found that matters most for this, biggest first, with its numbers.
 
 Whatever you do: <your rules>. Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
 
@@ -229,12 +260,12 @@ What you see is in bold. The rest happens between, and you never have to read it
 | 2 | **Guesses the goal**: asks "why?" of your ask, 3 to 5 times. |
 | 3 | **Shows the form.** Goal, all of it, rules, proof. Its guesses are the options. |
 | 4 | **Takes your ask apart.** What it took for granted, each one a law (it stays), a limit (it can be lifted) or a habit (it goes). The one thing in the way today. And research: how the best do this job, what a great result looks like as a number, and how they check it, with a link for each. |
-| 5 | **Writes three sizes, biggest first.** Delusional: every habit and every liftable limit gone. 100x: every habit gone. 10x: the first habit gone. Each with its hours by hand, its check and its failure line. |
+| 5 | **Writes three sizes, biggest first.** Delusional: every habit and every liftable limit gone. 100x: every habit gone. 10x: the first habit gone. Each asks for the goal's answer, never for a bigger pile of what you typed. Each has its hours by hand, its check and its failure line. |
 | 6 | **Attacks it.** It imagines the biggest one failed and writes why. Then it tries to pass each check without doing the work, and tightens the check until that fails. |
 | 7 | **Runs a script on its own work**, then **shows the page.** The script ("the engine" in the other pages) sends the file back when a step was skipped: a form answer missing, fewer than 3 whys, no habit found, a size with no arithmetic, no failure line, a check that is Claude or a feeling. |
 | 8 | **Shows the second form.** Nothing runs before your pick. |
-| 9 | **Runs it**, with everything it has: more agents, code, all of the material. |
-| 10 | **Hands the result to a second Claude** that never saw the work. It runs the check as written. |
+| 9 | **Runs it**, with everything it has. Words (calls, emails, notes) are read in full by several agents at once, never searched by keyword. Tables are counted by code, and every file is crossed with every other. Before it stops, it lists what matters for your goal that you didn't ask about. |
+| 10 | **Hands the result to a second Claude** that never saw the work. It runs the check as written, then looks for what the result missed. |
 | 11 | **Writes it down.** One line per ask in your own private folder: the date, the size, how far it got, the proof, what stopped it. |
 
 The script needs Node 18, a free program many computers don't have. Without it the skill works the same: Claude checks its own file against [the same list](plugins/delusional/skills/delusional/references/file.md) by hand, and tells you so.
@@ -301,7 +332,8 @@ Claude reads the instructions from this page and follows them. You get the 4 que
 - It doesn't promise the bigger ask will work. Each version says what would have to be true, and the log says how far it got.
 - It doesn't act without you. Nothing is sent, published, paid, deleted or overwritten before your yes.
 - It doesn't make every ask huge. A lookup or a fix is done as typed, and so is any ask when you answer "none" to the three sizes.
-- It doesn't come with proof that the method as a whole beats a plain big ask. Each idea in it has a long record on its own. The 12 steps together have not been measured. Your log is the first measurement.
+- It doesn't come with proof on real work. It beat a plain ask, "go 100 times bigger" and "here is my goal" on 18 made-up workspaces, run and graded by Claude agents ([results](evals/RESULTS.md)). No person has been measured using it. Your log is the first real measurement.
+- It isn't quick. About 5 minutes and 5 answers before you hold a result. When you can state your goal in one line and the folder is small, type the goal: in the test that got half the way in a sixth of the time.
 
 ## Credits
 

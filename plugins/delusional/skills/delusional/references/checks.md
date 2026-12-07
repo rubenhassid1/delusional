@@ -9,7 +9,7 @@ A big ask needs a check that is not Claude and not the user's feeling. Pick the 
 | `world` | The live web, or any page outside the work. | "Every quote is found word for word at the link next to it. A claim with no link is cut." | "Sources are included." A link that opens on something else passes. |
 | `record` | A record the user already trusts: the bank export, the CRM, the signed contract. | "Income and expenses match the bank statements month by month, for all 12 months. Every line that doesn't match is listed with its amount." | "The numbers look right." |
 | `fresh-eyes` | A new agent with no memory of the work, told to break it. | "A new agent gets only the plan and the 3 rules it must respect, and lists every place it breaks one." | "Review it carefully." The same agent reviewing its own work finds it fine. |
-| `holdout` | A part the user hid before the work started. | "You predict won or lost for the 10 deals I kept back, from their calls alone. Then I open the CRM. 5 of 10 means the patterns explain nothing." | "Validate the patterns." Against what? |
+| `holdout` | A part Claude has not seen: results that are not in yet, a part the user kept back, or a part a script moved aside without printing it. | "You predict won or lost for the 10 deals I kept back, from their calls alone. Then I open the CRM. 5 of 10 means the patterns explain nothing." | "Validate the patterns." Against what? |
 | `person` | A named person who is not the user, and the one line they must say yes to. | "My accountant gets the workspace cold and says yes or no to: I can prepare the return from this without asking for anything else." | "Get feedback from the team." No name, no line, no yes or no. |
 
 ## Three rules for any check
@@ -28,7 +28,7 @@ Read this before step 6 of the skill.
 | A quote that sounds right but isn't on the page. | "Word for word at the link." |
 | The hard cases quietly left out. | A "not done" list that is part of done: "every call with no transcript is on a not-read list." |
 | The check changed to fit the result. | The check is written before the work, in the card. |
-| Predictions made after seeing the answers. | The holdout stays hidden until the predictions are written down. |
+| Predictions made after seeing the answers. | The predictions are saved to a file before the hidden part is opened, and the referee opens it, never the agent that did the work. |
 | "All tests pass", because the tests were weakened. | The check names what must not change. |
 | The total is right, the lines are wrong. | Check per line, per month, per row. Not only the total. |
 
