@@ -87,6 +87,7 @@ Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESU
 - **The score counts planted facts found.** It does not count whether the email was good, or whether the plan would work.
 - **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces) and 2 items in 48 runs (the 12).
 - **18 workspaces, 1 run per cell.** A difference smaller than the spread above is not a difference.
+- **The research step barely ran.** The test machine's network rules refused most of the pages the skill tried to open. Only 3 of its 18 runs ended with a source on the page. So the bars came from arithmetic on the person's own files, and the research step is not tested here.
 - **Sonnet only.** No other model was tested.
 
 ## Other tests
