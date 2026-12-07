@@ -1,65 +1,135 @@
-[
-  {
-    "small": "What's new with [COMPANY]?",
-    "goal": "Walk into the meeting knowing what they know.",
-    "size": "10x",
-    "ask": "Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me the 5 things I should know before my meeting.",
-    "number": "30 days, 5 things",
-    "scope": "every thread that names them, not the top one",
-    "done": "5 things, each with its link and the number of people who agreed.",
-    "check": {
-      "kind": "world",
-      "by": "the threads themselves",
-      "how": "Each of the 5 links opens on a post from the last 30 days that says what you say it says."
+{
+  "map": {
+    "form": {
+      "goal": "Walk into the meeting knowing what they know.",
+      "material": "Everything public from the last 30 days.",
+      "limit": "I had 10 minutes before the meeting.",
+      "proof": "Every claim opens on a dated post."
     },
-    "true_if": "People talk about them in public.",
-    "sources": [
+    "whys": [
+      "To have something current to say.",
+      "To not be surprised in the meeting.",
+      "Walk into the meeting knowing what they know.",
+      "Leave the meeting with a yes."
+    ],
+    "assumptions": [
       {
-        "url": "https://github.com/mvanhorn/last30days-skill",
-        "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
+        "assumed": "A few headlines are enough.",
+        "kind": "habit",
+        "because": "Reading a month of posts took a person a full day."
+      },
+      {
+        "assumed": "Only the company itself matters.",
+        "kind": "habit",
+        "because": "Reading its 5 competitors too was 5 more days."
+      },
+      {
+        "assumed": "Private channels can't be read.",
+        "kind": "limit",
+        "because": "Every source that could not be reached is listed."
+      },
+      {
+        "assumed": "Only the last 30 days are new.",
+        "kind": "law",
+        "because": "Older posts are cut."
+      }
+    ],
+    "constraint": "Reading time before the meeting.",
+    "sizes": {
+      "1x": {
+        "hours": 0.5,
+        "basis": "1 quick search"
+      },
+      "10x": {
+        "hours": 6,
+        "basis": "2 sites, about 200 posts"
+      },
+      "100x": {
+        "hours": 20,
+        "basis": "every source, about 1,000 posts"
+      },
+      "delusional": {
+        "hours": 100,
+        "basis": "6 companies x 16 h"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "A claim is older than 30 days, or its link says something else.",
+        "answer": "A new agent opens every link and cuts what the link does not support."
+      },
+      {
+        "reason": "The brief is long and the 3 things are buried in it.",
+        "answer": "Done names 1 brief and exactly 3 things."
       }
     ]
   },
-  {
-    "small": "What's new with [COMPANY]?",
-    "goal": "Walk into the meeting knowing what they know.",
-    "size": "100x",
-    "ask": "Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask.",
-    "number": "30 days, every source, 5 things, 3 questions",
-    "scope": "every source: Reddit, Hacker News, X, YouTube, the news, their own posts",
-    "done": "The 5 things and the 3 questions, each with its links, and a list of the sources you could not reach.",
-    "check": {
-      "kind": "world",
-      "by": "the posts themselves",
-      "how": "Every claim has a link that opens on a post from the last 30 days, with the words you quote on the page. A claim with no link is cut."
+  "cards": [
+    {
+      "small": "What's new with [COMPANY]?",
+      "goal": "Walk into the meeting knowing what they know.",
+      "size": "10x",
+      "ask": "Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me the 5 things I should know before my meeting.",
+      "number": "30 days, 5 things",
+      "scope": "every thread that names them, not the top one",
+      "done": "5 things, each with its link and the number of people who agreed.",
+      "check": {
+        "kind": "world",
+        "by": "the threads themselves",
+        "how": "Each of the 5 links opens on a post from the last 30 days that says what you say it says."
+      },
+      "true_if": "People talk about them in public.",
+      "fails_if": "Any of the 5 links opens on a post older than 30 days, or on one that says something else.",
+      "sources": [
+        {
+          "url": "https://github.com/mvanhorn/last30days-skill",
+          "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
+        }
+      ]
     },
-    "true_if": "What matters about them this month was said somewhere I can read.",
-    "sources": [
-      {
-        "url": "https://github.com/mvanhorn/last30days-skill",
-        "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
-      }
-    ]
-  },
-  {
-    "small": "What's new with [COMPANY]?",
-    "goal": "Walk into the meeting knowing what they know.",
-    "size": "delusional",
-    "ask": "Read everything said in the last 30 days about [COMPANY] and its 5 closest competitors, on every source. Give me the brief for [MY MEETING], and the 3 things about their market they don't know I know.",
-    "number": "6 companies, 30 days, 3 things they don't know I know",
-    "scope": "every source, for every one of the 6",
-    "done": "One brief, a table of the 6 companies by what was said, and every claim with its link and date.",
-    "check": {
-      "kind": "fresh-eyes",
-      "by": "a new agent with no memory of this work",
-      "how": "It gets the brief and the links only, and tries to find a claim its link does not support or that is older than 30 days. Every one it finds is cut before I read the brief."
+    {
+      "small": "What's new with [COMPANY]?",
+      "goal": "Walk into the meeting knowing what they know.",
+      "size": "100x",
+      "ask": "Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask.",
+      "number": "30 days, every source, 5 things, 3 questions",
+      "scope": "every source: Reddit, Hacker News, X, YouTube, the news, their own posts",
+      "done": "The 5 things and the 3 questions, each with its links, and a list of the sources you could not reach.",
+      "check": {
+        "kind": "world",
+        "by": "the posts themselves",
+        "how": "Every claim has a link that opens on a post from the last 30 days, with the words you quote on the page. A claim with no link is cut."
+      },
+      "true_if": "What matters about them this month was said somewhere I can read.",
+      "fails_if": "More than 1 claim in 10 has no link that shows its words.",
+      "sources": [
+        {
+          "url": "https://github.com/mvanhorn/last30days-skill",
+          "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
+        }
+      ]
     },
-    "true_if": "Their competitors' month tells me something they haven't said.",
-    "sources": [
-      {
-        "url": "https://github.com/mvanhorn/last30days-skill",
-        "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
-      }
-    ]
-  }
-]
+    {
+      "small": "What's new with [COMPANY]?",
+      "goal": "Walk into the meeting knowing what they know.",
+      "size": "delusional",
+      "ask": "Read everything said in the last 30 days about [COMPANY] and its 5 closest competitors, on every source. Give me the brief for [MY MEETING], and the 3 things about their market they don't know I know.",
+      "number": "6 companies, 30 days, 3 things they don't know I know",
+      "scope": "every source, for every one of the 6",
+      "done": "One brief, a table of the 6 companies by what was said, and every claim with its link and date.",
+      "check": {
+        "kind": "fresh-eyes",
+        "by": "a new agent with no memory of this work",
+        "how": "It gets the brief and the links only, and tries to find a claim its link does not support or that is older than 30 days. Every one it finds is cut before I read the brief."
+      },
+      "true_if": "Their competitors' month tells me something they haven't said.",
+      "fails_if": "The new agent cuts more than 3 claims.",
+      "sources": [
+        {
+          "url": "https://github.com/mvanhorn/last30days-skill",
+          "why": "The last30days skill: what people said in the last 30 days, \"scored by upvotes, likes, views\"."
+        }
+      ]
+    }
+  ]
+}

@@ -1,65 +1,135 @@
-[
-  {
-    "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
-    "size": "10x",
-    "ask": "Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing.",
-    "number": "every estimate divided by 10",
-    "scope": "every item on the roadmap and in the backlog",
-    "done": "One table with every item: the old estimate, the new one, what must be true, keep or stop.",
-    "check": {
-      "kind": "count",
-      "by": "the roadmap I gave you",
-      "how": "The table has exactly as many rows as the roadmap and the backlog I gave you, and every row has both estimates filled in."
+{
+  "map": {
+    "form": {
+      "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
+      "material": "The roadmap, the backlog, and the 3 decisions we keep debating.",
+      "limit": "Our estimates come from how long things took last year.",
+      "proof": "The person who owns the roadmap says yes, and the tests ran."
     },
-    "true_if": "Review and decisions limit us more than building does.",
-    "sources": [
+    "whys": [
+      "To catch what is wrong with the plan before the team starts.",
+      "To build the right things next quarter.",
+      "A plan for next quarter that assumes building costs a tenth of what it did.",
+      "Ship in a quarter what used to take a year."
+    ],
+    "assumptions": [
       {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
+        "assumed": "The estimates are right.",
+        "kind": "habit",
+        "because": "They were made when people wrote every line by hand."
+      },
+      {
+        "assumed": "A review is comments on a document.",
+        "kind": "habit",
+        "because": "Rewriting the whole plan was too expensive to ask for."
+      },
+      {
+        "assumed": "Some items need a customer's sign-off.",
+        "kind": "limit",
+        "because": "Those wait, and the card says which ones."
+      },
+      {
+        "assumed": "A quarter has 13 weeks.",
+        "kind": "law",
+        "because": "The calendar doesn't move."
+      }
+    ],
+    "constraint": "Review and decisions slow us down more than building does.",
+    "sizes": {
+      "1x": {
+        "hours": 2,
+        "basis": "1 roadmap read, with comments"
+      },
+      "10x": {
+        "hours": 16,
+        "basis": "24 items x 40 min to re-estimate each"
+      },
+      "100x": {
+        "hours": 40,
+        "basis": "the same, plus the blockers sorted and 3 tests designed"
+      },
+      "delusional": {
+        "hours": 120,
+        "basis": "the same, plus 3 tests built and run, about 3 days each"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "The new estimates are wishes.",
+        "answer": "Every item says what would have to be true to hit its estimate."
+      },
+      {
+        "reason": "The tests are written so that they pass.",
+        "answer": "Each success line and kill date is written before the test runs."
       }
     ]
   },
-  {
-    "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
-    "size": "100x",
-    "ask": "Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date.",
-    "number": "every estimate divided by 30, and 3 debates turned into tests",
-    "scope": "every item, and every decision we debated more than twice",
-    "done": "Every item has a new estimate and its blockers in 3 groups. 3 tests, each with a cost, a success line and a kill date.",
-    "check": {
-      "kind": "person",
-      "by": "[NAME], who owns the roadmap",
-      "how": "They read each of the 3 tests and answer one question per test: could we start this on Monday, yes or no. Every no comes with what is missing."
+  "cards": [
+    {
+      "small": "Review my roadmap.",
+      "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
+      "size": "10x",
+      "ask": "Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing.",
+      "number": "every estimate divided by 10",
+      "scope": "every item on the roadmap and in the backlog",
+      "done": "One table with every item: the old estimate, the new one, what must be true, keep or stop.",
+      "check": {
+        "kind": "count",
+        "by": "the roadmap I gave you",
+        "how": "The table has exactly as many rows as the roadmap and the backlog I gave you, and every row has both estimates filled in."
+      },
+      "true_if": "Review and decisions limit us more than building does.",
+      "fails_if": "The table has fewer rows than the roadmap and the backlog, or 1 row or more has an empty estimate.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
+        }
+      ]
     },
-    "true_if": "At least 3 of our debates can be settled by a test that costs less than the meeting.",
-    "sources": [
-      {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
-      }
-    ]
-  },
-  {
-    "small": "Review my roadmap.",
-    "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
-    "size": "delusional",
-    "ask": "Rewrite the roadmap at a thirtieth of the estimates. Build and run the cheapest test for each of the 3 decisions we keep debating, this week, and bring back results instead of opinions.",
-    "number": "3 tests built and run within 7 days",
-    "scope": "every debate we keep having, not the easiest one",
-    "done": "3 tests exist and ran. Each has its result next to the success line that was written before it started.",
-    "check": {
-      "kind": "run",
-      "by": "the tests themselves",
-      "how": "Each test's success line and kill date were written before it ran, and each result is a number or a file I can open, with the date it was produced."
+    {
+      "small": "Review my roadmap.",
+      "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
+      "size": "100x",
+      "ask": "Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date.",
+      "number": "every estimate divided by 30, and 3 debates turned into tests",
+      "scope": "every item, and every decision we debated more than twice",
+      "done": "Every item has a new estimate and its blockers in 3 groups. 3 tests, each with a cost, a success line and a kill date.",
+      "check": {
+        "kind": "person",
+        "by": "[NAME], who owns the roadmap",
+        "how": "They read each of the 3 tests and answer one question per test: could we start this on Monday, yes or no. Every no comes with what is missing."
+      },
+      "true_if": "At least 3 of our debates can be settled by a test that costs less than the meeting.",
+      "fails_if": "[NAME] says no to 2 or more of the 3 tests.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
+        }
+      ]
     },
-    "true_if": "Each test can run without a customer's sign-off or a budget approval.",
-    "sources": [
-      {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
-      }
-    ]
-  }
-]
+    {
+      "small": "Review my roadmap.",
+      "goal": "A plan for next quarter that assumes building costs a tenth of what it did.",
+      "size": "delusional",
+      "ask": "Rewrite the roadmap at a thirtieth of the estimates. Build and run the cheapest test for each of the 3 decisions we keep debating, this week, and bring back results instead of opinions.",
+      "number": "3 tests built and run within 7 days",
+      "scope": "every debate we keep having, not the easiest one",
+      "done": "3 tests exist and ran. Each has its result next to the success line that was written before it started.",
+      "check": {
+        "kind": "run",
+        "by": "the tests themselves",
+        "how": "Each test's success line and kill date were written before it ran, and each result is a number or a file I can open, with the date it was produced."
+      },
+      "true_if": "Each test can run without a customer's sign-off or a budget approval.",
+      "fails_if": "Fewer than 3 tests ran within 7 days, or any success line was written after its result.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani (Claude Code, Anthropic): \"Divide each estimate by 30. What would have to be true to hit that?\""
+        }
+      ]
+    }
+  ]
+}

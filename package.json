@@ -1,6 +1,6 @@
 {
   "name": "delusional",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Turn any small ask into a delusional one that can still be checked. A Claude Code skill.",
   "type": "module",

@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { render, link } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
+import { render, link, mapText } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'plugins', 'delusional', 'skills', 'delusional', 'examples');
@@ -12,11 +12,13 @@ const NAME = { '10x': '10x', '100x': '100x', delusional: 'Delusional' };
 
 export function gallery() {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  const sets = files.map((f) => ({ file: f, cards: JSON.parse(readFileSync(join(dir, f), 'utf8')) }));
+  const sets = files.map((f) => { const whole = JSON.parse(readFileSync(join(dir, f), 'utf8')); return { file: f, whole, cards: whole.cards }; });
   const out = [
     '# 8 small asks, made delusional',
     '',
-    'Each small ask below is shown at three sizes. Every prompt ends with the same two lines, and every one names what checks it.',
+    'Each small ask below is shown with its map, then at three sizes. Every prompt names what checks it and what failure looks like, and ends with the same two lines.',
+    '',
+    'The people, the answers and the counts in the maps are made up, to show the shape. Yours come from the form and from your own material.',
     '',
     'The links open Claude Code with the prompt typed in. Nothing is sent until you press Enter.',
     '',
@@ -27,7 +29,7 @@ export function gallery() {
   ];
   for (const s of sets) {
     const first = s.cards[0];
-    out.push(`## ${first.small}`, '', `**What it was for:** ${first.goal}`, '');
+    out.push(`## ${first.small}`, '', `**What it was for:** ${first.goal}`, '', '<details><summary>The map behind it</summary>', '', '```text', mapText(s.whole), '```', '', '</details>', '');
     for (const c of s.cards) {
       const prompt = render(c);
       out.push(`### ${NAME[c.size]}`, '', '```text', prompt, '```', '',

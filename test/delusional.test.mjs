@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { lint, lintCard, lintReport, render, link, log, readAsks, readLog, parseResult, score, scoreReport, init, mode, home, FLOOR_LINE, GUARD_LINE, SIZES, KINDS, main } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
+import { lint, lintCard, lintMap, lintReport, mapText, hoursText, cardsOf, FORM, ASSUMED, MAP_SIZES, render, link, log, readAsks, readLog, parseResult, score, scoreReport, init, mode, home, FLOOR_LINE, GUARD_LINE, SIZES, KINDS, main } from '../plugins/delusional/skills/delusional/scripts/delusional.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'plugins', 'delusional', 'skills', 'delusional');
@@ -19,22 +19,41 @@ const good = () => ({
   done: 'A sheet with all 312 rows: fit or not and why, and the draft.',
   check: { kind: 'record', by: 'the CRM export', how: 'Every row matches a contact in the CRM export, and each email names a fact found on that company\'s own site.' },
   true_if: 'The CRM export has a company name for most leads.',
+  fails_if: 'Fewer than 280 of the 312 rows match a contact in the CRM export.',
   sources: [{ url: 'https://example.com', why: 'how a top team does it' }],
 });
+const goodMap = () => ({
+  form: { goal: good().goal, material: 'All 312 leads in the CRM export.', limit: 'Writing one email takes me 10 minutes.', proof: 'The CRM export.' },
+  whys: ['To answer the people who came.', good().goal, 'Hit the quarter\'s number.'],
+  assumptions: [
+    { assumed: 'One email for everyone.', kind: 'habit', because: 'Writing 312 emails by hand was a week.' },
+    { assumed: 'Nothing is sent without me.', kind: 'limit', because: 'Every email stays a draft.' },
+    { assumed: 'Only people who signed up can be written to.', kind: 'law', because: 'The law on consent says so.' },
+  ],
+  constraint: 'The time it takes to write one email well.',
+  sizes: { '1x': { hours: 0.5, basis: '1 email' }, '10x': { hours: 5, basis: '30 leads x 10 min' }, '100x': { hours: 52, basis: '312 leads x 10 min' }, delusional: { hours: 80, basis: '312 leads x 15 min, plus the replies sorted' } },
+  premortem: [
+    { reason: 'The emails all sound the same.', answer: 'Each one names a fact from the company\'s own site.' },
+    { reason: 'The export has no company names.', answer: 'Nothing yet: it is the true_if line.' },
+  ],
+});
+const three = () => SIZES.map((size, i) => ({ ...good(), check: { ...good().check }, size, ask: `${good().ask} v${i}` }));
+const whole = () => ({ map: goodMap(), cards: three() });
 const tmp = () => mkdtempSync(join(tmpdir(), 'delusional-'));
 
 test('a complete card is ready', () => {
   assert.deepEqual(lintCard(good()), []);
   const r = lint(good());
   assert.equal(r.ready, true);
-  assert.match(lintReport(r), /REWRITE READY$/);
+  assert.match(lintReport(r), /^CARD READY$/m);
+  assert.ok(!/REWRITE/.test(lintReport(r)), 'one card alone is never called a rewrite');
 });
 
 test('a big wish with no check is not ready', () => {
   const c = good(); c.check = { kind: 'vibes', by: '', how: '' };
   const p = lintCard(c);
   assert.equal(p.filter((x) => x.startsWith('check.')).length, 3);
-  assert.match(lintReport(lint(c)), /REWRITE NOT READY: 3 to fix$/);
+  assert.match(lintReport(lint(c)), /CARD NOT READY: 3 to fix$/);
 });
 
 test('the check cannot be you, Claude or a feeling', () => {
@@ -88,18 +107,108 @@ test('no number, some instead of every, scripted steps, too long, nothing bigger
   assert.ok(problem((c) => { c.check.kind = ['count']; }, 'check.kind'));
 });
 
-test('three cards: one of each size, three different asks, one small ask', () => {
-  const three = () => SIZES.map((size, i) => ({ ...good(), check: { ...good().check }, size, ask: `${good().ask} v${i}` }));
-  assert.equal(lint(three()).ready, true);
-  let cards = three(); cards[1].size = '10x';
-  assert.equal(lint(cards).ready, false);
-  cards = three(); cards[2].ask = cards[0].ask.toUpperCase() + '!';
-  assert.match(lintReport(lint(cards)), /same ask/);
-  cards = three(); cards[2].small = 'Something else entirely';
-  assert.match(lintReport(lint(cards)), /different small asks/);
+test('three cards: one of each size, three different asks, one small ask, one goal', () => {
+  assert.equal(lint(whole()).ready, true, lintReport(lint(whole())));
+  assert.match(lintReport(lint(whole())), /REWRITE READY$/);
+  let f = whole(); f.cards[1].size = '10x';
+  assert.equal(lint(f).ready, false);
+  f = whole(); f.cards[2].ask = f.cards[0].ask.toUpperCase() + '!';
+  assert.match(lintReport(lint(f)), /same ask/);
+  f = whole(); f.cards[2].small = 'Something else entirely';
+  assert.match(lintReport(lint(f)), /different small asks/);
+  f = whole(); f.cards[2].goal = 'Another goal';
+  assert.match(lintReport(lint(f)), /different goals/);
   assert.equal(lint([]).ready, false);
-  assert.equal(lint(three().slice(0, 2)).ready, false);
+  assert.equal(lint({ map: goodMap(), cards: three().slice(0, 2) }).ready, false);
   assert.equal(lint([null, 'x', 3]).ready, false);
+  assert.equal(cardsOf(whole()).length, 3);
+  assert.equal(cardsOf(three()).length, 3);
+  assert.equal(cardsOf(good()).length, 1);
+});
+
+test('three cards with no map are not ready: the thinking was skipped', () => {
+  const r = lint(three());
+  assert.equal(r.ready, false);
+  assert.match(lintReport(r), /map: missing/);
+  assert.match(lintReport(lint({ cards: three() })), /map: missing/);
+});
+
+test('the map: the form was answered, the whys go up, the goal is one of them', () => {
+  const bad = (change, re) => { const f = whole(); change(f.map, f); const r = lint(f); assert.equal(r.ready, false); assert.match(lintReport(r), re); };
+  for (const k of Object.keys(FORM)) bad((m) => { m.form[k] = ' '; }, new RegExp(`map\\.form\\.${k}: missing`));
+  assert.deepEqual(Object.keys(FORM), ['goal', 'material', 'limit', 'proof']);
+  bad((m) => { delete m.form; }, /map\.form\.goal/);
+  bad((m) => { m.whys = m.whys.slice(0, 2); }, /map\.whys: 2 lines/);
+  bad((m) => { m.whys = 'because'; }, /map\.whys: 0 lines/);
+  bad((m) => { m.whys[2] = m.whys[0].toUpperCase(); }, /two lines say the same thing/);
+  bad((m, f) => { m.whys[0] = f.cards[0].small; }, /repeats the small ask/);
+  bad((m) => { m.whys[1] = 'Something near the goal'; }, /the goal on the cards is not one of these lines/);
+});
+
+test('the map: what the small ask assumed is a law, a limit or a habit, and one habit goes', () => {
+  const bad = (change, re) => { const f = whole(); change(f.map); assert.match(lintReport(lint(f)), re); assert.equal(lint(f).ready, false); };
+  assert.deepEqual(Object.keys(ASSUMED), ['law', 'limit', 'habit']);
+  bad((m) => { m.assumptions.pop(); }, /map\.assumptions: 2 listed/);
+  bad((m) => { m.assumptions[0].kind = 'guess'; }, /"kind" must be one of law, limit, habit/);
+  bad((m) => { m.assumptions[0].kind = 'law'; }, /no habit found/);
+  bad((m) => { m.assumptions[1].because = 'obvious'; }, /missing "because"/);
+  bad((m) => { m.assumptions[2].assumed = ''; }, /missing "assumed"/);
+  bad((m) => { m.constraint = 'Time'; }, /map\.constraint: missing/);
+  const f = whole(); for (const a of f.map.assumptions) a.kind = 'habit';
+  assert.equal(lint(f).ready, true);
+  assert.ok(lint(f).warnings.some((w) => /every assumption is called a habit/.test(w)));
+});
+
+test('the map: each size is more hours by hand than the one before, with the arithmetic', () => {
+  const bad = (change, re) => { const f = whole(); change(f.map); assert.match(lintReport(lint(f)), re); assert.equal(lint(f).ready, false); };
+  assert.deepEqual(MAP_SIZES, ['1x', '10x', '100x', 'delusional']);
+  bad((m) => { delete m.sizes['100x']; }, /map\.sizes\.100x: missing "hours"/);
+  bad((m) => { m.sizes['1x'].hours = 0; }, /map\.sizes\.1x: missing "hours"/);
+  bad((m) => { m.sizes['10x'].basis = 'a lot of leads'; }, /map\.sizes\.10x: missing "basis"/);
+  bad((m) => { m.sizes.delusional.hours = 52; }, /a bigger size takes no more hours/);
+  bad((m) => { m.premortem.pop(); }, /map\.premortem: 1 listed/);
+  bad((m) => { m.premortem[0].answer = ''; }, /map\.premortem\[1\]: missing "answer"/);
+  const f = whole(); f.map.sizes.delusional.hours = 40; f.map.sizes['100x'].hours = 30;
+  assert.equal(lint(f).ready, true);
+  assert.ok(lint(f).warnings.some((w) => /about 80 times the small ask/.test(w)));
+  assert.deepEqual(lintMap(goodMap(), three()), { problems: [], notes: [] });
+  assert.equal(hoursText(0.5), '30 min');
+  assert.equal(hoursText(3), '3 h');
+  assert.equal(hoursText(10), '10 h (1 day)');
+  assert.equal(hoursText(120), '120 h (3 weeks)');
+  assert.equal(hoursText(1200), '1,200 h (30 weeks)');
+  assert.equal(hoursText(NaN), '?');
+});
+
+test('a card says what failure looks like, as something counted', () => {
+  const problem = (v) => { const c = good(); c.fails_if = v; return lintCard(c).filter((x) => x.startsWith('fails_if')); };
+  assert.equal(problem(undefined).length, 1);
+  assert.equal(problem('It is not good enough.').length, 1);
+  assert.equal(problem(good().done).length, 1);
+  assert.equal(problem('5 or fewer of the 10 predictions are right.').length, 0);
+  assert.equal(problem('None of the hidden customers are in the list.').length, 0);
+});
+
+test('map: the thinking on one page, and only when the file is ready', () => {
+  const t = mapText(whole());
+  assert.ok(t.startsWith(`You were about to ask: "${good().small}"`));
+  assert.match(t, new RegExp(`  >2 ${good().goal}   <- the goal`));
+  assert.match(t, /habit One email for everyone\. \(goes: /);
+  assert.match(t, /law   Only people who signed up/);
+  assert.match(t, /THE ONE LIMIT TODAY: The time it takes/);
+  assert.match(t, /  100x · about 52 h \(1\.5 weeks\) · 312 leads x 10 min/);
+  assert.match(t, /It has failed if: Fewer than 280/);
+  assert.match(t, /YOUR ANSWERS\n  Goal      Turn webinar leads into booked calls\n  Material  All 312 leads/);
+  assert.match(t, /  For it to work: The CRM export has a company name/);
+  assert.match(t, /IF THE BIGGEST ONE FAILS/);
+  const dir = tmp(); const ok = join(dir, 'ok.json'); const no = join(dir, 'no.json');
+  writeFileSync(ok, JSON.stringify(whole())); writeFileSync(no, JSON.stringify(three()));
+  const out = [];
+  assert.equal(main(['map', ok], (x) => out.push(x)), 0);
+  assert.equal(out.join('\n'), t);
+  out.length = 0;
+  assert.equal(main(['map', no], (x) => out.push(x)), 1);
+  assert.match(out.join('\n'), /REWRITE NOT READY/);
 });
 
 test('a card with no sources passes, with a note', () => {
@@ -109,8 +218,10 @@ test('a card with no sources passes, with a note', () => {
   assert.equal(r.warnings.length, 1);
 });
 
-test('render: the ask, done, the check, no steps, the floor line last', () => {
+test('render: the ask, done, the check, what failure is, no steps, the floor line last', () => {
   const p = render(good());
+  assert.match(p, /\n\nIt has failed if: Fewer than 280 of the 312 rows/);
+  assert.equal(p.split('\n\n').length, 6);
   assert.ok(p.startsWith(good().ask));
   assert.ok(p.endsWith(FLOOR_LINE));
   assert.match(p, /Done means: /);
@@ -236,9 +347,63 @@ test('the command line', () => {
   assert.match(run('render', file, '--size', '1000x').code, /no card of size "1000x"/);
   assert.equal(run('render', file, '--size=100x').code, 0);
   assert.match(run('lint', join(skill, 'nope.json')).code, /can't read/);
+  assert.equal(run('map', file).code, 0);
+  assert.equal(run('assumed').code, 0);
   const dir = tmp(); const empty = join(dir, 'empty.json'); writeFileSync(empty, '[]');
   assert.equal(run('lint', empty).code, 1);
-  assert.match(run('render', empty).code, /no card in this file/);
+  assert.equal(run('render', empty).code, 1);
+  assert.match(run('render', empty).out, /REWRITE NOT READY/);
+  // --again takes no value, so it can sit before the file name
+  assert.equal(run('lint', '--again', file).code, 0);
+  // a file that starts with a byte-order mark still reads
+  const bom = join(dir, 'bom.json'); writeFileSync(bom, '\uFEFF' + readFileSync(file, 'utf8'));
+  assert.equal(run('lint', bom).code, 0);
+});
+
+test('a file of placeholders is refused, line by line', () => {
+  const f = whole();
+  f.map.form = { goal: f.cards[0].goal, material: 'x', limit: 'n/a', proof: '?' };
+  f.map.whys = ['a b', f.cards[0].goal, 'why why why'];
+  f.map.assumptions = [{ assumed: 'x', kind: 'habit', because: 'yes yes yes' }, { assumed: 'One email.', kind: 'habit', because: 'It was a week of work.' }, { assumed: 'One email.', kind: 'limit', because: 'It stays a draft always.' }];
+  f.map.constraint = 'time time time';
+  f.map.premortem = [{ reason: 'bad bad bad', answer: 'ok' }, { reason: 'The export has no names.', answer: 'nothing yet' }];
+  const t = lintReport(lint(f));
+  for (const re of [/map\.form\.material: missing/, /map\.form\.limit: missing/, /map\.form\.proof: missing/, /a line is under 3 words/, /map\.assumptions\[1\]: missing "assumed"/, /map\.assumptions\[1\]: missing "because"/, /two of them say the same thing/, /map\.constraint: missing/, /map\.premortem\[1\]: missing "reason"/, /map\.premortem\[1\]: missing "answer"/]) assert.match(t, re);
+  assert.ok(!/map\.premortem\[2\]/.test(t), '"nothing yet" is an answer');
+});
+
+test('the map: the goal is their answer, hours are numbers, and the biggest is at least double', () => {
+  const bad = (change, re) => { const f = whole(); change(f.map, f); const r = lint(f); assert.equal(r.ready, false); assert.match(lintReport(r), re); };
+  bad((m) => { m.form.goal = 'Something they never said'; }, /map\.form\.goal: it is not the goal on the cards/);
+  bad((m) => { m.sizes['10x'].hours = '5'; }, /map\.sizes\.10x: missing "hours"/);
+  bad((m) => { m.sizes.delusional.hours = 30000; }, /map\.sizes\.delusional: missing "hours"/);
+  bad((m) => { m.sizes = { '1x': { hours: 10, basis: '1 x 10 h' }, '10x': { hours: 11, basis: '1 x 11 h' }, '100x': { hours: 12, basis: '1 x 12 h' }, delusional: { hours: 13, basis: '1 x 13 h' } }; }, /under 2 times the small ask/);
+  bad((m) => { m.premortem[1].reason = m.premortem[0].reason; }, /two reasons say the same thing/);
+  let f = whole(); f.map.form.goal = `assumed: ${f.cards[0].goal}`;
+  assert.equal(lint(f).ready, true, 'a skipped form is marked, not refused');
+  f = whole(); f.map.whys = [f.map.whys[0], 'So the leads get an answer this week.', f.cards[0].goal];
+  assert.ok(lint(f).warnings.some((w) => /the whys stop at the goal/.test(w)));
+});
+
+test('a card: the ask is not the small ask with words added, the check is not "me, then"', () => {
+  const problem = (change, key) => { const c = good(); change(c); return lintCard(c).some((x) => x.startsWith(key)); };
+  assert.ok(problem((c) => { c.ask = `${c.small} for every one of the 312 leads`; }, 'ask'));
+  for (const by of ['me, with the export', 'you (later)', 'somebody on the team', 'a colleague', 'the team']) assert.ok(problem((c) => { c.check.by = by; }, 'check.by'), by);
+  for (const by of ['the CRM export', 'my accountant, Dana', 'the 10 deals I kept back']) assert.ok(!problem((c) => { c.check.by = by; }, 'check.by'), by);
+  assert.ok(problem((c) => { c.fails_if = `${c.done} Or not.`; }, 'fails_if'));
+  assert.ok(problem((c) => { c.fails_if = '3 of 0 rows match.'; }, 'fails_if'));
+  assert.ok(problem((c) => { c.fails_if = 'All 312 rows match a contact.'; }, 'fails_if'));
+});
+
+test('map, render and log refuse a file that is not whole', () => {
+  const dir = tmp(); const one = join(dir, 'one.json'); const set = join(dir, 'set.json');
+  writeFileSync(one, JSON.stringify(good())); writeFileSync(set, JSON.stringify(three()));
+  const run = (...args) => { const out = []; let code; try { code = main(args, (x) => out.push(x)); } catch (e) { code = `threw: ${e.message}`; } return { code, out: out.join('\n') }; };
+  assert.equal(run('map', one).code, 1);
+  assert.match(run('map', one).out, /one card, with no map/);
+  assert.equal(run('render', set, '--size', '100x').code, 1);
+  assert.match(run('render', set, '--size', '100x').out, /map: missing/);
+  assert.match(String(run('log', set, '--size', '100x', '--reach', '50', '--proof', '156 rows', '--stopped', 'time').code), /not ready, so nothing from it can be logged/);
 });
 
 test('log --result reads the referee file, so no shell ever touches the proof', () => {
@@ -260,11 +425,13 @@ test('every example in examples/ is ready, with three sizes', () => {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
   assert.ok(files.length >= 8, 'at least 8 examples');
   for (const f of files) {
-    const cards = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    assert.equal(cards.length, 3, f);
-    const r = lint(cards);
+    const file = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    assert.equal(file.cards.length, 3, f);
+    const r = lint(file);
     assert.equal(r.ready, true, `${f}\n${lintReport(r)}`);
-    assert.equal(r.warnings.length, 0, `${f}: every example names its source`);
+    assert.ok(!r.warnings.some((w) => /no sources/.test(w)), `${f}: every example names its source`);
+    assert.ok(file.map.whys.length >= 4, `${f}: the ladder goes one step past the goal`);
+    assert.deepEqual(new Set(file.map.assumptions.map((a) => a.kind)), new Set(['habit', 'limit', 'law']), `${f}: shows all three kinds`);
   }
 });
 

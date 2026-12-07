@@ -1,65 +1,135 @@
-[
-  {
-    "small": "Summarize this quarter's numbers.",
-    "goal": "Decide what to do next quarter.",
-    "size": "10x",
-    "ask": "Tell me what changed this quarter, why, and what we should do about it.",
-    "number": "every line that moved more than 10%",
-    "scope": "every line of the export, not the 5 on the dashboard",
-    "done": "A list of every line that moved more than 10%, each with its why and the lines that explain it.",
-    "check": {
-      "kind": "record",
-      "by": "the export itself",
-      "how": "Every number you quote is in the export, in the cell you name. Every why points to the lines behind it."
+{
+  "map": {
+    "form": {
+      "goal": "Decide what to do next quarter.",
+      "material": "This quarter's export, and the 8 quarters before it.",
+      "limit": "I didn't think Claude could go further than a summary.",
+      "proof": "The decisions hold on past quarters."
     },
-    "true_if": "The reasons show in the data I gave you.",
-    "sources": [
+    "whys": [
+      "To know how the quarter went.",
+      "To explain it to the team.",
+      "Decide what to do next quarter.",
+      "Grow faster than last year."
+    ],
+    "assumptions": [
       {
-        "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
-        "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
+        "assumed": "A summary is the result.",
+        "kind": "habit",
+        "because": "Reading every line was too slow, so we asked for the short version."
+      },
+      {
+        "assumed": "Only this quarter is in scope.",
+        "kind": "habit",
+        "because": "Pulling 8 quarters by hand was a day of work."
+      },
+      {
+        "assumed": "The reasons must be in the data I gave.",
+        "kind": "limit",
+        "because": "What is not in the export goes on a list of things to ask."
+      },
+      {
+        "assumed": "Past quarters can't prove the next one.",
+        "kind": "law",
+        "because": "A back-test shows where a rule was wrong. It never shows the rule is right."
+      }
+    ],
+    "constraint": "Going from the numbers to a decision is done from memory, in a meeting.",
+    "sizes": {
+      "1x": {
+        "hours": 1,
+        "basis": "1 export read"
+      },
+      "10x": {
+        "hours": 8,
+        "basis": "every line that moved more than 10%, each with its why"
+      },
+      "100x": {
+        "hours": 30,
+        "basis": "the same, plus 3 decisions argued for and against"
+      },
+      "delusional": {
+        "hours": 100,
+        "basis": "3 decisions x 8 quarters = 24 back-tests, about 3 h each"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "The decisions fit this quarter and nothing else.",
+        "answer": "Each rule is applied to 8 past quarters, with only the data from before each one."
+      },
+      {
+        "reason": "Claude uses what happened next when it makes a past call.",
+        "answer": "Each call is written down before the comparison, one quarter at a time."
       }
     ]
   },
-  {
-    "small": "Summarize this quarter's numbers.",
-    "goal": "Decide what to do next quarter.",
-    "size": "100x",
-    "ask": "Tell me what changed this quarter and why. Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments.",
-    "number": "3 decisions",
-    "scope": "every source I can give you: the export, the CRM, the support tickets, the call notes",
-    "done": "3 decisions, each with its for and its against, and every argument tied to a number or a quote.",
-    "check": {
-      "kind": "fresh-eyes",
-      "by": "a new agent with no memory of this work",
-      "how": "It gets the same data and argues against each of the 3 decisions. A decision whose against is stronger than its for comes back to me marked."
+  "cards": [
+    {
+      "small": "Summarize this quarter's numbers.",
+      "goal": "Decide what to do next quarter.",
+      "size": "10x",
+      "ask": "Tell me what changed this quarter, why, and what we should do about it.",
+      "number": "every line that moved more than 10%",
+      "scope": "every line of the export, not the 5 on the dashboard",
+      "done": "A list of every line that moved more than 10%, each with its why and the lines that explain it.",
+      "check": {
+        "kind": "record",
+        "by": "the export itself",
+        "how": "Every number you quote is in the export, in the cell you name. Every why points to the lines behind it."
+      },
+      "true_if": "The reasons show in the data I gave you.",
+      "fails_if": "1 or more of the numbers quoted is not in the cell that is named.",
+      "sources": [
+        {
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
+        }
+      ]
     },
-    "true_if": "This quarter's data is enough to choose between directions.",
-    "sources": [
-      {
-        "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
-        "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
-      }
-    ]
-  },
-  {
-    "small": "Summarize this quarter's numbers.",
-    "goal": "Decide what to do next quarter.",
-    "size": "delusional",
-    "ask": "Find the 3 most urgent decisions from this quarter, then test each one on the last 8 quarters: would it have been the right call each time, with what we knew then?",
-    "number": "3 decisions, each tested on 8 past quarters",
-    "scope": "every quarter of the last 8, with only what was known at the time",
-    "done": "For each decision: the rule behind it, its result on each of the 8 quarters, and where it would have been wrong.",
-    "check": {
-      "kind": "holdout",
-      "by": "the 8 past quarters",
-      "how": "You apply each decision's rule to a quarter using only the data from before it, write the call down, then compare with what happened next. The score is how many of 8 were right."
+    {
+      "small": "Summarize this quarter's numbers.",
+      "goal": "Decide what to do next quarter.",
+      "size": "100x",
+      "ask": "Tell me what changed this quarter and why. Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments.",
+      "number": "3 decisions",
+      "scope": "every source I can give you: the export, the CRM, the support tickets, the call notes",
+      "done": "3 decisions, each with its for and its against, and every argument tied to a number or a quote.",
+      "check": {
+        "kind": "fresh-eyes",
+        "by": "a new agent with no memory of this work",
+        "how": "It gets the same data and argues against each of the 3 decisions. A decision whose against is stronger than its for comes back to me marked."
+      },
+      "true_if": "This quarter's data is enough to choose between directions.",
+      "fails_if": "The new agent's case against is the stronger one on 2 or more of the 3 decisions.",
+      "sources": [
+        {
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
+        }
+      ]
     },
-    "true_if": "The past 8 quarters are in the data, and close enough to this one to teach us something.",
-    "sources": [
-      {
-        "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
-        "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
-      }
-    ]
-  }
-]
+    {
+      "small": "Summarize this quarter's numbers.",
+      "goal": "Decide what to do next quarter.",
+      "size": "delusional",
+      "ask": "Find the 3 most urgent decisions from this quarter, then test each one on the last 8 quarters: would it have been the right call each time, with what we knew then?",
+      "number": "3 decisions, each tested on 8 past quarters",
+      "scope": "every quarter of the last 8, with only what was known at the time",
+      "done": "For each decision: the rule behind it, its result on each of the 8 quarters, and where it would have been wrong.",
+      "check": {
+        "kind": "holdout",
+        "by": "the 8 past quarters",
+        "how": "You apply each decision's rule to a quarter using only the data from before it, write the call down, then compare with what happened next. The score is how many of 8 were right."
+      },
+      "true_if": "The past 8 quarters are in the data, and close enough to this one to teach us something.",
+      "fails_if": "A decision's rule is right on fewer than 5 of the 8 quarters.",
+      "sources": [
+        {
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "why": "Felix Rieseberg (Anthropic): \"Tell me what changed this quarter, why, and what we should do about it.\""
+        }
+      ]
+    }
+  ]
+}

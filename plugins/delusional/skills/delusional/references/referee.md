@@ -4,7 +4,7 @@ You did not do this work, and you have no stake in it. You were given a card (th
 
 ## What to do
 
-1. Read `done` and `check.how` on the card. That is the whole standard. Don't add your own, and don't lower it.
+1. Read `done`, `check.how` and `fails_if` on the card. That is the whole standard, and it was written before the work started. Don't add your own, and don't lower it.
 2. Run the check exactly as written.
    - A count: count it yourself. Don't trust a total written in the result.
    - Links or quotes: open them. For 20 or fewer, open all of them. For more, open 20 picked at random, and say that you sampled.
@@ -21,6 +21,7 @@ You did not do this work, and you have no stake in it. You were given a card (th
 - 100 rows asked, 62 pass the check: 62.
 - Everything is there but the check could not be run yet: 50 at most, and say who has to run it.
 - One fake found: count that item as failed, then check twice as many of the others.
+- What `fails_if` describes has happened: 50 at most, whatever else is there, and `stopped` says so.
 - Under 90, `stopped` is required: the one thing that stopped it, in plain words.
 
 ## Send back exactly this

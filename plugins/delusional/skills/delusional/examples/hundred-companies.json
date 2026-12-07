@@ -1,65 +1,135 @@
-[
-  {
-    "small": "Find me 10 leads.",
-    "goal": "Meetings with companies like my best customers.",
-    "size": "10x",
-    "ask": "Find 30 companies like my best customers, and the person who decides in each one.",
-    "number": "30 companies",
-    "scope": "every one of my best customers as the model, not my favourite one",
-    "done": "A sheet of 30 rows: the company, why it looks like my best customers, the person who decides, and the links you opened to fill the row.",
-    "check": {
-      "kind": "world",
-      "by": "the links in each row",
-      "how": "I pick 5 rows at random and open their links. All 5 must show that person at that company today."
+{
+  "map": {
+    "form": {
+      "goal": "Meetings with companies like my best customers.",
+      "material": "My customer list, the emails I already sent, and the public web.",
+      "limit": "Researching one company takes me 20 minutes.",
+      "proof": "It finds customers I hid from it."
     },
-    "true_if": "My best customers have something in common that shows from outside.",
-    "sources": [
+    "whys": [
+      "To have people to write to this week.",
+      "To book meetings.",
+      "Meetings with companies like my best customers.",
+      "More customers like the ones who stay and pay."
+    ],
+    "assumptions": [
       {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
+        "assumed": "10 is the right number.",
+        "kind": "habit",
+        "because": "10 is what one person can research in an afternoon."
+      },
+      {
+        "assumed": "A lead is a name and an email.",
+        "kind": "habit",
+        "because": "Why it fits and what to write were left for me to do by hand."
+      },
+      {
+        "assumed": "No email goes out without me.",
+        "kind": "limit",
+        "because": "Every email stays a draft until I say yes."
+      },
+      {
+        "assumed": "The market has an end.",
+        "kind": "law",
+        "because": "There are only so many companies like my best customers."
+      }
+    ],
+    "constraint": "The time it takes to research one company.",
+    "sizes": {
+      "1x": {
+        "hours": 3,
+        "basis": "10 companies x 20 min"
+      },
+      "10x": {
+        "hours": 15,
+        "basis": "30 companies x 30 min, with the person who decides"
+      },
+      "100x": {
+        "hours": 75,
+        "basis": "100 companies x 45 min, with an email written for each"
+      },
+      "delusional": {
+        "hours": 300,
+        "basis": "500 companies x 30 min, ranked, plus 100 emails"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "Rows are filled with people who don't exist.",
+        "answer": "Every row carries the links that were opened, and 5 random rows are opened again."
+      },
+      {
+        "reason": "The ranking only copies how my customers look on paper.",
+        "answer": "10 customers are hidden, and the list has to put them in its top 200."
       }
     ]
   },
-  {
-    "small": "Find me 10 leads.",
-    "goal": "Meetings with companies like my best customers.",
-    "size": "100x",
-    "ask": "Find 100 companies like my best customers. For each one: why it fits, the person who decides, their LinkedIn profile, and the email to them, written in my voice from the emails I already sent.",
-    "number": "100 companies",
-    "scope": "every row complete, not the first 20",
-    "done": "prospects.xlsx with 100 rows, every row with the links you opened to fill it, and every email saved as a draft, never sent.",
-    "check": {
-      "kind": "count",
-      "by": "the file itself",
-      "how": "Show me the row count and 5 random rows. 100 rows, no empty cell, and the 5 profiles open on the right person. Stop before 100, and the count is how far you got."
+  "cards": [
+    {
+      "small": "Find me 10 leads.",
+      "goal": "Meetings with companies like my best customers.",
+      "size": "10x",
+      "ask": "Find 30 companies like my best customers, and the person who decides in each one.",
+      "number": "30 companies",
+      "scope": "every one of my best customers as the model, not my favourite one",
+      "done": "A sheet of 30 rows: the company, why it looks like my best customers, the person who decides, and the links you opened to fill the row.",
+      "check": {
+        "kind": "world",
+        "by": "the links in each row",
+        "how": "I pick 5 rows at random and open their links. All 5 must show that person at that company today."
+      },
+      "true_if": "My best customers have something in common that shows from outside.",
+      "fails_if": "Any of the 5 random rows shows a different person or company at its link.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
+        }
+      ]
     },
-    "true_if": "There are at least 100 companies like them.",
-    "sources": [
-      {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
-      }
-    ]
-  },
-  {
-    "small": "Find me 10 leads.",
-    "goal": "Meetings with companies like my best customers.",
-    "size": "delusional",
-    "ask": "Find every company in my market that looks like my best customers, rank them all, and prove the ranking: I hide 10 of my real customers, and your list has to find them.",
-    "number": "10 customers I hide, and a ranked list of at least 500 companies",
-    "scope": "every company in the market, ranked",
-    "done": "A ranked list with the reason for each rank, and emails drafted for the top 100.",
-    "check": {
-      "kind": "holdout",
-      "by": "the 10 customers I kept back",
-      "how": "You build the list without them. Then I look for the 10 in it. The score is how many of them sit in your top 200. Under 5, the ranking is noise."
+    {
+      "small": "Find me 10 leads.",
+      "goal": "Meetings with companies like my best customers.",
+      "size": "100x",
+      "ask": "Find 100 companies like my best customers. For each one: why it fits, the person who decides, their LinkedIn profile, and the email to them, written in my voice from the emails I already sent.",
+      "number": "100 companies",
+      "scope": "every row complete, not the first 20",
+      "done": "prospects.xlsx with 100 rows, every row with the links you opened to fill it, and every email saved as a draft, never sent.",
+      "check": {
+        "kind": "count",
+        "by": "the file itself",
+        "how": "Show me the row count and 5 random rows. 100 rows, no empty cell, and the 5 profiles open on the right person. Stop before 100, and the count is how far you got."
+      },
+      "true_if": "There are at least 100 companies like them.",
+      "fails_if": "Fewer than 100 rows, an empty cell, or any of the 5 profiles opens on the wrong person.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
+        }
+      ]
     },
-    "true_if": "What makes a best customer can be seen in public data.",
-    "sources": [
-      {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
-      }
-    ]
-  }
-]
+    {
+      "small": "Find me 10 leads.",
+      "goal": "Meetings with companies like my best customers.",
+      "size": "delusional",
+      "ask": "Find every company in my market that looks like my best customers, rank them all, and prove the ranking: I hide 10 of my real customers, and your list has to find them.",
+      "number": "10 customers I hide, and a ranked list of at least 500 companies",
+      "scope": "every company in the market, ranked",
+      "done": "A ranked list with the reason for each rank, and emails drafted for the top 100.",
+      "check": {
+        "kind": "holdout",
+        "by": "the 10 customers I kept back",
+        "how": "You build the list without them. Then I look for the 10 in it. The score is how many of them sit in your top 200. Under 5, the ranking is noise."
+      },
+      "true_if": "What makes a best customer can be seen in public data.",
+      "fails_if": "Fewer than 5 of the 10 hidden customers sit in the top 200.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's small-business plugin, grow-pipeline skill: \"find me customers like my best ones and reach out\". Its own target is 40 to 60 companies."
+        }
+      ]
+    }
+  ]
+}

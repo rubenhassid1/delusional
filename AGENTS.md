@@ -26,9 +26,9 @@ At the end, tell them to start a new session (or to type `/reload-plugins`), so 
 
 ## 2. They added this repo to the end of a prompt
 
-Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you: steps 1 to 7, then stop for their yes, then step 8. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
+Read [`plugins/delusional/skills/delusional/SKILL.md`](plugins/delusional/skills/delusional/SKILL.md) and follow it on the ask they gave you: steps 0 to 10, then stop for their pick, then steps 11 to 13. Read [`references/checks.md`](plugins/delusional/skills/delusional/references/checks.md) too.
 
-You have no engine in this case, so follow the "No Node here?" list in the skill: check each card against the table in step 4, and when you run one, build the prompt in the 5 parts of step 8, with its last two lines word for word. Say once that the check was done by hand.
+You have no engine in this case, so follow the "No Node here?" list in the skill: ask the 4 questions of step 3 after the count and the ladder (steps 1 and 2) and before you make anything bigger, check the file against the two tables in step 7, and when you run a card, build the prompt in the 6 parts of step 11, with its last two lines word for word. Say once that the check was done by hand.
 
 ## 3. You are another agent, or they want the skill only
 

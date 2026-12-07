@@ -20,7 +20,7 @@ A big ask needs a check that is not Claude and not the user's feeling. Pick the 
 
 ## How an agent fakes it, and how to close the door
 
-Read this before step 5 of the skill.
+Read this before step 8 of the skill.
 
 | The fake | Close it with |
 |---|---|

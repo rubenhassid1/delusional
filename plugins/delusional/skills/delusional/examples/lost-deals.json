@@ -1,77 +1,151 @@
-[
-  {
-    "small": "Summarize yesterday's sales call.",
-    "goal": "Stop losing deals for reasons I can't see.",
-    "size": "10x",
-    "ask": "Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after.",
-    "number": "20 calls",
-    "scope": "every one of the last 20 calls, not the ones I remember",
-    "done": "A table of 20 calls: the date, the buyer, won or lost, the moment it turned, the quote.",
-    "check": {
-      "kind": "record",
-      "by": "the transcripts",
-      "how": "Every quote in the table is in its transcript word for word, and I can find it from the call and the minute you give."
+{
+  "map": {
+    "form": {
+      "goal": "Stop losing deals for reasons I can't see.",
+      "material": "Every call I recorded, and the CRM for won or lost.",
+      "limit": "It never crossed my mind to ask about all of them at once.",
+      "proof": "It predicts deals I hide from it."
     },
-    "true_if": "The moment a deal turns is said out loud on the call.",
-    "sources": [
+    "whys": [
+      "To remember what was said and what I promised.",
+      "To know where this deal stands.",
+      "Stop losing deals for reasons I can't see.",
+      "Win more of the deals I already have."
+    ],
+    "assumptions": [
       {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+        "assumed": "One call at a time.",
+        "kind": "habit",
+        "because": "A person reads one call in an hour. Claude can read all of them side by side."
       },
       {
-        "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
-        "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
+        "assumed": "A summary is the result.",
+        "kind": "habit",
+        "because": "A summary is what you write when you can't keep the whole call in your head."
+      },
+      {
+        "assumed": "Only recorded calls can be read.",
+        "kind": "limit",
+        "because": "Calls with no transcript go on a \"not read\" list."
+      },
+      {
+        "assumed": "An open deal has no won or lost yet.",
+        "kind": "law",
+        "because": "Only closed deals can test a pattern."
+      }
+    ],
+    "constraint": "Nobody has read all the calls side by side, so the reasons stay invisible.",
+    "sizes": {
+      "1x": {
+        "hours": 0.5,
+        "basis": "1 call of 30 minutes"
+      },
+      "10x": {
+        "hours": 10,
+        "basis": "20 calls x 30 min"
+      },
+      "100x": {
+        "hours": 110,
+        "basis": "214 calls x 30 min, plus finding the patterns"
+      },
+      "delusional": {
+        "hours": 120,
+        "basis": "the same 214 calls, plus 10 predictions scored against the CRM"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "The patterns are so vague that they fit any deal.",
+        "answer": "Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest."
+      },
+      {
+        "reason": "Claude saw how the 10 deals ended before it predicted.",
+        "answer": "The 10 deals are moved out of reach before the work starts."
+      },
+      {
+        "reason": "What decides a deal is not said on the call.",
+        "answer": "Nothing yet: it is the \"for it to work\" line."
       }
     ]
   },
-  {
-    "small": "Summarize yesterday's sales call.",
-    "goal": "Stop losing deals for reasons I can't see.",
-    "size": "100x",
-    "ask": "Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it.",
-    "number": "every call, and the 3 patterns that cost the most",
-    "scope": "every call, not a sample",
-    "done": "A table of every call, and a one-page answer to \"why do I lose?\" where every claim names its calls. Every call with no transcript is on a \"not read\" list.",
-    "check": {
-      "kind": "record",
-      "by": "the transcripts and the CRM",
-      "how": "Every quote is in its transcript word for word. Won or lost matches the CRM for every deal. Any claim that names fewer than 3 calls is cut."
-    },
-    "true_if": "I lose for a few reasons that repeat, not for a new one each time.",
-    "sources": [
-      {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+  "cards": [
+    {
+      "small": "Summarize yesterday's sales call.",
+      "goal": "Stop losing deals for reasons I can't see.",
+      "size": "10x",
+      "ask": "Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after.",
+      "number": "20 calls",
+      "scope": "every one of the last 20 calls, not the ones I remember",
+      "done": "A table of 20 calls: the date, the buyer, won or lost, the moment it turned, the quote.",
+      "check": {
+        "kind": "record",
+        "by": "the transcripts",
+        "how": "Every quote in the table is in its transcript word for word, and I can find it from the call and the minute you give."
       },
-      {
-        "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
-        "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
-      }
-    ]
-  },
-  {
-    "small": "Summarize yesterday's sales call.",
-    "goal": "Stop losing deals for reasons I can't see.",
-    "size": "delusional",
-    "ask": "Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for the 10 most recent deals from their calls alone, before you see how they ended.",
-    "number": "10 deals I keep back from you",
-    "scope": "every call, except the 10 I hide",
-    "done": "The patterns, each with its calls and quotes, and 10 predictions written down before the outcomes are shown.",
-    "check": {
-      "kind": "holdout",
-      "by": "the 10 deals I kept back",
-      "how": "You write won or lost for each of the 10 from the transcript alone. Then I open the CRM. The score is how many of the 10 you got right, and 5 of 10 means the patterns explain nothing."
+      "true_if": "The moment a deal turns is said out loud on the call.",
+      "fails_if": "Fewer than 18 of the 20 quotes are found word for word in their transcript.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+        },
+        {
+          "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
+          "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
+        }
+      ]
     },
-    "true_if": "What decides a deal can be heard on the call, not only seen after it.",
-    "sources": [
-      {
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+    {
+      "small": "Summarize yesterday's sales call.",
+      "goal": "Stop losing deals for reasons I can't see.",
+      "size": "100x",
+      "ask": "Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it.",
+      "number": "all 214 calls, and the 3 patterns that cost the most",
+      "scope": "every call, not a sample",
+      "done": "A table of every call, and a one-page answer to \"why do I lose?\" where every claim names its calls. Every call with no transcript is on a \"not read\" list.",
+      "check": {
+        "kind": "record",
+        "by": "the transcripts and the CRM",
+        "how": "Every quote is in its transcript word for word. Won or lost matches the CRM for every deal. Any claim that names fewer than 3 calls is cut."
       },
-      {
-        "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
-        "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
-      }
-    ]
-  }
-]
+      "true_if": "I lose for a few reasons that repeat, not for a new one each time.",
+      "fails_if": "Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+        },
+        {
+          "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
+          "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
+        }
+      ]
+    },
+    {
+      "small": "Summarize yesterday's sales call.",
+      "goal": "Stop losing deals for reasons I can't see.",
+      "size": "delusional",
+      "ask": "Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for the 10 most recent deals from their calls alone, before you see how they ended.",
+      "number": "10 deals I keep back from you",
+      "scope": "every call, except the 10 I hide",
+      "done": "The patterns, each with its calls and quotes, and 10 predictions written down before the outcomes are shown.",
+      "check": {
+        "kind": "holdout",
+        "by": "the 10 deals I kept back",
+        "how": "You write won or lost for each of the 10 from the transcript alone. Then I open the CRM. The score is how many of the 10 you got right, and 5 of 10 means the patterns explain nothing."
+      },
+      "true_if": "What decides a deal can be heard on the call, not only seen after it.",
+      "fails_if": "5 or fewer of the 10 predictions are right. That is a coin flip.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins",
+          "why": "Anthropic's sales plugin, win-loss-review skill: \"why are we losing deals\""
+        },
+        {
+          "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
+          "why": "Reading every recording at once: \"Tell me all the times I've subtly avoided conflict.\""
+        }
+      ]
+    }
+  ]
+}

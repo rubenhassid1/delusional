@@ -1,65 +1,135 @@
-[
-  {
-    "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
-    "size": "10x",
-    "ask": "Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove.",
-    "number": "10 things our users put up with",
-    "scope": "every complaint a user made in public: reviews, forums, replies to our posts",
-    "done": "A one-page plan of that startup, and 10 pains, each with the place a user said it.",
-    "check": {
-      "kind": "world",
-      "by": "the public pages where users said it",
-      "how": "Every one of the 10 pains links to a page that opens, and the user's words are on that page exactly as quoted."
+{
+  "map": {
+    "form": {
+      "goal": "Know what could take my customers, and build the best part of it before someone else does.",
+      "material": "What our users say in public, and our own product.",
+      "limit": "I thought a list of names was the answer.",
+      "proof": "It runs on real cases."
     },
-    "true_if": "Our users complain where anyone can read it.",
-    "sources": [
+    "whys": [
+      "To know who else sells this.",
+      "To see who could take my customers.",
+      "Know what could take my customers, and build the best part of it before someone else does.",
+      "Keep my customers for the next 5 years."
+    ],
+    "assumptions": [
       {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+        "assumed": "The threat is a company that already exists.",
+        "kind": "habit",
+        "because": "Listing the ones that exist is what a person can do in an afternoon."
+      },
+      {
+        "assumed": "The answer is a list.",
+        "kind": "habit",
+        "because": "Building the response used to be a separate project."
+      },
+      {
+        "assumed": "Only public complaints can be read.",
+        "kind": "limit",
+        "because": "Support tickets need an access I haven't given."
+      },
+      {
+        "assumed": "A first version is not a product.",
+        "kind": "law",
+        "because": "One session proves a part, never the whole."
+      }
+    ],
+    "constraint": "The gap between knowing a threat and building the answer to it.",
+    "sizes": {
+      "1x": {
+        "hours": 1,
+        "basis": "1 list of 10 names"
+      },
+      "10x": {
+        "hours": 12,
+        "basis": "what users say in public, read; 10 pains with their source; 1 page"
+      },
+      "100x": {
+        "hours": 40,
+        "basis": "the same, plus 3 plans x 8 h"
+      },
+      "delusional": {
+        "hours": 160,
+        "basis": "the same, plus a first working version (about 3 weeks) tried on 5 cases"
+      }
+    },
+    "premortem": [
+      {
+        "reason": "The pains are invented.",
+        "answer": "Every pain links to a page that carries the user's own words."
+      },
+      {
+        "reason": "The first version only works on easy cases.",
+        "answer": "The 5 cases come from users' own complaints, and a case that needs a manual fix counts as failed."
       }
     ]
   },
-  {
-    "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
-    "size": "100x",
-    "ask": "Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us.",
-    "number": "3 parts, 2 weeks each",
-    "scope": "every pain users named, ranked by how often it comes up",
-    "done": "3 plans, each with its scope, the 2-week cut, what would stop us, and the user quotes behind it.",
-    "check": {
-      "kind": "fresh-eyes",
-      "by": "a new agent with no memory of this work, playing our hardest customer",
-      "how": "It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails."
+  "cards": [
+    {
+      "small": "Who are my competitors?",
+      "goal": "Know what could take my customers, and build the best part of it before someone else does.",
+      "size": "10x",
+      "ask": "Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove.",
+      "number": "10 things our users put up with",
+      "scope": "every complaint a user made in public: reviews, forums, replies to our posts",
+      "done": "A one-page plan of that startup, and 10 pains, each with the place a user said it.",
+      "check": {
+        "kind": "world",
+        "by": "the public pages where users said it",
+        "how": "Every one of the 10 pains links to a page that opens, and the user's words are on that page exactly as quoted."
+      },
+      "true_if": "Our users complain where anyone can read it.",
+      "fails_if": "Any of the 10 quotes is not on its page word for word.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+        }
+      ]
     },
-    "true_if": "What our users hate most is something a small team can replace in two weeks.",
-    "sources": [
-      {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
-      }
-    ]
-  },
-  {
-    "small": "Who are my competitors?",
-    "goal": "Know what could take my customers, and build the best part of it before someone else does.",
-    "size": "delusional",
-    "ask": "Design the two-person startup that takes our customers, and build its best part now: a first version that works on real cases, not a plan for one.",
-    "number": "1 working version, tried on 5 real cases",
-    "scope": "every step of the job the user does today, from start to finish",
-    "done": "It works on all 5 cases taken from users' own complaints, and each case has a before and an after I can open.",
-    "check": {
-      "kind": "run",
-      "by": "the 5 real cases",
-      "how": "It runs on each of the 5 cases with nobody helping it, and each output opens. A case that needs a manual fix counts as failed."
+    {
+      "small": "Who are my competitors?",
+      "goal": "Know what could take my customers, and build the best part of it before someone else does.",
+      "size": "100x",
+      "ask": "Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us.",
+      "number": "3 parts, 2 weeks each",
+      "scope": "every pain users named, ranked by how often it comes up",
+      "done": "3 plans, each with its scope, the 2-week cut, what would stop us, and the user quotes behind it.",
+      "check": {
+        "kind": "fresh-eyes",
+        "by": "a new agent with no memory of this work, playing our hardest customer",
+        "how": "It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails."
+      },
+      "true_if": "What our users hate most is something a small team can replace in two weeks.",
+      "fails_if": "Any of the 3 plans has no user quote behind it.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+        }
+      ]
     },
-    "true_if": "The best part of that startup is something Claude can build in one session.",
-    "sources": [
-      {
-        "url": "https://x.com/addyosmani/status/2128026328871952420",
-        "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
-      }
-    ]
-  }
-]
+    {
+      "small": "Who are my competitors?",
+      "goal": "Know what could take my customers, and build the best part of it before someone else does.",
+      "size": "delusional",
+      "ask": "Design the two-person startup that takes our customers, and build its best part now: a first version that works on real cases, not a plan for one.",
+      "number": "1 working version, tried on 5 real cases",
+      "scope": "every step of the job the user does today, from start to finish",
+      "done": "It works on all 5 cases taken from users' own complaints, and each case has a before and an after I can open.",
+      "check": {
+        "kind": "run",
+        "by": "the 5 real cases",
+        "how": "It runs on each of the 5 cases with nobody helping it, and each output opens. A case that needs a manual fix counts as failed."
+      },
+      "true_if": "The best part of that startup is something Claude can build in one session.",
+      "fails_if": "It fails on 2 or more of the 5 cases.",
+      "sources": [
+        {
+          "url": "https://x.com/addyosmani/status/2128026328871952420",
+          "why": "Addy Osmani: \"If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start?\""
+        }
+      ]
+    }
+  ]
+}
