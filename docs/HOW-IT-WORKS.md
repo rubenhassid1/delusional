@@ -28,7 +28,7 @@ Four things, in this order:
 1. **A form**, within seconds of their ask. 4 questions, with Claude's guesses to click.
 2. **One page.** The ask to make instead, in full, ready to paste. Under it, why it is the ask. Under that, the two other sizes.
 3. **A second form.** Which one to run, or just the prompts.
-4. **The result.** How far it got, what proves it, what stopped it.
+4. **The result.** What matters most for their goal, with what they didn't ask on top. Then how far it got, what proves it, what stopped it.
 
 The 4 questions of the first form, always in this order:
 
@@ -75,7 +75,7 @@ delusional  READY
 REWRITE READY
 ```
 
-The skill shows you nothing until the last line says `REWRITE READY`.
+The skill shows you no page until the last line says `REWRITE READY`.
 
 With no Node on the computer, the skill works without the engine. Claude checks the file against [references/file.md](../plugins/delusional/skills/delusional/references/file.md) by hand, line by line, or gives it to a separate agent that has seen nothing else. It writes the page itself, in the layout of [references/page.md](../plugins/delusional/skills/delusional/references/page.md), and says once, at the end, that the check was done by hand.
 
@@ -228,7 +228,7 @@ When a card has no `rules`, the sixth part starts at "Anything that sends". It a
 
 ## The log, and the floor
 
-The second agent answers in three lines. It may add a fourth, `MISSED`: something that matters for the goal and is not in the result. Claude then goes and gets it. The three lines are saved to a file as they came, and the engine reads the file:
+The second agent answers in 5 lines: how far, what proves it, what stopped it, `WRONG` (a sentence its own count doesn't support) and `MISSED` (something that matters for the goal and is not in the result). Claude then fixes each `WRONG` sentence and goes to get what was `MISSED`. The lines are saved to a file as they came, and the engine reads the file:
 
 ```text
 REACH: 62

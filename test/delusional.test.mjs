@@ -293,6 +293,33 @@ test('the referee result: three lines, or JSON', () => {
   assert.throws(() => parseResult('{oops'), /not valid JSON/);
 });
 
+test('the referee result: 5 lines, a reach written the way a referee writes it', () => {
+  const five = 'REACH: 62 (of 100)\nPROOF: Opened 20 of 214 quotes; Claude cited 38 calls, all found\nSTOPPED: 82 calls have no transcript\nWRONG: nothing found\nMISSED: 14 refunds over $500 in refunds.csv';
+  assert.deepEqual(parseResult(five), { reach: '62', proof: 'Opened 20 of 214 quotes; Claude cited 38 calls, all found', stopped: '82 calls have no transcript' });
+  for (const [raw, want] of [['62%', '62'], ['62/100', '62'], ['62 out of 100', '62'], ['89.4', '89.4'], ['7 of 10', '7 of 10'], ['about 60', 'about 60']]) {
+    assert.equal(parseResult(`REACH: ${raw}\nPROOF: 10 of 10 rows\nSTOPPED: nothing`).reach, want, raw);
+  }
+  const dir = tmp();
+  const entry = log(good(), parseResult(five), dir);
+  assert.equal(entry.reach, 62);
+  assert.match(entry.proof, /Claude cited 38 calls/);
+  assert.doesNotThrow(() => log(good(), { reach: 62, proof: 'not refereed: re-read every row, 62 of 100 pass', stopped: '38 rows have no date' }, tmp()));
+  assert.throws(() => log(good(), { reach: 95, proof: 'not refereed: ok' }, tmp()), /proof/);
+  assert.throws(() => log(good(), { reach: 95, proof: 'the numbers seem fine to me' }, tmp()), /proof/);
+  assert.throws(() => log(good(), parseResult('REACH: 7 of 10\nPROOF: 7 of 10 rows\nSTOPPED: nothing'), tmp()), /0 to 100/);
+});
+
+test('the lines that save the memory folder stop when the folder is unknown', () => {
+  const skill = readFileSync(new URL('../plugins/delusional/skills/delusional/SKILL.md', import.meta.url), 'utf8');
+  const setup = readFileSync(new URL('../plugins/delusional/skills/delusional/references/setup.md', import.meta.url), 'utf8');
+  for (const page of [skill, setup]) {
+    const lines = page.split('\n').filter((l) => /git (add|init)/.test(l));
+    assert.ok(lines.length >= 1);
+    for (const l of lines) assert.match(l, /^d="\$\(delusional home\)" && \[ -n "\$d" \] && cd "\$d" && /, l);
+  }
+  assert.doesNotMatch(skill + setup, /cd "\$\(/, 'cd "$(...)" with an empty answer stays in the folder they work in');
+});
+
 test('score: three in a row at your floor moves the floor up', () => {
   const run = (size, reach) => ({ size, reach, date: '2026-12-04' });
   assert.equal(score([]).floor, '10x');

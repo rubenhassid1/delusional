@@ -57,6 +57,8 @@ const SELF = /\b(claude|the same (agent|model|session)|this (agent|session|model
 // ...unless it is a different agent, one that never saw the work.
 const FRESH = /\b(fresh|new|another|different|separate)\b[^.]*\b(agent|claude|model|session)\b|\bsecond (agent|claude|model)\b|no memory|never saw/i;
 const feeling = (s) => SELF.test(s) && !FRESH.test(s);
+// A proof in the log is what was counted or opened. Only a feeling is refused there: a referee may well write "Claude cited 38 calls".
+const VAGUE = /\b(vibes?|gut (feel\w*|check)|(looks?|seems?|feels?|sounds?) (right|good|fine|ok(ay)?|great|solid))\b/i;
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const list = (v) => (Array.isArray(v) ? v : []);
 /** A card file is { map, cards }. An older file is the list of cards alone, or one card. */
@@ -157,7 +159,7 @@ export function lintMap(map, cards = []) {
   if (hours.every(okHours)) {
     if (hours.some((h, i) => i > 0 && h <= hours[i - 1])) miss('map.sizes', 'a bigger size takes no more hours than a smaller one. Each size is more work than the one before.');
     else if (hours[3] < 2 * hours[0]) miss('map.sizes', 'the biggest size is under 2 times the small ask. Nothing got bigger.');
-    else if (hours[3] < 100 * hours[0]) notes.push(`the biggest size is about ${Math.round(hours[3] / hours[0])} times the small ask, counted in hours by hand. Under 100 times, say why when you show the map: the material is small, or the goal is.`);
+    else if (hours[3] < 100 * hours[0]) notes.push(`the biggest size is about ${Math.round(hours[3] / hours[0])} times the small ask, counted in hours by hand. Under 100 times, say why under the page: the material is small, or the goal is.`);
   }
 
   const pre = list(map.premortem).filter((r) => r && typeof r === 'object');
@@ -300,7 +302,7 @@ export function formInput(input) {
   });
   return { questions: [{ question: 'Which one do I run?', header: 'Run', multiSelect: false, options: [
     option(picked), ...rest.map(option),
-    { label: 'Just the prompts', description: 'All three, ready to paste in a new chat. Nothing is run, nothing is logged.' },
+    { label: 'Just the prompts', description: 'All three, ready to paste in a new chat. Nothing runs.' },
   ] }] };
 }
 
@@ -374,7 +376,7 @@ export function log(card, { reach, proof, stopped = '', date = today(), again = 
   if (!/^\d{1,3}(\.\d+)?%?$/.test(String(reach ?? '').trim())) throw new Error('--reach must be a number from 0 to 100: how far it got, in %.');
   const n = Math.round(parseFloat(reach));
   if (n > 100) throw new Error('--reach must be a number from 0 to 100: how far it got, in %.');
-  if (words(proof) < 2 || feeling(text(proof).replace(/^not refereed:?/i, ''))) throw new Error('--proof is missing: what shows it got that far. A count, a file, a link, a name. Not "it looks good".');
+  if (words(text(proof).replace(/^not refereed:?/i, '')) < 2 || VAGUE.test(proof)) throw new Error('the proof is missing: what shows it got that far. A count, a file, a link, a name. Not "it looks good".');
   if (n < GOT_THERE && !text(stopped)) throw new Error(`--stopped is missing: it got to ${n}%, so say what stopped it.`);
   init(dir);
   const file = join(dir, 'asks.jsonl');
@@ -388,7 +390,7 @@ export function log(card, { reach, proof, stopped = '', date = today(), again = 
   return entry;
 }
 
-/** The referee's answer, as JSON or as its three lines: REACH / PROOF / STOPPED. */
+/** The referee's answer, as JSON or as its lines. REACH, PROOF and STOPPED are read; WRONG and MISSED are for Claude, not for the log. */
 export function parseResult(raw) {
   const s = text(raw);
   if (s.startsWith('{')) {
@@ -396,7 +398,9 @@ export function parseResult(raw) {
   }
   const line = (name) => { const m = s.match(new RegExp(`^\\s*${name}\\s*:\\s*(.*)$`, 'im')); return m ? m[1].trim() : undefined; };
   const stopped = line('STOPPED');
-  return { reach: line('REACH'), proof: line('PROOF'), stopped: stopped && /^nothing\.?$/i.test(stopped) ? '' : stopped };
+  // "62", "62%", "62 (of 100)", "62/100" and "62 out of 100" are all 62. "7 of 10" is not a reach: it is refused.
+  const reach = line('REACH'); const m = reach && reach.match(/^(\d{1,3}(?:\.\d+)?)\s*%?\s*(?:$|\(|\/\s*100\b|(?:out )?of 100\b|[.,;])/i);
+  return { reach: m ? m[1] : reach, proof: line('PROOF'), stopped: stopped && /^nothing\.?$/i.test(stopped) ? '' : stopped };
 }
 
 /** Your asks so far, and your floor: the size Claude won't recommend under. */

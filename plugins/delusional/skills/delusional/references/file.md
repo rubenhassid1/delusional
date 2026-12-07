@@ -47,7 +47,7 @@ Three cards, one of each size, from the same small ask, for the same goal.
 
 | Field | What goes in it | It is refused when |
 |---|---|---|
-| `small` | The ask exactly as they typed it. | it is missing, or differs between the three cards |
+| `small` | The ask exactly as they typed it. A long pasted prompt: one line that sums it up. | it is missing, or differs between the three cards |
 | `goal` | Their first answer in the form, word for word. | it is the small ask again, or differs between the three cards |
 | `size` | `10x`, `100x` or `delusional`. | it is anything else |
 | `ask` | The big ask, as a result to reach, in their words. | it is the small ask again or the small ask with words added, over 90 words, or a list of steps |

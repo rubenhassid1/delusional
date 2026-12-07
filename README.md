@@ -151,7 +151,7 @@ One of the 6. An estate agent types "Write the listing for 14 Elm Road." The pla
 
 > Find the cause of stalled listings across all 160 listings, 2,154 enquiries, 179 price cuts, 431 valuations, 282 local sales and 59 viewing notes. Say what it costs us, what to change, and which portal earns its £1,790 a month. Then give the Hadleys the evidence on price, a plan for 14 Elm Road, and its listing.
 
-It came back with the listing, and with what nobody asked for. 68 of the 160 homes went on more than 5% above the agency's own valuation, and took a median of 153 days against 31. 21 viewing notes said the home looked bigger online, all of them on homes photographed in-house. One portal costs £531 per viewing, against £124 for the other. The second Claude that checked the work found one more thing it had missed (valuation reports sent late lose the seller), so the run was scored 50%, and said so.
+It came back with the listing, and with what nobody asked for. 68 of the 160 homes went on more than 5% above the agency's own valuation, and took a median of 153 days against 31. 21 viewing notes said the home looked bigger online, all of them on homes photographed in-house. One portal costs £531 per viewing, against £124 for the other. The second Claude that checked the work found one more thing it had missed (valuation reports sent late lose the seller). The ask had said that a missing finding is a failure, so the run was scored 50%, and said so.
 
 Where it loses, in short:
 
@@ -265,7 +265,7 @@ What you see is in bold. The rest happens between, and you never have to read it
 | 7 | **Runs a script on its own work**, then **shows the page.** The script ("the engine" in the other pages) sends the file back when a step was skipped: a form answer missing, fewer than 3 whys, no habit found, a size with no arithmetic, no failure line, a check that is Claude or a feeling. |
 | 8 | **Shows the second form.** Nothing runs before your pick. |
 | 9 | **Runs it**, with everything it has. Words (calls, emails, notes) are read in full by several agents at once, never searched by keyword. Tables are counted by code, and every file is crossed with every other. Before it stops, it lists what matters for your goal that you didn't ask about. |
-| 10 | **Hands the result to a second Claude** that never saw the work. It runs the check as written, then looks for what the result missed. |
+| 10 | **Hands the result to a second Claude** that never saw the work. It runs the check as written, names any sentence that says more than its count shows, then looks for what the result missed. |
 | 11 | **Writes it down.** One line per ask in your own private folder: the date, the size, how far it got, the proof, what stopped it. |
 
 The script needs Node 18, a free program many computers don't have. Without it the skill works the same: Claude checks its own file against [the same list](plugins/delusional/skills/delusional/references/file.md) by hand, and tells you so.
@@ -331,7 +331,7 @@ Claude reads the instructions from this page and follows them. You get the 4 que
 
 - It doesn't promise the bigger ask will work. Each version says what would have to be true, and the log says how far it got.
 - It doesn't act without you. Nothing is sent, published, paid, deleted or overwritten before your yes.
-- It doesn't make every ask huge. A lookup or a fix is done as typed, and so is any ask when you answer "none" to the three sizes.
+- It doesn't make every ask huge. A lookup or a fix is done as typed, and so is any ask when you type "none" at the second form.
 - It doesn't come with proof on real work. It beat a plain ask, "go 100 times bigger" and "here is my goal" on 18 made-up workspaces, run and graded by Claude agents ([results](evals/RESULTS.md)). No person has been measured using it. Your log is the first real measurement.
 - It isn't quick. About 5 minutes and 5 answers before you hold a result. When you can state your goal in one line and the folder is small, type the goal: in the test that got half the way in a sixth of the time.
 

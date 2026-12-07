@@ -531,7 +531,7 @@ Felix Rieseberg of Anthropic, in his guide to asking models for more:
 
 ([Felix Rieseberg](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/).)
 
-**What the skill does.** When the work stops, a new agent that never saw it gets the card and the result, and runs the check as written. It returns three lines: how far, what proves it, what stopped it. It starts from the idea that the work is not done. Then it looks at the material itself for something that matters for the goal and is not in the result, and adds a fourth line when it finds one. When the check belongs to you (a part you hid, a person you named), it grades what it can and tells you what is yours to do.
+**What the skill does.** When the work stops, a new agent that never saw it gets the card and the result, and runs the check as written. It says how far the work got, what proves it, and what stopped it. It starts from the idea that the work is not done. Then it reads the main findings as sentences and names any that says more than its own count shows. And it looks at the material itself for something that matters for the goal and is not in the result. When the check belongs to you (a part you hid, a person you named), it grades what it can and tells you what is yours to do.
 
 ### 19. The page is a model
 

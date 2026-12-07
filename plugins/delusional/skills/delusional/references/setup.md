@@ -43,7 +43,7 @@ Ask: "Do you want this folder saved as a private repo on your GitHub, so it foll
 Only on yes, and only if `gh auth status` says they are signed in:
 
 ```bash
-cd "$(delusional home)" && git init -q && git add . && git commit -q -m "My delusional asks" && gh repo create my-delusional --private --source . --push
+d="$(delusional home)" && [ -n "$d" ] && cd "$d" && git init -q && git add . && git commit -q -m "My delusional asks" && gh repo create my-delusional --private --source . --push
 ```
 
 From then on, the skill commits and pushes this folder after every ask it logs.
