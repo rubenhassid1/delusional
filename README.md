@@ -162,6 +162,7 @@ Where it loses, in short:
 - It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another.
 - On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
 - A rule added to stop it from writing "this makes no difference" too fast scored worse (73) and was taken out. That weakness is still there.
+- The version here has 11 lines more than the one scored above: for asks with no files, for people with no Node, and for other languages. Each was seen to work in a run. None was scored.
 
 All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->
