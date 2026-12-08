@@ -33,7 +33,7 @@ const user = async (e) => {
     seen.push(`## Form ${forms}, at ${e.at} s`, '');
     const answers = {};
     for (const q of e.questions) {
-      const size = /^run$/i.test(q.header || '') || /which one/i.test(q.question || '');
+      const size = /^run$/i.test(q.header || '') || /which one/i.test(q.question || '') || q.options.some((o) => /prompts/i.test(o.label));
       let choice = q.options[0];
       if (size && pick === 'prompts') choice = q.options.find((o) => /prompts/i.test(o.label)) || q.options[q.options.length - 1];
       answers[q.question] = choice.label;

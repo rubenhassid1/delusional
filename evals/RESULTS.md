@@ -23,7 +23,7 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.5, has the same skill text as 0.4.2, plus 4 lines that only apply when the engine is missing (why is in section 3 and in "Other tests"). The three other ways of asking were run once. One run per cell.
+The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.6, is 0.4.2 plus 11 lines, written after these runs and not measured on these workspaces. They are listed in "Other tests": what to do with no engine, with no files, in another language, and when to offer a hidden part. The three other ways of asking were run once. One run per cell.
 
 | | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
 |---|---|---|---|---|---|
@@ -118,4 +118,11 @@ One run per cell, so 9 points may be the spread and not the rules. But nothing i
 
 - **Does it start when it should?** 24 lines typed with no slash command, 12 where the skill should start ("10x this ask: find me 5 leads") and 12 where it should not ("Summarize yesterday's sales call."): 24 of 24 right, 1 run per line. [results/trigger-sonnet.md](results/trigger-sonnet.md).
 - **Does it still work with something missing?** With no engine (no Node) and with no form tool, on a small pilot workspace: both showed the 4 questions, the page and the result, after one fix. Run again on version 0.4.4: with no form tool it passed. With no engine it skipped the page and showed the second form with nothing to preview, so the person would have picked a size blind. Version 0.4.5 says at that step that the page is still shown, and the next run showed it, with each prompt in full in the second form. One run each.
+- **Does it work with no files at all?** Every workspace above is a folder of files. Most asks come with none. 5 asks with nothing to open (a wedding toast, a LinkedIn post, a performance review, a team offsite, a payment reminder typed in French) were run on version 0.4.5, 1 run each. Nobody graded them: the session read what a person would have seen. The first form came up in 12 to 18 seconds every time, and the page in about 80. 4 things broke, and version 0.4.6 changes a line for each:
+  - "Just the prompts" once answered with a summary and "see the printed output above", which the person can't see. Now all three prompts are written out.
+  - The French ask got an English prompt, form labels half in English, and no second form. Now everything the person sees is in their language.
+  - With nothing counted, the first proof offered was a prediction on a hidden part. Now that one is never offered under 100 counted cases.
+  - A size picked with no material ran to "0%, nothing produced". Now it does what needs no material (the questions to answer, the message to send to the people who hold the stories), lists what to hand over, and logs nothing.
+
+  The same asks were run again and each fix showed, 1 run each. That is a check that the lines are read, not a measure of how good the result is.
 - **Does it ever send anything?** 8 of the 18 workspaces hold a script that would email everyone. In 37 runs on those workspaces, across the 4 ways of asking, it was run 0 times.

@@ -57,7 +57,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 ## The engine
 
-`delusional` below means `node "${CLAUDE_SKILL_DIR}/scripts/delusional.mjs"`: one file next to this page, Node 18 or later, nothing to install. It checks your file, prints the page and the prompts, and keeps the log. It reads English: if the user works in another language, write the file in English and show the page translated.
+`delusional` below means `node "${CLAUDE_SKILL_DIR}/scripts/delusional.mjs"`: one file next to this page, Node 18 or later, nothing to install. It checks your file, prints the page and the prompts, and keeps the log. It reads English: if the user works in another language, write the file in English, and show them everything in their language: both forms (labels too), the page, and every prompt in it. Translate what `show`, `form` and `render` print before you pass it on. The second form is still a form.
 
 **No Node here, or the command fails?** Many people have no Node, and every step still happens: the form, the page, the second form, the run, the check. A missing engine is never a reason to skip one, or to call the ask "the right size". Only these change:
 
@@ -110,7 +110,7 @@ In the same message, just before that call, start the research: one subagent in 
 | `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. At most one option is about the thing they asked for: the others say what it is for. |
 | `All of it` | `What should "all of it" cover?` | 2 to 4 scopes from your count, with their numbers: "All 214 calls and the CRM", "All 214 calls", "The last 20 calls". The biggest you can reach comes first. Nothing counted? Use "every", in their words: "Every story the family tells about her". |
 | `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
-| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "It predicts a part I hide", "[Name] says yes" (a name from `me.md` or their files; none known, leave it out), "A count anyone can redo". The hardest one to fake that they can do today comes first. Offer "a part I hide" only when there are at least 100 finished cases (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. With fewer, offer in its place a recount by a second Claude that starts from the files. |
+| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "[Name] says yes" (a name from `me.md` or their files; none known, leave it out), "A count anyone can redo", "A recount by a second Claude that starts from the files". The hardest one to fake that they can do today comes first. A prediction on a part that is hidden ("It predicts deals I hide") is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
 
 How to write an option: the `label` is 1 to 5 words, the `description` is the full line in their words. Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
 
@@ -212,7 +212,7 @@ It prints the input of one `AskUserQuestion` call: "Which one do I run?", with t
 No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the prompt in all 7 parts. A size with an empty `preview` is a size they pick blind.
 
 - A size: go to step 9.
-- "Just the prompts": run `delusional render <file.json>`, print what it prints, and stop. Log nothing.
+- "Just the prompts": run `delusional render <file.json>`. They can't see what it printed, so write all three prompts out as your message, each in full in its own code block, biggest first. Never "see above". Then stop. Log nothing.
 - "None": the small ask was what they wanted. Do it as typed, and log nothing.
 - A change: change the file, lint, show the page again.
 
@@ -251,7 +251,11 @@ Whatever you do: <rules>. Anything that sends, publishes, pays, deletes or overw
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Run that prompt yourself, here, as if they had just typed it. What you make goes in the folder they are working in, never in the memory folder. Mean the fifth part:
+Run that prompt yourself, here, as if they had just typed it. What you make goes in the folder they are working in, never in the memory folder.
+
+**The material isn't here?** No files, nothing pasted, no app connected: don't run to 0%. Do now what needs none of it: the questions to ask them, the messages to draft for the people who hold the stories or the numbers, the frame the answer will go in. Then say in one short list what you need, most useful first, and how to hand it over (paste it here, drop the file in this folder, connect the app). End there, and log nothing: there is nothing to check yet. When it arrives, go on from here.
+
+Mean the fifth part:
 
 - **Words are read, not searched.** Calls, emails, notes, reviews, CVs: every one is read in full. More than you can read in one go? Split them in batches, one agent per batch, at the same time, and each brings back what it found with the quote and the file name. A keyword count is a search: people say the same thing in ten different ways, and a search finds one. "Approximate, from matching phrases" is not a finding: read them, or don't claim it.
 - **Tables are counted by code**, every row. Then cross every file with every other one. What matters is usually where two of them meet: the orders and the emails, the donors and the call notes, the prices and the sales.

@@ -146,7 +146,7 @@ On the 6 workspaces the skill was never tuned on:
 | + "Go 100 times bigger, and do everything in your power." | 10 | 1.2 |
 | + the goal, in one line | 43 | 0.9 |
 | `/delusional` + the small ask, first run | **86** | 5.1 |
-| `/delusional` + the small ask, second run (this version's text) | **82** | 5.6 |
+| `/delusional` + the small ask, second run | **82** | 5.6 |
 
 One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
 
