@@ -46,11 +46,11 @@
       },
       "100x": {
         "hours": 40,
-        "basis": "the same, plus the blockers sorted and 3 tests designed"
+        "basis": "every item re-estimated, the blockers sorted and 3 tests designed"
       },
       "delusional": {
         "hours": 120,
-        "basis": "the same, plus 3 tests built and run, about 3 days each"
+        "basis": "every item re-estimated, plus 3 tests built and run, about 3 days each"
       }
     },
     "premortem": [

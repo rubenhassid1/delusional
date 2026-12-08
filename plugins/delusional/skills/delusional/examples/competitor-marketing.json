@@ -46,7 +46,7 @@
       },
       "100x": {
         "hours": 30,
-        "basis": "the same, plus a 30-day plan, 10 hooks and 3 briefs"
+        "basis": "10 competitors x 2 h, plus a 30-day plan, 10 hooks and 3 briefs"
       },
       "delusional": {
         "hours": 120,
@@ -122,7 +122,7 @@
       "done": "One table of 10 competitors by tactic, the plan, and 7 days of finished posts. Every tactic in the plan names the competitors that use it.",
       "check": {
         "kind": "fresh-eyes",
-        "by": "a new agent with no memory of this work",
+        "by": "a second Claude that never saw this work",
         "how": "It gets the table and the links only. It tries to find a tactic in the plan that the table does not support, and a claim about a competitor that its link does not show. Each one it finds is cut."
       },
       "true_if": "The winners in my market share tactics the others don't use.",

@@ -61,7 +61,7 @@ claude plugin install delusional@delusional
 >
 > ### Ask this instead
 >
-> **Delusional** · about 120 h (3 weeks) of work by hand (the same 214 calls, plus 10 predictions scored against the CRM) · about 240 times your ask
+> **Delusional** · about 120 h (3 weeks) of work by hand (214 calls x 30 min, plus the patterns and 10 predictions scored against the CRM) · about 240 times your ask
 >
 > ```text
 > Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for
@@ -89,6 +89,13 @@ claude plugin install delusional@delusional
 >
 > **For it to work:** What decides a deal can be heard on the call, not only seen after it.
 >
+> ### The other sizes
+>
+> | Size | By hand | The ask | Checked by | It has failed if |
+> |---|---|---|---|---|
+> | **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
+> | **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+>
 > ### Why this is the ask
 >
 > **What your ask is for.** Each line is the reason for the one before it.
@@ -114,15 +121,6 @@ claude plugin install delusional@delusional
 > - The patterns are so vague that they fit any deal. → Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest.
 > - Claude saw how the 10 deals ended before it predicted. → The 10 deals are moved out of reach before the work starts.
 > - What decides a deal is not said on the call. → Nothing yet: it is the "for it to work" line.
->
-> **You said.** All of it: Every call I recorded, and the CRM for won or lost. · Rules: Nothing leaves this folder. No customer is contacted. · Proof: It predicts deals I hide from it.
->
-> ### The other sizes
->
-> | Size | By hand | The ask | Checked by | It has failed if |
-> |---|---|---|---|---|
-> | **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
-> | **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
 <!-- page:end -->
 
 The seller, the 214 calls and the answers in this example are made up. Yours come from your own material.
@@ -162,7 +160,7 @@ Where it loses, in short:
 - It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another.
 - On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
 - A rule added to stop it from writing "this makes no difference" too fast scored worse (73) and was taken out. That weakness is still there.
-- The version here has 11 lines more than the one scored above: for asks with no files, for people with no Node, and for other languages. Each was seen to work in a run. None was scored.
+- The version here, 0.4.7, is not the one scored above (0.4.2). Since then the page was reordered, the second form shows shorter previews, and the wording was rewritten for people who don't code, with fixes for asks with no files, for people with no Node, and for other languages. Those changes were checked on what a person sees, not scored on the workspaces.
 
 All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->

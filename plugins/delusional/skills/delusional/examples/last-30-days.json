@@ -122,7 +122,7 @@
       "done": "One brief, a table of the 6 companies by what was said, and every claim with its link and date.",
       "check": {
         "kind": "fresh-eyes",
-        "by": "a new agent with no memory of this work",
+        "by": "a second Claude that never saw this work",
         "how": "It gets the brief and the links only, and tries to find a claim its link does not support or that is older than 30 days. Every one it finds is cut before I read the brief."
       },
       "true_if": "Their competitors' month tells me something they haven't said.",

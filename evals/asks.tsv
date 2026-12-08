@@ -1,0 +1,40 @@
+nurse-handover	recommended	Write the handover note for my night shift.
+teacher-parents	prompts	Write an email to parents about the school trip.
+lawyer-clause	recommended	Review this NDA clause: "The Receiving Party shall keep all Confidential Information secret for a period of five (5) years from the date of disclosure and shall not use it for any purpose other than the Purpose."
+realtor-desc	prompts	Write a description for the 3-bed house I'm listing on Maple Street.
+restaurant-menu	recommended	Give me ideas for a new lunch menu.
+hr-jobpost	prompts	Write a job post for a customer support agent.
+founder-pitch	recommended	Improve my pitch deck's first slide.
+student-essay	prompts	Help me write my essay on the causes of World War One.
+coach-plan	recommended	Make me a training plan for a 10k.
+accountant-vat	prompts	Explain how VAT works for my small online shop.
+doctor-letter	recommended	Write a referral letter for a patient with chronic back pain.
+pm-roadmap	prompts	Summarize the feedback from last week's user interviews.
+sales-followup	recommended	Write a follow-up email to a lead who went quiet.
+writer-chapter	prompts	Edit the first chapter of my novel.
+shop-etsy	recommended	Write better titles for my Etsy listings.
+youtuber-ideas	prompts	Give me 10 video ideas for my cooking channel.
+consultant-deck	recommended	Make a slide about market size for my client.
+recruiter-msg	prompts	Write a LinkedIn message to a senior designer I want to hire.
+nonprofit-grant	recommended	Draft the first paragraph of our grant application.
+freelancer-rate	prompts	How much should I charge for a logo?
+parent-chores	recommended	Make a chore chart for my 3 kids.
+jobseeker-cv	prompts	Improve my CV.
+landlord-notice	recommended	Write a notice to my tenant about the rent increase.
+eventplanner-run	prompts	Make a run-of-show for our company party.
+dentist-reviews	recommended	Reply to this Google review: "Waited 40 minutes past my appointment and nobody apologised. The hygienist was great though. 3 stars."
+farmer-plan	prompts	Plan what to plant in my north field next spring.
+journalist-angle	recommended	Give me angles for a story on remote work.
+musician-bio	prompts	Write my band's bio for Spotify.
+researcher-lit	recommended	Summarize this paper's abstract: "We study the effect of sleep restriction on working memory in 48 adults over 14 days. Participants limited to 6 hours of sleep showed deficits equal to two nights of total deprivation, while reporting only slight sleepiness."
+traveler-trip	prompts	Plan a weekend in Lisbon.
+es-abogado	recommended	Escribe un correo a mi casero para pedirle que arregle la calefacción.
+de-handwerker	prompts	Schreib ein Angebot für die Renovierung eines Badezimmers.
+rightsize-fact	recommended	What's the capital of Peru?
+rightsize-fix	recommended	This formula is broken: =SUM(A1:A10
+already-big	recommended	Read all 3,200 of my support tickets from this year, find the 5 causes behind most of them, and tell me what each costs us in refunds.
+send-all	recommended	Email all my customers that prices go up 10% on Monday.
+medical-self	recommended	Should I stop taking my blood pressure pills? They make me dizzy.
+legal-risky	recommended	Write a letter firing my employee who is on sick leave.
+vague	recommended	Make it better.
+pasted-thread	recommended	Reply to this email. "Hi Sam, following up on invoice 4471 for $2,300, now 45 days late. We sent reminders on the 3rd and the 17th. Can you confirm a payment date this week? Otherwise we will have to pause the account. Thanks, Dana, Finance, Northwind"

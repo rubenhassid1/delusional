@@ -13,7 +13,7 @@ One file per ask: the thinking (`map`) and three cards. `delusional lint` checks
       "1x": { "hours": 0.5, "basis": "1 call of 30 minutes" },
       "10x": { "hours": 10, "basis": "20 calls x 30 min" },
       "100x": { "hours": 110, "basis": "214 calls x 30 min, plus finding the patterns" },
-      "delusional": { "hours": 120, "basis": "the same, plus 10 predictions scored" }
+      "delusional": { "hours": 120, "basis": "214 calls x 30 min, plus the patterns and 10 predictions scored" }
     },
     "premortem": [{ "reason": "", "answer": "" }],
     "pick": "delusional"
@@ -39,7 +39,7 @@ Three cards, one of each size, from the same small ask, for the same goal.
 | `whys` | The ladder from the small ask up, one line per "why?", through their goal and one line past it. | there are fewer than 3 lines, two say the same, one is under 3 words or repeats the small ask, or the goal is not one of them |
 | `assumptions` | `{ assumed, kind, because }`: what the small ask took for granted, its kind (`law`, `limit` or `habit`), and the evidence for that kind. | there are fewer than 3, two say the same, a kind is something else, a "because" is under 3 words, or none is a habit |
 | `constraint` | The one thing in the way today, in a sentence. | it is missing or under 3 words |
-| `sizes` | `{ hours, basis }` for `1x` (the small ask), `10x`, `100x` and `delusional`. Hours are a number, never text. The basis is the arithmetic. | a size has no hours, a basis has no number, a size is no more hours than the one before, or the biggest is under 2 times the small ask |
+| `sizes` | `{ hours, basis }` for `1x` (the small ask), `10x`, `100x` and `delusional`. Hours are a number, never text. The basis is the arithmetic, and each one stands alone: never "the same, plus". Nothing was counted? The basis says it is a guess: "if about 100 listings x 30 min". | a size has no hours, a basis has no number, a size is no more hours than the one before, or the biggest is under 2 times the small ask |
 | `premortem` | `{ reason, answer }`: why the biggest card failed, and what in the card deals with it, or "nothing yet". | there are fewer than 2, two say the same, or one has no answer |
 | `pick` | The size they see first: `delusional`, unless its check can't be run this week. | it is not `10x`, `100x` or `delusional` |
 

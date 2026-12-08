@@ -50,7 +50,7 @@
       },
       "delusional": {
         "hours": 120,
-        "basis": "the same 214 calls, plus 10 predictions scored against the CRM"
+        "basis": "214 calls x 30 min, plus the patterns and 10 predictions scored against the CRM"
       }
     },
     "premortem": [

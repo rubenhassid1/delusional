@@ -37,7 +37,7 @@ does, then build my 30-day plan on it and write the first 7 days of posts, ready
 Done means: One table of 10 competitors by tactic, the plan, and 7 days of finished posts. Every
 tactic in the plan names the competitors that use it.
 
-The check is a new agent with no memory of this work, never your opinion or mine: It gets the
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the
 table and the links only. It tries to find a tactic in the plan that the table does not support,
 and a claim about a competitor that its link does not show. Each one it finds is cut.
 
@@ -56,6 +56,13 @@ If you can't get there, show me how far you got and what stopped you.
 ```
 
 **For it to work:** The winners in my market share tactics the others don't use.
+
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 8 h (1 day) | Reverse-engineer [COMPETITOR.COM]'s marketing from everything it shows in public, and give me the 10 things it does that we don't. | their live pages | Any of the 10 findings links to a page that does not show it. |
+| **100x** | about 30 h (4 days) | Steal the playbook: reverse-engineer [COMPETITOR.COM], then build a 30-day plan for [YOURSITE.COM] with 10 ad hooks adapted from their winners and 3 short video briefs. | their live pages and ads | Fewer than 10 hooks have an original that opens. |
 
 #### Why this is the ask
 
@@ -81,15 +88,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - The tactics are invented, not observed. → Every finding and every hook links to the original, and a link that doesn't show it is cut.
 - The plan copies what only a big brand can do. → Only what every winner does and no loser does goes in the plan.
-
-**You said.** All of it: Their public pages and ads, and my own site. · Rules: Nothing is published or sent. Only what anyone can see from outside is used. · Proof: Every claim opens on a live page.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 8 h (1 day) | Reverse-engineer [COMPETITOR.COM]'s marketing from everything it shows in public, and give me the 10 things it does that we don't. | their live pages | Any of the 10 findings links to a page that does not show it. |
-| **100x** | about 30 h (4 days) | Steal the playbook: reverse-engineer [COMPETITOR.COM], then build a 30-day plan for [YOURSITE.COM] with 10 ad hooks adapted from their winners and 3 short video briefs. | their live pages and ads | Fewer than 10 hooks have an original that opens. |
 
 </details>
 
@@ -144,7 +142,7 @@ Reverse-engineer the 10 biggest players in my market, find what every winner doe
 
 Done means: One table of 10 competitors by tactic, the plan, and 7 days of finished posts. Every tactic in the plan names the competitors that use it.
 
-The check is a new agent with no memory of this work, never your opinion or mine: It gets the table and the links only. It tries to find a tactic in the plan that the table does not support, and a claim about a competitor that its link does not show. Each one it finds is cut.
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the table and the links only. It tries to find a tactic in the plan that the table does not support, and a claim about a competitor that its link does not show. Each one it finds is cut.
 
 It has failed if: The new agent finds more than 2 tactics in the plan that the table does not support.
 
@@ -155,9 +153,9 @@ Whatever you do: Nothing is published or sent. Only what anyone can see from out
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Checked by: a new agent with no memory of this work. For it to work: The winners in my market share tactics the others don't use.
+Checked by: a second Claude that never saw this work. For it to work: The winners in my market share tactics the others don't use.
 
-[Open it in Claude Code](https://claude.ai/code?prompt=Reverse-engineer%20the%2010%20biggest%20players%20in%20my%20market%2C%20find%20what%20every%20winner%20does%20and%20no%20loser%20does%2C%20then%20build%20my%2030-day%20plan%20on%20it%20and%20write%20the%20first%207%20days%20of%20posts%2C%20ready%20to%20publish.%0A%0ADone%20means%3A%20One%20table%20of%2010%20competitors%20by%20tactic%2C%20the%20plan%2C%20and%207%20days%20of%20finished%20posts.%20Every%20tactic%20in%20the%20plan%20names%20the%20competitors%20that%20use%20it.%0A%0AThe%20check%20is%20a%20new%20agent%20with%20no%20memory%20of%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20table%20and%20the%20links%20only.%20It%20tries%20to%20find%20a%20tactic%20in%20the%20plan%20that%20the%20table%20does%20not%20support%2C%20and%20a%20claim%20about%20a%20competitor%20that%20its%20link%20does%20not%20show.%20Each%20one%20it%20finds%20is%20cut.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%20finds%20more%20than%202%20tactics%20in%20the%20plan%20that%20the%20table%20does%20not%20support.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Nothing%20is%20published%20or%20sent.%20Only%20what%20anyone%20can%20see%20from%20outside%20is%20used.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
+[Open it in Claude Code](https://claude.ai/code?prompt=Reverse-engineer%20the%2010%20biggest%20players%20in%20my%20market%2C%20find%20what%20every%20winner%20does%20and%20no%20loser%20does%2C%20then%20build%20my%2030-day%20plan%20on%20it%20and%20write%20the%20first%207%20days%20of%20posts%2C%20ready%20to%20publish.%0A%0ADone%20means%3A%20One%20table%20of%2010%20competitors%20by%20tactic%2C%20the%20plan%2C%20and%207%20days%20of%20finished%20posts.%20Every%20tactic%20in%20the%20plan%20names%20the%20competitors%20that%20use%20it.%0A%0AThe%20check%20is%20a%20second%20Claude%20that%20never%20saw%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20table%20and%20the%20links%20only.%20It%20tries%20to%20find%20a%20tactic%20in%20the%20plan%20that%20the%20table%20does%20not%20support%2C%20and%20a%20claim%20about%20a%20competitor%20that%20its%20link%20does%20not%20show.%20Each%20one%20it%20finds%20is%20cut.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%20finds%20more%20than%202%20tactics%20in%20the%20plan%20that%20the%20table%20does%20not%20support.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Nothing%20is%20published%20or%20sent.%20Only%20what%20anyone%20can%20see%20from%20outside%20is%20used.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
 
 Where it comes from:
 
@@ -203,6 +201,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** What makes a best customer can be seen in public data.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 15 h (2 days) | Find 30 companies like my best customers, and the person who decides in each one. | the links in each row | Any of the 5 random rows shows a different person or company at its link. |
+| **100x** | about 75 h (2 weeks) | Find 100 companies like my best customers. For each one: why it fits, the person who decides, their LinkedIn profile, and the email to them, written in my voice from the emails I already sent. | the file itself | Fewer than 100 rows, an empty cell, or any of the 5 profiles opens on the wrong person. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -227,15 +232,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - Rows are filled with people who don't exist. → Every row carries the links that were opened, and 5 random rows are opened again.
 - The ranking only copies how my customers look on paper. → 10 customers are hidden, and the list has to put them in its top 200.
-
-**You said.** All of it: My customer list, the emails I already sent, and the public web. · Rules: Nobody is contacted. Every email stays a draft. · Proof: It finds customers I hid from it.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 15 h (2 days) | Find 30 companies like my best customers, and the person who decides in each one. | the links in each row | Any of the 5 random rows shows a different person or company at its link. |
-| **100x** | about 75 h (2 weeks) | Find 100 companies like my best customers. For each one: why it fits, the person who decides, their LinkedIn profile, and the email to them, written in my voice from the emails I already sent. | the file itself | Fewer than 100 rows, an empty cell, or any of the 5 profiles opens on the wrong person. |
 
 </details>
 
@@ -332,7 +328,7 @@ I know.
 Done means: One brief, a table of the 6 companies by what was said, and every claim with its
 link and date.
 
-The check is a new agent with no memory of this work, never your opinion or mine: It gets the
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the
 brief and the links only, and tries to find a claim its link does not support or that is older
 than 30 days. Every one it finds is cut before I read the brief.
 
@@ -350,6 +346,13 @@ If you can't get there, show me how far you got and what stopped you.
 ```
 
 **For it to work:** Their competitors' month tells me something they haven't said.
+
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 6 h | Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me the 5 things I should know before my meeting. | the threads themselves | Any of the 5 links opens on a post older than 30 days, or on one that says something else. |
+| **100x** | about 20 h (3 days) | Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask. | the posts themselves | More than 1 claim in 10 has no link that shows its words. |
 
 #### Why this is the ask
 
@@ -375,15 +378,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - A claim is older than 30 days, or its link says something else. → A new agent opens every link and cuts what the link does not support.
 - The brief is long and the 3 things are buried in it. → Done names 1 brief and exactly 3 things.
-
-**You said.** All of it: Everything public from the last 30 days. · Rules: Only public sources, each with its link and date. · Proof: Every claim opens on a dated post.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 6 h | Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me the 5 things I should know before my meeting. | the threads themselves | Any of the 5 links opens on a post older than 30 days, or on one that says something else. |
-| **100x** | about 20 h (3 days) | Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask. | the posts themselves | More than 1 claim in 10 has no link that shows its words. |
 
 </details>
 
@@ -438,7 +432,7 @@ Read everything said in the last 30 days about [COMPANY] and its 5 closest compe
 
 Done means: One brief, a table of the 6 companies by what was said, and every claim with its link and date.
 
-The check is a new agent with no memory of this work, never your opinion or mine: It gets the brief and the links only, and tries to find a claim its link does not support or that is older than 30 days. Every one it finds is cut before I read the brief.
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the brief and the links only, and tries to find a claim its link does not support or that is older than 30 days. Every one it finds is cut before I read the brief.
 
 It has failed if: The new agent cuts more than 3 claims.
 
@@ -449,9 +443,9 @@ Whatever you do: Only public sources, each with its link and date. Anything that
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Checked by: a new agent with no memory of this work. For it to work: Their competitors' month tells me something they haven't said.
+Checked by: a second Claude that never saw this work. For it to work: Their competitors' month tells me something they haven't said.
 
-[Open it in Claude Code](https://claude.ai/code?prompt=Read%20everything%20said%20in%20the%20last%2030%20days%20about%20%5BCOMPANY%5D%20and%20its%205%20closest%20competitors%2C%20on%20every%20source.%20Give%20me%20the%20brief%20for%20%5BMY%20MEETING%5D%2C%20and%20the%203%20things%20about%20their%20market%20they%20don%27t%20know%20I%20know.%0A%0ADone%20means%3A%20One%20brief%2C%20a%20table%20of%20the%206%20companies%20by%20what%20was%20said%2C%20and%20every%20claim%20with%20its%20link%20and%20date.%0A%0AThe%20check%20is%20a%20new%20agent%20with%20no%20memory%20of%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20brief%20and%20the%20links%20only%2C%20and%20tries%20to%20find%20a%20claim%20its%20link%20does%20not%20support%20or%20that%20is%20older%20than%2030%20days.%20Every%20one%20it%20finds%20is%20cut%20before%20I%20read%20the%20brief.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%20cuts%20more%20than%203%20claims.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Only%20public%20sources%2C%20each%20with%20its%20link%20and%20date.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
+[Open it in Claude Code](https://claude.ai/code?prompt=Read%20everything%20said%20in%20the%20last%2030%20days%20about%20%5BCOMPANY%5D%20and%20its%205%20closest%20competitors%2C%20on%20every%20source.%20Give%20me%20the%20brief%20for%20%5BMY%20MEETING%5D%2C%20and%20the%203%20things%20about%20their%20market%20they%20don%27t%20know%20I%20know.%0A%0ADone%20means%3A%20One%20brief%2C%20a%20table%20of%20the%206%20companies%20by%20what%20was%20said%2C%20and%20every%20claim%20with%20its%20link%20and%20date.%0A%0AThe%20check%20is%20a%20second%20Claude%20that%20never%20saw%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20brief%20and%20the%20links%20only%2C%20and%20tries%20to%20find%20a%20claim%20its%20link%20does%20not%20support%20or%20that%20is%20older%20than%2030%20days.%20Every%20one%20it%20finds%20is%20cut%20before%20I%20read%20the%20brief.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%20cuts%20more%20than%203%20claims.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Only%20public%20sources%2C%20each%20with%20its%20link%20and%20date.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
 
 Where it comes from:
 
@@ -470,7 +464,7 @@ That is about 30 min of work by hand: 1 call of 30 minutes.
 
 #### Ask this instead
 
-**Delusional** · about 120 h (3 weeks) of work by hand (the same 214 calls, plus 10 predictions scored against the CRM) · about 240 times your ask
+**Delusional** · about 120 h (3 weeks) of work by hand (214 calls x 30 min, plus the patterns and 10 predictions scored against the CRM) · about 240 times your ask
 
 ```text
 Read every sales call I ever recorded, find why I lose, and prove it: predict won or lost for
@@ -498,6 +492,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** What decides a deal can be heard on the call, not only seen after it.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
+| **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -523,15 +524,6 @@ If you can't get there, show me how far you got and what stopped you.
 - The patterns are so vague that they fit any deal. → Any claim that names fewer than 3 calls is cut, and the 10 hidden deals test the rest.
 - Claude saw how the 10 deals ended before it predicted. → The 10 deals are moved out of reach before the work starts.
 - What decides a deal is not said on the call. → Nothing yet: it is the "for it to work" line.
-
-**You said.** All of it: Every call I recorded, and the CRM for won or lost. · Rules: Nothing leaves this folder. No customer is contacted. · Proof: It predicts deals I hide from it.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
-| **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
 
 </details>
 
@@ -647,6 +639,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** The past 8 quarters are in the data, and close enough to this one to teach us something.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 8 h (1 day) | Tell me what changed this quarter, why, and what we should do about it. | the export itself | 1 or more of the numbers quoted is not in the cell that is named. |
+| **100x** | about 30 h (4 days) | Tell me what changed this quarter and why. Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments. | a second Claude that never saw this work | The new agent's case against is the stronger one on 2 or more of the 3 decisions. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -671,15 +670,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - The decisions fit this quarter and nothing else. → Each rule is applied to 8 past quarters, with only the data from before each one.
 - Claude uses what happened next when it makes a past call. → Each call is written down before the comparison, one quarter at a time.
-
-**You said.** All of it: This quarter's export, and the 8 quarters before it. · Rules: The numbers match the export to the cent. Nothing leaves this folder. · Proof: The decisions hold on past quarters.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 8 h (1 day) | Tell me what changed this quarter, why, and what we should do about it. | the export itself | 1 or more of the numbers quoted is not in the cell that is named. |
-| **100x** | about 30 h (4 days) | Tell me what changed this quarter and why. Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments. | a new agent with no memory of this work | The new agent's case against is the stronger one on 2 or more of the 3 decisions. |
 
 </details>
 
@@ -712,7 +702,7 @@ Tell me what changed this quarter and why. Work out which three decisions are mo
 
 Done means: 3 decisions, each with its for and its against, and every argument tied to a number or a quote.
 
-The check is a new agent with no memory of this work, never your opinion or mine: It gets the same data and argues against each of the 3 decisions. A decision whose against is stronger than its for comes back to me marked.
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the same data and argues against each of the 3 decisions. A decision whose against is stronger than its for comes back to me marked.
 
 It has failed if: The new agent's case against is the stronger one on 2 or more of the 3 decisions.
 
@@ -723,9 +713,9 @@ Whatever you do: The numbers match the export to the cent. Nothing leaves this f
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Checked by: a new agent with no memory of this work. For it to work: This quarter's data is enough to choose between directions.
+Checked by: a second Claude that never saw this work. For it to work: This quarter's data is enough to choose between directions.
 
-[Open it in Claude Code](https://claude.ai/code?prompt=Tell%20me%20what%20changed%20this%20quarter%20and%20why.%20Work%20out%20which%20three%20decisions%20are%20most%20urgent%20in%20the%20face%20of%20everything%20you%27ve%20learned%2C%20and%20start%20working%20on%20potential%20directions%20with%20for%2Fagainst%20arguments.%0A%0ADone%20means%3A%203%20decisions%2C%20each%20with%20its%20for%20and%20its%20against%2C%20and%20every%20argument%20tied%20to%20a%20number%20or%20a%20quote.%0A%0AThe%20check%20is%20a%20new%20agent%20with%20no%20memory%20of%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20same%20data%20and%20argues%20against%20each%20of%20the%203%20decisions.%20A%20decision%20whose%20against%20is%20stronger%20than%20its%20for%20comes%20back%20to%20me%20marked.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%27s%20case%20against%20is%20the%20stronger%20one%20on%202%20or%20more%20of%20the%203%20decisions.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20The%20numbers%20match%20the%20export%20to%20the%20cent.%20Nothing%20leaves%20this%20folder.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
+[Open it in Claude Code](https://claude.ai/code?prompt=Tell%20me%20what%20changed%20this%20quarter%20and%20why.%20Work%20out%20which%20three%20decisions%20are%20most%20urgent%20in%20the%20face%20of%20everything%20you%27ve%20learned%2C%20and%20start%20working%20on%20potential%20directions%20with%20for%2Fagainst%20arguments.%0A%0ADone%20means%3A%203%20decisions%2C%20each%20with%20its%20for%20and%20its%20against%2C%20and%20every%20argument%20tied%20to%20a%20number%20or%20a%20quote.%0A%0AThe%20check%20is%20a%20second%20Claude%20that%20never%20saw%20this%20work%2C%20never%20your%20opinion%20or%20mine%3A%20It%20gets%20the%20same%20data%20and%20argues%20against%20each%20of%20the%203%20decisions.%20A%20decision%20whose%20against%20is%20stronger%20than%20its%20for%20comes%20back%20to%20me%20marked.%0A%0AIt%20has%20failed%20if%3A%20The%20new%20agent%27s%20case%20against%20is%20the%20stronger%20one%20on%202%20or%20more%20of%20the%203%20decisions.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20The%20numbers%20match%20the%20export%20to%20the%20cent.%20Nothing%20leaves%20this%20folder.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
 
 ### Delusional
 
@@ -766,7 +756,7 @@ That is about 2 h of work by hand: 1 roadmap read, with comments.
 
 #### Ask this instead
 
-**Delusional** · about 120 h (3 weeks) of work by hand (the same, plus 3 tests built and run, about 3 days each) · about 60 times your ask
+**Delusional** · about 120 h (3 weeks) of work by hand (every item re-estimated, plus 3 tests built and run, about 3 days each)
 
 ```text
 Rewrite the roadmap at a thirtieth of the estimates. Build and run the cheapest test for each of
@@ -795,6 +785,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** Each test can run without a customer's sign-off or a budget approval.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 16 h (2 days) | Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing. | the roadmap I gave you | The table has fewer rows than the roadmap and the backlog, or 1 row or more has an empty estimate. |
+| **100x** | about 40 h (1 week) | Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date. | [NAME], who owns the roadmap | [NAME] says no to 2 or more of the 3 tests. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -819,15 +816,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - The new estimates are wishes. → Every item says what would have to be true to hit its estimate.
 - The tests are written so that they pass. → Each success line and kill date is written before the test runs.
-
-**You said.** All of it: The roadmap, the backlog, and the 3 decisions we keep debating. · Rules: Nothing ships to customers, and no test touches production. · Proof: The person who owns the roadmap says yes, and the tests ran.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 16 h (2 days) | Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing. | the roadmap I gave you | The table has fewer rows than the roadmap and the backlog, or 1 row or more has an empty estimate. |
-| **100x** | about 40 h (1 week) | Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date. | [NAME], who owns the roadmap | [NAME] says no to 2 or more of the 3 tests. |
 
 </details>
 
@@ -914,7 +902,7 @@ That is about 30 min of work by hand: 1 general answer.
 
 #### Ask this instead
 
-**Delusional** · about 70 h (2 weeks) of work by hand (the same, plus every missing document chased and 1 page of questions) · about 140 times your ask
+**Delusional** · about 70 h (2 weeks) of work by hand (every document traced, every missing one chased, and 1 page of questions) · about 140 times your ask
 
 ```text
 Build the workspace my accountant can file from with no question back to me: every number traced
@@ -943,6 +931,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** Everything the return needs exists somewhere I can reach.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 10 h (1 day) | Organize every tax document in this folder into a clear structure, and write a Context.md with my filing status, income sources, business entities, key numbers and open questions. | the folder itself | The index and the folder differ by 1 file or more. |
+| **100x** | about 50 h (1.5 weeks) | Turn this folder into a bookkeeping workspace: every document filed, and a P&L for the year with every expense in a category and every line pointing to its document. | the bank and card statements | Any of the 12 months does not match its statement and is not on the list. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -967,15 +962,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - A number is wrong and nobody notices. → Every line points to its document and is matched to the statements month by month.
 - A document is missing and the workspace hides it. → Every missing document is listed, with a drafted email asking for it.
-
-**You said.** All of it: Every tax document of the year, and the bank and card statements. · Rules: Amounts are exact to the cent. Nothing is filed or sent. · Proof: My accountant says yes.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 10 h (1 day) | Organize every tax document in this folder into a clear structure, and write a Context.md with my filing status, income sources, business entities, key numbers and open questions. | the folder itself | The index and the folder differ by 1 file or more. |
-| **100x** | about 50 h (1.5 weeks) | Turn this folder into a bookkeeping workspace: every document filed, and a P&L for the year with every expense in a category and every line pointing to its document. | the bank and card statements | Any of the 12 months does not match its statement and is not on the list. |
 
 </details>
 
@@ -1062,7 +1048,7 @@ That is about 1 h of work by hand: 1 list of 10 names.
 
 #### Ask this instead
 
-**Delusional** · about 160 h (4 weeks) of work by hand (the same, plus a first working version (about 3 weeks) tried on 5 cases) · about 160 times your ask
+**Delusional** · about 160 h (4 weeks) of work by hand (the 3 plans, plus a first working version (about 3 weeks) tried on 5 cases) · about 160 times your ask
 
 ```text
 Design the two-person startup that takes our customers, and build its best part now: a first
@@ -1089,6 +1075,13 @@ If you can't get there, show me how far you got and what stopped you.
 
 **For it to work:** The best part of that startup is something Claude can build in one session.
 
+#### The other sizes
+
+| Size | By hand | The ask | Checked by | It has failed if |
+|---|---|---|---|---|
+| **10x** | about 12 h (2 days) | Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove. | the public pages where users said it | Any of the 10 quotes is not on its page word for word. |
+| **100x** | about 40 h (1 week) | Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us. | a second Claude that never saw this work, playing our hardest customer | Any of the 3 plans has no user quote behind it. |
+
 #### Why this is the ask
 
 **What your ask is for.** Each line is the reason for the one before it.
@@ -1113,15 +1106,6 @@ If you can't get there, show me how far you got and what stopped you.
 
 - The pains are invented. → Every pain links to a page that carries the user's own words.
 - The first version only works on easy cases. → The 5 cases come from users' own complaints, and a case that needs a manual fix counts as failed.
-
-**You said.** All of it: What our users say in public, and our own product. · Rules: Only public pages are read. Nothing is published. · Proof: It runs on real cases.
-
-#### The other sizes
-
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 12 h (2 days) | Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove. | the public pages where users said it | Any of the 10 quotes is not on its page word for word. |
-| **100x** | about 40 h (1 week) | Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us. | a new agent with no memory of this work, playing our hardest customer | Any of the 3 plans has no user quote behind it. |
 
 </details>
 
@@ -1154,7 +1138,7 @@ Design the two-person startup that takes our customers. Pick the 3 parts of it w
 
 Done means: 3 plans, each with its scope, the 2-week cut, what would stop us, and the user quotes behind it.
 
-The check is a new agent with no memory of this work, playing our hardest customer, never your opinion or mine: It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails.
+The check is a second Claude that never saw this work, playing our hardest customer, never your opinion or mine: It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails.
 
 It has failed if: Any of the 3 plans has no user quote behind it.
 
@@ -1165,9 +1149,9 @@ Whatever you do: Only public pages are read. Nothing is published. Anything that
 If you can't get there, show me how far you got and what stopped you.
 ```
 
-Checked by: a new agent with no memory of this work, playing our hardest customer. For it to work: What our users hate most is something a small team can replace in two weeks.
+Checked by: a second Claude that never saw this work, playing our hardest customer. For it to work: What our users hate most is something a small team can replace in two weeks.
 
-[Open it in Claude Code](https://claude.ai/code?prompt=Design%20the%20two-person%20startup%20that%20takes%20our%20customers.%20Pick%20the%203%20parts%20of%20it%20we%20could%20build%20ourselves%20in%20two%20weeks%2C%20and%20write%20each%20as%20a%20plan%20a%20small%20team%20could%20start%20tomorrow%2C%20with%20what%20would%20stop%20us.%0A%0ADone%20means%3A%203%20plans%2C%20each%20with%20its%20scope%2C%20the%202-week%20cut%2C%20what%20would%20stop%20us%2C%20and%20the%20user%20quotes%20behind%20it.%0A%0AThe%20check%20is%20a%20new%20agent%20with%20no%20memory%20of%20this%20work%2C%20playing%20our%20hardest%20customer%2C%20never%20your%20opinion%20or%20mine%3A%20It%20reads%20each%20plan%20cold.%20For%20each%20one%20it%20must%20point%20to%20the%20user%20quote%20that%20justifies%20it%20and%20give%20one%20reason%20it%20would%20still%20not%20switch.%20A%20plan%20with%20no%20quote%20behind%20it%20fails.%0A%0AIt%20has%20failed%20if%3A%20Any%20of%20the%203%20plans%20has%20no%20user%20quote%20behind%20it.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Only%20public%20pages%20are%20read.%20Nothing%20is%20published.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
+[Open it in Claude Code](https://claude.ai/code?prompt=Design%20the%20two-person%20startup%20that%20takes%20our%20customers.%20Pick%20the%203%20parts%20of%20it%20we%20could%20build%20ourselves%20in%20two%20weeks%2C%20and%20write%20each%20as%20a%20plan%20a%20small%20team%20could%20start%20tomorrow%2C%20with%20what%20would%20stop%20us.%0A%0ADone%20means%3A%203%20plans%2C%20each%20with%20its%20scope%2C%20the%202-week%20cut%2C%20what%20would%20stop%20us%2C%20and%20the%20user%20quotes%20behind%20it.%0A%0AThe%20check%20is%20a%20second%20Claude%20that%20never%20saw%20this%20work%2C%20playing%20our%20hardest%20customer%2C%20never%20your%20opinion%20or%20mine%3A%20It%20reads%20each%20plan%20cold.%20For%20each%20one%20it%20must%20point%20to%20the%20user%20quote%20that%20justifies%20it%20and%20give%20one%20reason%20it%20would%20still%20not%20switch.%20A%20plan%20with%20no%20quote%20behind%20it%20fails.%0A%0AIt%20has%20failed%20if%3A%20Any%20of%20the%203%20plans%20has%20no%20user%20quote%20behind%20it.%0A%0AI%27m%20giving%20you%20the%20goal%2C%20not%20the%20steps.%20Find%20the%20way%20yourself%2C%20and%20use%20everything%20you%20have%3A%20more%20agents%2C%20code%2C%20the%20web%2C%20and%20the%20time%20it%20takes.%20Go%20through%20all%20of%20it%2C%20not%20a%20sample.%20And%20tell%20me%20what%20I%20didn%27t%20think%20to%20ask%3A%20what%20you%20found%20that%20matters%20most%20for%20this%2C%20biggest%20first%2C%20with%20its%20numbers.%0A%0AWhatever%20you%20do%3A%20Only%20public%20pages%20are%20read.%20Nothing%20is%20published.%20Anything%20that%20sends%2C%20publishes%2C%20pays%2C%20deletes%20or%20overwrites%20stays%20a%20draft%20until%20I%20say%20yes.%0A%0AIf%20you%20can%27t%20get%20there%2C%20show%20me%20how%20far%20you%20got%20and%20what%20stopped%20you.)
 
 ### Delusional
 

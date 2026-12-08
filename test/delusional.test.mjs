@@ -174,7 +174,7 @@ test('the map: each size is more hours by hand than the one before, with the ari
   bad((m) => { m.premortem[0].answer = ''; }, /map\.premortem\[1\]: missing "answer"/);
   const f = whole(); f.map.sizes.delusional.hours = 40; f.map.sizes['100x'].hours = 30;
   assert.equal(lint(f).ready, true);
-  assert.ok(lint(f).warnings.some((w) => /about 80 times the small ask/.test(w)));
+  assert.ok(!lint(f).warnings.some((w) => /times the small ask/.test(w)), 'a size under 100 times is not a note: with nothing counted, the hours are a guess');
   assert.deepEqual(lintMap(goodMap(), three()), { problems: [], notes: [] });
   assert.equal(hoursText(0.5), '30 min');
   assert.equal(hoursText(3), '3 h');
@@ -205,8 +205,12 @@ test('show: the ask to make instead comes first, in full, then why, then the oth
   assert.match(t, /\| Habit \| One email for everyone\. \| It goes\. Writing 312 emails/);
   assert.match(t, /\| Law \| Only people who signed up/);
   assert.match(t, /\*\*The one thing in the way today\.\*\* The time it takes/);
-  assert.match(t, /\*\*You said\.\*\* All of it: All 312 leads in the CRM export\. · Rules: Nobody is emailed/);
-  assert.match(t, /## The other sizes/);
+  assert.ok(!/You said|Nobody answered/.test(t), 'their own answers are not repeated to them');
+  assert.ok(t.indexOf('## The other sizes') > t.indexOf('**For it to work:**') && t.indexOf('## The other sizes') < t.indexOf('## Why this is the ask'), 'the other sizes come before the reasons');
+  const unanswered = whole(); for (const k of ['goal', 'material', 'rules', 'proof']) unanswered.map.form[k] = `assumed: ${unanswered.map.form[k]}`;
+  assert.match(showText(unanswered), /\*\*Nobody answered the form, so I assumed\.\*\* Goal: .* · All of it: All 312 leads in the CRM export\. · Rules: Nobody is emailed/);
+  const few = whole(); few.map.sizes['100x'].hours = 12; few.map.sizes['10x'].hours = 5; few.map.sizes.delusional.hours = 20;
+  assert.ok(!/times your ask/.test(showText(few)), 'under 100 times, the number is left out');
   assert.match(t, /\| \*\*10x\*\* \| about 5 h \|/);
   assert.match(t, /\| \*\*Delusional\*\* \| about 80 h \(2 weeks\) \|/);
   assert.ok(!/\| \*\*100x\*\* \|/.test(t), 'the picked size is not repeated in the table');
@@ -529,7 +533,7 @@ test('dist/delusional.zip is the skill as it is now, with nothing the Claude app
   assert.ok(description.length <= 1024, 'the Claude app cuts a description at 1,024 characters');
 });
 
-test('form: the second form puts the picked size first, with every prompt in full, then "Just the prompts"', async () => {
+test('form: the second form puts the picked size first, each with the 4 parts that differ, then "Just the prompts"', async () => {
   const { formInput } = await import('../plugins/delusional/skills/delusional/scripts/delusional.mjs');
   const whole = JSON.parse(readFileSync(join(skill, 'examples', 'lost-deals.json'), 'utf8'));
   const q = formInput(whole).questions[0];
@@ -537,7 +541,8 @@ test('form: the second form puts the picked size first, with every prompt in ful
   assert.deepEqual(q.options.map((o) => o.label), ['Delusional (Recommended)', '100x', '10x', 'Just the prompts']);
   for (const o of q.options.slice(0, 3)) {
     const flat = o.preview.replace(/\s+/g, ' ');
-    assert.ok(flat.includes('Done means:') && flat.includes('It has failed if:') && flat.includes('use everything you have') && flat.endsWith('what stopped you.'), o.label);
+    assert.ok(flat.includes('Done means:') && flat.includes('The check is') && flat.includes('It has failed if:') && flat.endsWith('show me how far you got.') && !flat.includes('use everything you have'), o.label);
+    assert.ok(o.preview.length < 1200, 'a preview is short enough to be passed on as it is');
     assert.ok(o.preview.split('\n').every((l) => l.length <= 76));
     assert.ok(o.label.split(' ').length <= 5 && /^About .* by hand\. Checked by /.test(o.description));
   }

@@ -130,7 +130,7 @@ export function lintMap(map, cards = []) {
     if (whys.some((w) => dwords(w) < 3)) miss('map.whys', 'a line is under 3 words. Each line is a reason, in a sentence.');
     const goal = text(obj(cards[0]).goal);
     if (goal && !whys.some((w) => same(w, goal))) miss('map.whys', 'the goal on the cards is not one of these lines. The goal is the line they picked in the form, word for word.');
-    else if (goal && same(whys[whys.length - 1], goal)) notes.push('the whys stop at the goal. Add the line above it, so the map shows what was left for later.');
+    else if (goal && same(whys[whys.length - 1], goal)) notes.push('the whys stop at the goal. Add the line above it, so the page shows what was left for later.');
   }
 
   const assumed = list(map.assumptions).filter((a) => a && typeof a === 'object');
@@ -159,7 +159,6 @@ export function lintMap(map, cards = []) {
   if (hours.every(okHours)) {
     if (hours.some((h, i) => i > 0 && h <= hours[i - 1])) miss('map.sizes', 'a bigger size takes no more hours than a smaller one. Each size is more work than the one before.');
     else if (hours[3] < 2 * hours[0]) miss('map.sizes', 'the biggest size is under 2 times the small ask. Nothing got bigger.');
-    else if (hours[3] < 100 * hours[0]) notes.push(`the biggest size is about ${Math.round(hours[3] / hours[0])} times the small ask, counted in hours by hand. Under 100 times, say why under the page: the material is small, or the goal is.`);
   }
 
   const pre = list(map.premortem).filter((r) => r && typeof r === 'object');
@@ -244,6 +243,7 @@ const wrap = (s, n = 96) => text(s).split('\n').map((line) => {
 }).join('\n');
 const times = (x) => (x >= 10 ? Math.round(x).toLocaleString('en-US') : (Math.round(x * 10) / 10).toString());
 const NAME = { '10x': '10x', '100x': '100x', delusional: 'Delusional' };
+export const CLOSING_NOTE = 'It ends like every prompt: find the way yourself and tell me what I didn\'t ask, everything stays a draft until my yes, and show me how far you got.';
 
 /** The page the person sees, in Markdown: the ask to make instead, in full, then why it is the ask, then the other sizes. */
 export function showText(input) {
@@ -257,9 +257,18 @@ export function showText(input) {
   const out = [];
   out.push(`**You were about to ask:** ${small}`, `That is ${by('1x')}: ${text(obj(sizes['1x']).basis)}.`, '');
   out.push('## Ask this instead', '');
-  out.push(`**${NAME[picked.size] || picked.size}** · ${by(picked.size)} (${text(obj(sizes[picked.size]).basis)}) · about ${times(hours(picked.size) / hours('1x'))} times your ask`, '');
+  // "about N times your ask" is printed only when it is 100 or more: under that, the number says less than the hours do.
+  const ratio = hours(picked.size) / hours('1x');
+  out.push(`**${NAME[picked.size] || picked.size}** · ${by(picked.size)} (${text(obj(sizes[picked.size]).basis)})${ratio >= 100 ? ` · about ${times(ratio)} times your ask` : ''}`, '');
   out.push('```text', wrap(render(picked)), '```', '');
   out.push(`**For it to work:** ${text(picked.true_if)}`, '');
+  // What they need to choose comes before the reasons: the two other sizes.
+  const others = SIZES.map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
+  if (others.length) {
+    out.push('## The other sizes', '', '| Size | By hand | The ask | Checked by | It has failed if |', '|---|---|---|---|---|');
+    for (const c of others) out.push(`| **${NAME[c.size]}** | about ${hoursText(hours(c.size))} | ${cell(c.ask)} | ${cell(obj(c.check).by)} | ${cell(c.fails_if)} |`);
+    out.push('');
+  }
   out.push('## Why this is the ask', '');
   out.push('**What your ask is for.** Each line is the reason for the one before it.', '');
   const whys = list(map.whys).map(text).filter(Boolean);
@@ -278,13 +287,10 @@ export function showText(input) {
     for (const r of pre) out.push(`- ${text(r.reason)} → ${text(r.answer)}`);
     out.push('');
   }
+  // Their answers are repeated only when nobody gave them: the page then says what was assumed.
   const form = obj(map.form);
-  out.push(`**You said.** All of it: ${text(form.material)} · Rules: ${text(form.rules)} · Proof: ${text(form.proof)}`, '');
-  const others = SIZES.map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
-  if (others.length) {
-    out.push('## The other sizes', '', '| Size | By hand | The ask | Checked by | It has failed if |', '|---|---|---|---|---|');
-    for (const c of others) out.push(`| **${NAME[c.size]}** | about ${hoursText(hours(c.size))} | ${cell(c.ask)} | ${cell(obj(c.check).by)} | ${cell(c.fails_if)} |`);
-  }
+  const guessed = ['goal', 'material', 'rules', 'proof'].filter((k) => /^assumed:/i.test(text(form[k])));
+  if (guessed.length) out.push(`**Nobody answered the form, so I assumed.** Goal: ${text(form.goal).replace(/^assumed:\s*/i, '')} · All of it: ${text(form.material).replace(/^assumed:\s*/i, '')} · Rules: ${text(form.rules).replace(/^assumed:\s*/i, '')} · Proof: ${text(form.proof).replace(/^assumed:\s*/i, '')}`, '');
   return out.join('\n').replace(/\n+$/, '');
 }
 export const mapText = showText; // the old name
@@ -298,7 +304,8 @@ export function formInput(input) {
   const option = (c) => ({
     label: `${NAME[c.size]}${c === picked ? ' (Recommended)' : ''}`,
     description: `About ${hoursText(Number(obj(obj(map.sizes)[c.size]).hours))} of work by hand. Checked by ${text(obj(c.check).by)}.`,
-    preview: wrap(render(c), 76),
+    // The 4 parts that differ from one size to the next. The 3 closing lines are the same in every prompt, and the page shows them once.
+    preview: wrap([text(c.ask), `Done means: ${text(c.done)}`, `The check is ${text(obj(c.check).by)}, never your opinion or mine: ${text(obj(c.check).how)}`, `It has failed if: ${text(c.fails_if)}`, CLOSING_NOTE].join('\n\n'), 76),
   });
   return { questions: [{ question: 'Which one do I run?', header: 'Run', multiSelect: false, options: [
     option(picked), ...rest.map(option),

@@ -57,7 +57,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 ## The engine
 
-`delusional` below means `node "${CLAUDE_SKILL_DIR}/scripts/delusional.mjs"`: one file next to this page, Node 18 or later, nothing to install. It checks your file, prints the page and the prompts, and keeps the log. It reads English: if the user works in another language, write the file in English, and show them everything in their language: both forms (labels too), the page, and every prompt in it. Translate what `show`, `form` and `render` print before you pass it on. The second form is still a form.
+`delusional` below means `node "${CLAUDE_SKILL_DIR}/scripts/delusional.mjs"`: one file next to this page, Node 18 or later, nothing to install. It checks your file, prints the page and the prompts, and keeps the log. It reads English: if the user works in another language, write the file in English, and show them everything in their language: both forms (headers, labels and "(Recommended)" too), the page, and every prompt in it. Translate what `show`, `form` and `render` print before you pass it on. The second form is still a form.
 
 **No Node here, or the command fails?** Many people have no Node, and every step still happens: the form, the page, the second form, the run, the check. A missing engine is never a reason to skip one, or to call the ask "the right size". Only these change:
 
@@ -73,7 +73,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 ### 0. Read the memory
 
-Run `delusional home`. In that folder, read `me.md` (who they are) and run `delusional score` (their asks so far, and their floor). No folder? Go on without it, and offer `/delusional setup` in one line at the very end.
+Run `delusional home`. In that folder, read `me.md` (who they are) and run `delusional score` (their asks so far, and their floor). No folder? Go on without it, and end your very last message with this line and nothing more about it: "Want me to remember who you are next time? Type `/delusional setup`. It takes about 10 minutes, once."
 
 ### 1. Count what there is
 
@@ -81,7 +81,7 @@ Look at what you can reach: the files in this folder, and the apps connected to 
 
 Then open one or two pieces, to know what this material is and whose work it is: a count alone makes you guess the wrong job. Stop there. Don't read it all yet, and don't look at how things ended (won or lost, paid or unpaid): a check may later hide part of it from you, and that only works if you never saw it. Do count how many are finished (closed, paid, rated), never which way they went: the form needs that number. If you did see it, say so under the page. Do notice what is not there: results that are blank or not in yet are a hidden part that already exists.
 
-Nothing to reach? Don't make a number up. Use "every" ("every invoice of the year"), and the material becomes the `true_if` line.
+Nothing to reach? Don't make a number up. Use "every" ("every invoice of the year"), and the material becomes the `true_if` line. From here to the last prompt, no number about their material that you did not count goes in an ask, a check or a failure line: "every cue", never "the 40 cues". The one place a guess is allowed is the hours, and it says it is one: "if about 100 listings x 30 min".
 
 ### 2. Guess the goal
 
@@ -110,9 +110,9 @@ In the same message, just before that call, start the research: one subagent in 
 | `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. At most one option is about the thing they asked for: the others say what it is for. |
 | `All of it` | `What should "all of it" cover?` | 2 to 4 scopes from your count, with their numbers: "All 214 calls and the CRM", "All 214 calls", "The last 20 calls". The biggest you can reach comes first. Nothing counted? Use "every", in their words: "Every story the family tells about her". |
 | `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
-| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "[Name] says yes" (a name from `me.md` or their files; none known, leave it out), "A count anyone can redo", "A recount by a second Claude that starts from the files". The hardest one to fake that they can do today comes first. A prediction on a part that is hidden ("It predicts deals I hide") is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
+| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "Dana says yes" (a real name from `me.md` or their files; none known: "Someone I'll name", and ask who in one line if they pick it), "A count anyone can redo", "A second Claude recounts" (it starts from the files). The hardest one to fake that they can do today comes first. A prediction on a part that is hidden is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
 
-How to write an option: the `label` is 1 to 5 words, the `description` is the full line in their words. Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
+How to write an option: the `label` is 1 to 5 words (count them), the `description` is the full line in their words, as they would say it: "I", "my". No brackets, no note to yourself, no "they". Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
 
 Then stop until they answer.
 
@@ -136,7 +136,7 @@ Three short pieces of thinking. They go in the file, and on the page under the p
 | Kind | What it is | What happens to it |
 |---|---|---|
 | `law` | True whatever the tools: a fact, a date, the law, arithmetic. And every rule they just gave you in the form. | It stays. Every card respects it. |
-| `limit` | True today: time, money, access, a permission. | It can be lifted, and the card says how. One that can't be lifted is a law. |
+| `limit` | True today, and theirs to change: their time, their budget, an access they can give. | It can be lifted, and the card says how. A rule they gave, someone else's sign-off, a platform's limit, the law: those can't be lifted here, so they are laws. |
 | `habit` | True only because a person used to do this by hand. | It goes. |
 
 At least one is a habit, or there is nothing to make bigger. Rarely are all of them habits.
@@ -157,6 +157,8 @@ The sizes come straight from step 4:
 
 Write `delusional` first, then walk down. If you start from the small ask and work up, every size stays close to it. Three different asks, never one ask with bigger adjectives.
 
+Every prompt is in their voice, from the first word to the last: "I", "my customers", "tell me". Never "the user", "they", "the founder". Nothing in brackets to fill in: what you don't know is "my market", not "[MARKET]". They must be able to paste it as it is.
+
 **Ask for the goal's answer, not for a bigger pile of the step.** They asked for a thank-you email, and the goal is to keep donors giving. 112 thank-you emails with 0 mistakes is the step, 112 times. The ask is: who stopped giving, why, what that costs, and what to send to each of them. What they typed comes last in the ask, made from what was found ("then write the thank-you from it"), or not at all.
 
 So `done` says what they will hold, in this order: what is true (each finding with its count, what it is worth in money, time or people, and where it comes from), what to do about it, then the thing they asked for. A `done` that is only "all 112, exact" is the wrong ask.
@@ -175,7 +177,7 @@ Save it all as one file, `cards/<date>-<three-words>.json` in the memory folder 
 
 Before anyone sees it:
 
-**It already failed.** Imagine the `delusional` card was run and failed. Write at least 2 reasons, and next to each the line of the card that deals with it. A reason nothing deals with gets "nothing yet", and becomes that card's `true_if`.
+**It already failed.** Imagine the `delusional` card was run and failed. Write at least 2 reasons, and next to each the line of the card that deals with it, said as what the prompt does: "The prompt asks for a daily tick sheet", never "the card". A reason nothing deals with gets "nothing yet", and becomes that card's `true_if`.
 
 **It was faked.** For each card: how would a lazy agent pass this check without doing the work? Made-up rows, a quote that isn't on the page, the hard cases left out, its own grading? If you find a way, tighten the check until that way fails. The list of fakes is in [references/checks.md](references/checks.md).
 
@@ -195,7 +197,7 @@ Fix what it lists until the last line is `REWRITE READY`. Then:
 delusional show <file.json>
 ```
 
-What a command prints is in a tool result, and they can't see tool results. So write the page out yourself, as your message, exactly as the engine printed it: it is Markdown, so no code block around it, and no sentence before it. A page they never saw is the whole skill skipped. After it, one line each, only those that apply: the best finding from the research with its link; any `note:` from the engine in plain words; "I saw how these ended" if step 1 went wrong.
+What a command prints is in a tool result, and they can't see tool results. So write the page out yourself, as your message, exactly as the engine printed it: it is Markdown, so no code block around it, and no sentence before it. A page they never saw is the whole skill skipped. Never say where the file is saved: it is yours, not theirs. After it, one line each, only those that apply: the best finding from the research with its link; any `note:` from the engine in plain words; "I saw how these ended" if step 1 went wrong.
 
 No engine? This step still happens, and so does the page. Check the file against [references/file.md](references/file.md). Then write the page as your message, in the layout of [references/page.md](references/page.md): the picked size's prompt first, in full, in the 7 parts of step 9. Never go to the second form before the page is on their screen.
 
@@ -207,9 +209,9 @@ In the same turn, right after the page is written out:
 delusional form <file.json>
 ```
 
-It prints the input of one `AskUserQuestion` call: "Which one do I run?", with the size in `map.pick` first, the two others, and "Just the prompts". Each size previews its prompt in full. Pass it as it is. They can type instead: another wording, or "none".
+It prints the input of one `AskUserQuestion` call: "Which one do I run?", with the size in `map.pick` first, the two others, and "Just the prompts". Each size previews the 4 parts that differ (the ask, done, the check, the failure line): the page already shows the 3 closing lines. Pass it as it is, every word: don't shorten a preview. This form comes every time, whether the material is here or not. They can type instead: another wording, or "none".
 
-No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the prompt in all 7 parts. A size with an empty `preview` is a size they pick blind.
+No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the ask, done, the check and the failure line. A size with an empty `preview` is a size they pick blind.
 
 - A size: go to step 9.
 - "Just the prompts": run `delusional render <file.json>`. They can't see what it printed, so write all three prompts out as your message, each in full in its own code block, biggest first. Never "see above". Then stop. Log nothing.
@@ -253,7 +255,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 Run that prompt yourself, here, as if they had just typed it. What you make goes in the folder they are working in, never in the memory folder.
 
-**The material isn't here?** No files, nothing pasted, no app connected: don't run to 0%. Do now what needs none of it: the questions to ask them, the messages to draft for the people who hold the stories or the numbers, the frame the answer will go in. Then say in one short list what you need, most useful first, and how to hand it over (paste it here, drop the file in this folder, connect the app). End there, and log nothing: there is nothing to check yet. When it arrives, go on from here.
+**The material isn't here?** No files, nothing pasted, no app connected: don't run it on nothing, and don't give it a score. Say in one line what you don't have ("I don't have your reviews yet, so there is nothing to count"). Then do now what needs none of it: the questions to ask them, the messages to draft for the people who hold the stories or the numbers, the frame the answer will go in. Show what you made in the message itself, not only as a file: many of them never open a file. Then say in one short list what you need, most useful first, and how to hand it over ("paste it here", or "add the file to this conversation"). End there, and log nothing: there is nothing to check yet. When it arrives, go on from here.
 
 Mean the fifth part:
 
@@ -286,12 +288,17 @@ If the memory folder is the top of its own git repo and has a remote, save it. I
 d="$(delusional home)" && [ -n "$d" ] && cd "$d" && [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$(pwd -P)" ] && git remote | grep -q . && git add . && git commit -q -m "One more ask" && git push -q
 ```
 
-Then tell them: where the result is, the 3 things in it they most need to know (what they didn't ask and matters most comes first, with its numbers), and in 4 lines at most how far it got, what proves it, what stopped it, and what would have to be true to get the rest. If the engine printed `FLOOR MOVED UP`, say that too. End there, after the setup line of step 0 if it applies. Don't ask if they want more.
+Then tell them: where the result is, the 3 things in it they most need to know (what they didn't ask and matters most comes first, with its numbers), and in 4 lines at most how far it got, what proves it, what stopped it, and what would have to be true to get the rest. If the engine printed `FLOOR MOVED UP`, say it in their words: "Three asks in a row got there. From now on I start you one size up." End there, after the setup line of step 0 if it applies. Don't ask if they want more.
 
 ## How to talk
 
 - Plain words, short lines. No "ambitious", "bold", "unlock", "game-changing".
 - Never show a field name from the file (`true_if`, `fails_if`, `map.pick`). Say what it is: "the 'for it to work' line", "the failure line".
+- They are not developers. These words are yours, never theirs: card, file path, `.json`, scout, agent, subagent, referee, engine, lint, memory folder, `me.md`, log, floor, bar, session, proxy, fetch. Say what each one is: "a second Claude that never saw the work", "the research", "what I remember about you", "the number to reach". A spreadsheet export, not "a CSV".
+- The web didn't open? One plain line: "I couldn't open any web page here, so no number on this page comes from a source." Never the technical reason.
+- Talk to them as "you". Never about them: no "the user", no "they said so in the form".
+- What you made for them is in the message when it fits on a screen. A file name alone is a dead end.
+- Don't report your own bookkeeping: nothing about what was or wasn't logged, saved or remembered, unless the engine printed `FLOOR MOVED UP`.
 - Never name the method while you run it: no "premortem", no "first principles", no author. They see a form, a page and a result. If they ask why a step exists, answer from [references/method.md](references/method.md).
 - Report the number the check gave, never a rounder or kinder one. A delusional ask that gets to 40% is a normal result: say 40%, and what stopped it.
 - If the check was not run, the work is not done. Say "not checked yet".

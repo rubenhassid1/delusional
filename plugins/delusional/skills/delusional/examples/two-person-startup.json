@@ -46,11 +46,11 @@
       },
       "100x": {
         "hours": 40,
-        "basis": "the same, plus 3 plans x 8 h"
+        "basis": "10 competitors x 4 h, plus 3 plans x 8 h"
       },
       "delusional": {
         "hours": 160,
-        "basis": "the same, plus a first working version (about 3 weeks) tried on 5 cases"
+        "basis": "the 3 plans, plus a first working version (about 3 weeks) tried on 5 cases"
       }
     },
     "premortem": [
@@ -99,7 +99,7 @@
       "done": "3 plans, each with its scope, the 2-week cut, what would stop us, and the user quotes behind it.",
       "check": {
         "kind": "fresh-eyes",
-        "by": "a new agent with no memory of this work, playing our hardest customer",
+        "by": "a second Claude that never saw this work, playing our hardest customer",
         "how": "It reads each plan cold. For each one it must point to the user quote that justifies it and give one reason it would still not switch. A plan with no quote behind it fails."
       },
       "true_if": "What our users hate most is something a small team can replace in two weeks.",

@@ -9,7 +9,7 @@
       "displayName": "Delusional",
       "source": "./plugins/delusional",
       "description": "You ask Claude for too little. Type /delusional and what you were about to ask: you answer 4 questions and get the ask you should have made, written out and ready to run, with a check that isn't Claude.",
-      "version": "0.4.6",
+      "version": "0.4.7",
       "author": { "name": "Ruben Hassid from the newsletter How to AI", "url": "https://ruben.substack.com" },
       "homepage": "https://github.com/rubenhassid1/delusional",
       "repository": "https://github.com/rubenhassid1/delusional",

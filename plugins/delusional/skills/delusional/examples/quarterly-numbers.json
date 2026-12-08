@@ -46,7 +46,7 @@
       },
       "100x": {
         "hours": 30,
-        "basis": "the same, plus 3 decisions argued for and against"
+        "basis": "8 quarters of numbers read, plus 3 decisions argued for and against"
       },
       "delusional": {
         "hours": 100,
@@ -99,7 +99,7 @@
       "done": "3 decisions, each with its for and its against, and every argument tied to a number or a quote.",
       "check": {
         "kind": "fresh-eyes",
-        "by": "a new agent with no memory of this work",
+        "by": "a second Claude that never saw this work",
         "how": "It gets the same data and argues against each of the 3 decisions. A decision whose against is stronger than its for comes back to me marked."
       },
       "true_if": "This quarter's data is enough to choose between directions.",
