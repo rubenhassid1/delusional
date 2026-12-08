@@ -1,6 +1,6 @@
 # Results
 
-Measured on 7 December 2026. Read this first: **Claude agents did all of it.** They made the workspaces, did the work, played the person answering the forms, and graded the answers. Nobody ran any of this by hand, and none of it is from a real company. What that means for the numbers is at the bottom.
+Measured on 7 and 8 December 2026. Read this first: **Claude agents did all of it.** They made the workspaces, did the work, played the person answering the forms, and graded the answers. Nobody ran any of this by hand, and none of it is from a real company. What that means for the numbers is at the bottom.
 
 ## The test
 
@@ -21,28 +21,34 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 ## 1. Six workspaces the skill was never tuned on
 
-These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran. One run per cell.
+These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-| | As typed | "100 times bigger" | With the goal | `/delusional` |
-|---|---|---|---|---|
-| Score, mean | 4 | 10 | 43 | **86** |
-| Score, median | 4 | 9 | 39 | **83** |
-| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** |
-| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 |
-| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 |
-| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 |
-| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 |
+The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 (the one in this repo) on 8 December. The three other ways of asking were run once. One run per cell.
 
-| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` |
-|---|---|---|---|---|
-| Dental practice, no-shows | 0 | 23 | 69 | **85** |
-| Estate agency, unsold homes | 0 | 9 | 9 | **82** |
-| Trade conference, sponsors | 8 | 8 | 77 | **85** |
-| Warehouses, new hires leaving | 0 | 0 | 83 | **100** |
-| Law firm, unpaid work | 9 | 9 | 9 | **82** |
-| Salon software, cancellations | 9 | 9 | 9 | **82** |
+| | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
+|---|---|---|---|---|---|
+| Score, mean | 4 | 10 | 43 | **86** | **82** |
+| Score, median | 4 | 9 | 39 | **83** | **83** |
+| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** | **4**, 1 tied, 1 lost |
+| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 | 0.3 |
+| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 | 5.6 |
+| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 | 5.3 |
+| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 | $1.09 |
 
-Full page: [results/heldout/RESULTS.md](results/heldout/RESULTS.md).
+| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
+|---|---|---|---|---|---|
+| Dental practice, no-shows | 0 | 23 | 69 | **85** | **85** |
+| Estate agency, unsold homes | 0 | 9 | 9 | **82** | **82** |
+| Trade conference, sponsors | 8 | 8 | **77** | **85** | 62 |
+| Warehouses, new hires leaving | 0 | 0 | **83** | **100** | **83** |
+| Law firm, unpaid work | 9 | 9 | 9 | **82** | **82** |
+| Salon software, cancellations | 9 | 9 | 9 | **82** | **100** |
+
+The two runs say the same thing: about twice the score of stating the goal, at about 6 times the minutes. The 4 points between 86 and 82 are inside the spread: one workspace went from 85 to 62, another from 82 to 100. On the second run, stating the goal beat the skill on one workspace (sponsors, 77 against 62) and tied it on another.
+
+Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
+
+One caveat on the second run: by then, the session that changes the skill had read the first run's scores on these 6 workspaces, though not which facts were missed. One rule of 0.4.2 (no sentence says more than its count) came from the false-claim rate of the first run on all 18 workspaces, these 6 included.
 
 ## 2. The first 12 workspaces, and the version that failed on them
 
@@ -72,12 +78,13 @@ Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESU
 
 ## Where it loses
 
-- **It is slower and it asks more.** About 5 minutes and 5 questions, against under 1 minute and 1 question for a plain ask. On the 6 fresh workspaces, typing the goal got half the score in a sixth of the time.
-- **It is not more careful with claims.** About 0.5 false claims per run, in the same range as the other ways. A false claim here is a sentence that contradicts a planted fact. The second Claude catches wrong numbers. It did not catch a wrong reading. Version 0.4.2 adds a rule for that (the second Claude reads each main finding as a sentence, and names any that says more than its count shows). That rule came after every run on this page.
+- **It is slower and it asks more.** About 5 to 6 minutes and 5 questions, against under 1 minute and 1 question for a plain ask. On the 6 fresh workspaces, typing the goal got half the score in a sixth of the time.
+- **It is not more careful with claims.** About 0.5 false claims per run, in the same range as the other ways. A false claim here is a sentence that contradicts a planted fact. The second Claude catches wrong numbers. It did not catch a wrong reading. Version 0.4.2 adds a rule for that (the second Claude reads each main finding as a sentence, and names any that says more than its count shows). With it, 2 of the 6 fresh runs had a false claim, against 3 of 6 before. Six runs can't tell those apart.
+- **It says "this makes no difference" too fast.** On the sales workspace, version 0.4.2 counted that a competitor shows up in as many won deals as lost ones, and wrote that the competitor doesn't predict the outcome. It does, once you also look at whether a security document was sent: a second count the run never made. Both of its false claims on that workspace are of this kind.
 - **Few cases, and a part hidden.** On the sales workspace (38 closed deals) version 0.4.0 hid 12 deals to test itself, and then found none of the 5 planted reasons: 0, against 42 for stating the goal. A rule was added after that run: no hidden part under 100 finished cases. The 3 workspaces it touches were run again: sales 42 (was 0), finance 85 (was 69), recruiting 33 (was 33). [Page](results/round5/RESULTS.md). Version 0.4.1 is 0.4.0 plus that rule.
-- **Recruiting: 33, against 67 for stating the goal**, twice. It still tests itself on 30 past hires, and misses that the same person applied twice.
+- **Sales and recruiting, three runs each.** Sales: 0, then 42, then 25 with version 0.4.2, against 42 for stating the goal. It has never won there. Recruiting: 33, 33, then 73 with version 0.4.2, against 67 for stating the goal (on that last run the two grading passes disagreed on one fact).
 - **A yes-or-no ask.** One run of an earlier version answered "Does this contract let us cancel?" as typed, with no form: 8, against 85 when it ran the steps. The wording was fixed and the next run scored 85.
-- **The run-to-run spread is large.** The same workspace gave 73 and then 33 (recruiting), 25 and then 0 (sales), between two close versions of the skill. One run per cell is thin.
+- **The run-to-run spread is large.** The same workspace gave 85 and then 62 (sponsors), 33 and then 73 (recruiting), 42 and then 25 (sales), between two close versions of the skill. One run per cell is thin.
 
 ## What these numbers can't show
 
@@ -85,8 +92,8 @@ Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESU
 - **The workspaces are made up by the same kind of model that is tested.** A planted pattern is cleaner than a real one. Real folders are messier and bigger.
 - **The 6 fresh workspaces were asked for by the same session that changed the skill.** The request said: plant at least one fact in free text worded differently each time, and one that needs two files. That is what version 0.4.0 tells Claude to look for. The agents that wrote them never saw the skill, but the request was not blind.
 - **The score counts planted facts found.** It does not count whether the email was good, or whether the plan would work.
-- **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces) and 2 items in 48 runs (the 12).
-- **18 workspaces, 1 run per cell.** A difference smaller than the spread above is not a difference.
+- **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces), 2 items in 48 runs (the 12), and 1 item in the 8 runs of version 0.4.2.
+- **18 workspaces, 1 run per cell** (2 for the skill on the 6 fresh ones). A difference smaller than the spread above is not a difference.
 - **The research step barely ran.** The test machine's network rules refused most of the pages the skill tried to open. Only 3 of its 18 runs ended with a source on the page. So the bars came from arithmetic on the person's own files, and the research step is not tested here.
 - **Sonnet only.** No other model was tested.
 
