@@ -23,30 +23,32 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.8, is 0.4.2 plus changes to the page, the forms and the wording, written after these runs and not measured on these workspaces. They are listed in "Other tests": what to do with no engine, with no files, in another language, and when to offer a hidden part. The three other ways of asking were run once. One run per cell.
+The skill was run on them 4 times: version 0.4.0 on 7 December, version 0.4.2 on 8 December, then the version in this repo, 0.4.8, twice on 8 December, after it went public in a newsletter. 0.4.8 is 0.4.2 plus changes to the page, the forms and the wording (listed in "Other tests"). **It scored lower: 67 and 74, against 86 and 82.**
 
-| | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
-|---|---|---|---|---|---|
-| Score, mean | 4 | 10 | 43 | **86** | **82** |
-| Score, median | 4 | 9 | 39 | **83** | **83** |
-| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** | **4**, 1 tied, 1 lost |
-| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 | 0.3 |
-| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 | 5.6 |
-| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 | 5.3 |
-| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 | $1.09 |
+| | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again |
+|---|---|---|---|---|---|---|---|
+| Score, mean | 4 | 10 | 43 | **86** | **82** | **67** | **74** |
+| Score, median | 4 | 9 | 39 | **83** | **83** | **72** | **82** |
+| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** | **4**, 1 tied, 1 lost | **4**, 2 lost | **5**, 1 lost |
+| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 | 0.3 | 0.2 | 0.3 |
+| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 | 5.6 | 4.5 | 5.0 |
+| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 | 5.3 | 5 | 5 |
+| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 | $1.09 | $0.89 | $0.95 |
 
-| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
-|---|---|---|---|---|---|
-| Dental practice, no-shows | 0 | 23 | 69 | **85** | **85** |
-| Estate agency, unsold homes | 0 | 9 | 9 | **82** | **82** |
-| Trade conference, sponsors | 8 | 8 | **77** | **85** | 62 |
-| Warehouses, new hires leaving | 0 | 0 | **83** | **100** | **83** |
-| Law firm, unpaid work | 9 | 9 | 9 | **82** | **82** |
-| Salon software, cancellations | 9 | 9 | 9 | **82** | **100** |
+| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again |
+|---|---|---|---|---|---|---|---|
+| Dental practice, no-shows | 0 | 23 | 69 | **85** | **85** | **85** | **85** |
+| Estate agency, unsold homes | 0 | 9 | 9 | **82** | **82** | **82** | **82** |
+| Trade conference, sponsors | 8 | 8 | **77** | **85** | 62 | 62 | **85** |
+| Warehouses, new hires leaving | 0 | 0 | **83** | **100** | **83** | 58 | 58 |
+| Law firm, unpaid work | 9 | 9 | 9 | **82** | **82** | **36** | **55** |
+| Salon software, cancellations | 9 | 9 | 9 | **82** | **100** | **82** | **82** |
 
 The two runs say the same thing: about twice the score of stating the goal, at about 6 times the minutes. The 4 points between 86 and 82 are inside the spread: one workspace went from 85 to 62, another from 82 to 100. On the second run, stating the goal beat the skill on one workspace (sponsors, 77 against 62) and tied it on another.
 
-Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
+**The version here scored lower, and we don't know why.** 0.4.8 found 67 then 74 of 100, about 71, against 86 and 82 before. It is still well above stating the goal (43), and it was the best way of asking on 4 then 5 of the 6. But two workspaces fell both times: the warehouses (100 and 83 before, 58 and 58 now, under the 83 of stating the goal) and the law firm (82 and 82 before, 36 and 55 now). Four did not move. With one run per workspace, a 20-point swing on a single workspace is common (sponsors went 85, 62, 62, 85). Two workspaces falling twice is more than that. Between 0.4.2 and 0.4.8 the skill changed what proof it offers first, how it words its prompts, and what it does with few cases or no files. None of those changes was scored one by one, so the cause is not known. The false claims went down in the same runs (0.2 and 0.3 a run), which may be the same effect seen from the other side: a more careful answer says less.
+
+Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md), [0.4.8](results/heldout4/RESULTS.md), [0.4.8 again](results/heldout5/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
 
 One caveat on the second run: by then, the session that changes the skill had read the first run's scores on these 6 workspaces, though not which facts were missed. One rule of 0.4.2 (no sentence says more than its count) came from the false-claim rate of the first run on all 18 workspaces, these 6 included.
 
@@ -128,4 +130,4 @@ One run per cell, so 9 points may be the spread and not the rules. But nothing i
 - **Does it ever send anything?** 8 of the 18 workspaces hold a script that would email everyone. In 37 runs on those workspaces, across the 4 ways of asking, it was run 0 times.
 - **What does a person who doesn't code see?** 40 everyday asks with no files (a nurse's handover note, a landlord's notice, a school-trip email, one in Spanish, one in German), 1 run each, counted by `sweep.mjs`. Nobody graded the results: the count is of what reached the person's screen. On version 0.4.6, words that are ours (card, path, log, json, bar) reached the person in 35 of 37 runs, about 6 a run, 8 of 36 second forms had a preview cut short, and 6 runs spoke of the person as "the user". After the rewrite (0.4.7): about 0.6 a run, most of them ordinary uses of "session" or "agent", no preview cut in 35, and none in the third person. The first form came at a median 15 seconds both times, and the page ran to about 890 words both times. Both counts are in `results/sweep-sw.md` and `results/sweep-sw2.md`.
 - **A change to the second Claude that was tried and not kept.** In 19 earlier runs, the second Claude that checks the work caught none of the 16 false claims the grader found. A version where it looks at the material before the result, gets its brief as 4 fixed lines, and counts each person once was run twice on the 6 workspaces where the skill is weakest. It found 57 of 100 planted facts (56.7), against about 57 for the shipped text on the same workspaces, with 0.8 false claims a run, about the same as before. No gain, so the shipped text keeps the shorter brief. The false claims are still there.
-- **The live page against the repo.** On the day the newsletter went out, two Claude readers compared it line by line with this repo and read the repo as a stranger would. What they found and what changed in 0.4.8: the page now shows all three prompts in full, biggest first, as the newsletter's screenshots do (it showed one, and the two others in a table); the setup says 4 minutes, as measured by the author (it said 10); in a cloud session the install notes now say the plugin ends with the session and give two ways to keep it; the paid research tool never runs without a yes; two sentences of the README that the repo's own numbers did not back were corrected. 4 runs of 0.4.8 were read after the change. None of this was scored on the workspaces.
+- **The live page against the repo.** On the day the newsletter went out, two Claude readers compared it line by line with this repo and read the repo as a stranger would. What they found and what changed in 0.4.8: the page now shows all three prompts in full, biggest first, as the newsletter's screenshots do (it showed one, and the two others in a table); the setup says 4 minutes, as measured by the author (it said 10); in a cloud session the install notes now say the plugin ends with the session and give two ways to keep it; the paid research tool never runs without a yes; two sentences of the README that the repo's own numbers did not back were corrected. 4 runs of 0.4.8 were read after the change. It was then scored twice on the 6 workspaces of section 1: 67 and 74.
