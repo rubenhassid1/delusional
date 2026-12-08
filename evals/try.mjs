@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { runSession } from './lib/session.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const PLUGIN = path.join(here, '..', 'plugins', 'delusional');
+const PLUGIN = process.env.BENCH_PLUGIN || path.join(here, '..', 'plugins', 'delusional');
 const arg = (name, d) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : d; };
 
 const ask = arg('ask');

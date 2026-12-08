@@ -195,7 +195,9 @@ On 6 workspaces the skill was never tuned on (until its last version: see below)
 | `/delusional` + the small ask, first run | **86** | 5.1 |
 | `/delusional` + the small ask, second run | **82** | 5.6 |
 | `/delusional`, version 0.4.8, 2 runs | **67** and **74** | 4.5 and 5.0 |
-| `/delusional`, the version here (0.4.9) | **76** | 6.4 |
+| `/delusional`, version 0.4.9 | **76** | 6.4 |
+
+The version here, 0.4.10, is 0.4.9 with one internal note reworded. It was not scored again.
 
 One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
 

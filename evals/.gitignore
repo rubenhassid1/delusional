@@ -5,3 +5,4 @@ results/*/*
 !results/*/RESULTS.md
 results/pilot*/
 results/*.log
+results/*.out

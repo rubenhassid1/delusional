@@ -190,7 +190,7 @@ export function lint(input) {
   }
   const count = results.reduce((n, r) => n + r.problems.length, 0) + set.length + map.problems.length;
   const warnings = [...map.notes];
-  if (cards.some((c) => c && typeof c === 'object' && !(Array.isArray(c.sources) && c.sources.length))) warnings.push('no sources on at least one card: the rewrite comes from memory, not from research.');
+  if (cards.some((c) => c && typeof c === 'object' && !(Array.isArray(c.sources) && c.sources.length))) warnings.push('no sources: nothing here comes from something read today. Say it once on the page, in the plain line the skill gives, and nothing more.');
   return { ready: count === 0, count, results, set, map: map.problems, warnings, whole: isSet(input) };
 }
 
