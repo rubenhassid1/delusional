@@ -185,7 +185,7 @@ It was tested on 18 made-up workspaces: a dental practice's appointments, a law 
 
 **Claude agents did all of it**: they made the folders, did the work, answered the forms and graded. No person ran these, and no real company is in them.
 
-On the 6 workspaces the skill was never tuned on:
+On 6 workspaces the skill was never tuned on (until its last version: see below):
 
 | Asked as | Planted facts found, of 100 | Minutes |
 |---|---|---|
@@ -194,7 +194,8 @@ On the 6 workspaces the skill was never tuned on:
 | + the goal, in one line | 43 | 0.9 |
 | `/delusional` + the small ask, first run | **86** | 5.1 |
 | `/delusional` + the small ask, second run | **82** | 5.6 |
-| `/delusional`, the version here (0.4.8), 2 runs | **67** and **74** | 4.5 and 5.0 |
+| `/delusional`, version 0.4.8, 2 runs | **67** and **74** | 4.5 and 5.0 |
+| `/delusional`, the version here (0.4.9) | **76** | 6.4 |
 
 One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
 
@@ -206,11 +207,11 @@ Where it loses, in short:
 
 - It takes 5 to 6 minutes and 5 answers. A plain ask takes under 1 minute.
 - The first version tested (0.3.0) barely beat "state your goal in one line": 43 against 39, and each was best on 3 workspaces. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
-- It makes more false claims than a plain ask, and about as many as stating the goal. Per run here: 0.2 for the plain ask, 0.7 for the goal, 0.5 then 0.3 for the skill (3 of its 6 runs had one, then 2 of 6; the version here: 1 of 6, then 2 of 6).
-- It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another. On the two runs of the version here, stating the goal beat it on 2, then on 1.
+- It makes more false claims than a plain ask, and about as many as stating the goal. Per run here: 0.2 for the plain ask, 0.7 for the goal, 0.5 then 0.3 for the skill (3 of its 6 runs had one, then 2 of 6; 0.4.8: 1 of 6, then 2 of 6; the version here: 1 of 6).
+- It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another. On the two runs of 0.4.8, stating the goal beat it on 2, then on 1. On the run of the version here, it beat it on 1 and tied it on 1.
 - On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
 - A rule added to stop it from writing "this makes no difference" too fast scored worse (73) and was taken out. That weakness is still there.
-- **The version here scores lower than the one before it: 67 and 74, against 86 and 82.** It changed the page, the forms and the wording for people who don't code, and none of those changes was scored one by one. Two of the 6 workspaces fell both times, and on one of them stating the goal now does better. The cause is not known yet.
+- **A change made for readability cost 10 to 15 points, and it shipped for a day.** Version 0.4.8 scored 67 and 74, against 86 and 82. Shorter labels in the form had turned "No leaver is named in the ad" into "No names", and the answer then hid who was behind a finding. 0.4.9 fixes that and scored 76 on one run. That fix was made by reading 2 of the 6 workspaces, so they no longer count as never tuned on for this version. The rest of the gap to 82 may be the spread between runs, or not.
 
 All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->

@@ -109,7 +109,7 @@ In the same message, just before that call, start the research: one subagent in 
 |---|---|---|
 | `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. At most one option is about the thing they asked for: the others say what it is for. |
 | `All of it` | `What should "all of it" cover?` | 2 to 4 scopes from your count, with their numbers: "All 214 calls and the CRM", "All 214 calls", "The last 20 calls". The biggest you can reach comes first. Nothing counted? Use "every", in their words: "Every story the family tells about her". |
-| `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
+| `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. Each rule says where it applies: "No customer is named outside this folder", "No leaver is named in the ad", never "No names". A rule is about what goes out to others. Never offer one that would keep a finding from them, like "nobody is blamed" or "no names in the findings": the result is for their eyes, and when the cause is a person or a team, they need to know who. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
 | `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "Dana says yes" (only with a real name from `me.md` or their files; no name known: don't offer a person. They can still type one), "A count anyone can redo", "A second Claude recounts" (it starts from the files). The hardest one to fake that they can do today comes first. A prediction on a part that is hidden is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
 
 How to write an option: the `label` is 1 to 5 words (count them), the `description` is the full line in their words, as they would say it: "I", "my". No brackets, no note to yourself, no "they". Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
@@ -120,11 +120,11 @@ Then stop until they answer.
 - They close the form, or say to go on without it? Take your first option for each, and write "assumed: " in front of it in `map.form` (nowhere else), so the page shows nobody answered.
 - They typed a goal you didn't offer? Use it word for word. A proof that is a feeling ("it sounds right to me")? Offer the nearest of the 7 checks in one line, and ask once: a feeling can't be a check.
 
-What each answer becomes:
+What each answer becomes. The tool gives you back the label they clicked, which is a few words. What goes in the file is that option's full line (its description), with everything it says about where and who. A label alone loses the half that matters: "No names" is not "No leaver is named in the ad".
 
 - **Goal**: the `goal` of all three cards, word for word. Rebuild the ladder through it, and go one line past it.
 - **All of it**: the `number` and `scope` of the `100x` and `delusional` cards.
-- **Rules**: the `rules` line of every card, as one or two short sentences. "None" is an answer.
+- **Rules**: the `rules` line of every card, as one or two short sentences, each rule with where it applies. "None" is an answer.
 - **Proof**: the check of the `delusional` card. Always.
 
 ### 4. Take the small ask apart
@@ -262,6 +262,7 @@ Mean the fifth part:
 - **Words are read, not searched.** Calls, emails, notes, reviews, CVs: every one is read in full. More than you can read in one go? Split them in batches, one agent per batch, at the same time, and each brings back what it found with the quote and the file name. A keyword count is a search: people say the same thing in ten different ways, and a search finds one. "Approximate, from matching phrases" is not a finding: read them, or don't claim it.
 - **Tables are counted by code**, every row. Then cross every file with every other one. What matters is usually where two of them meet: the orders and the emails, the donors and the call notes, the prices and the sales.
 - **Every sentence says what was counted, and no more.** "None before August", "it makes no difference", "the cause is X": each of those is a count too, so count it before you write it. When the count shows that two things go together, say that, and not that one causes the other.
+- **A rule limits what goes out, not what you tell them.** A privacy rule keeps a name out of the ad, the email, the page others will see. In the result that is for them, say who and what: "Ruth's bills go out 30 days late", never "one partner's". A finding with no name on it is one they can't act on.
 - **Look for what they didn't ask.** Before you call it done, go through the material once more with only their goal in mind: what in here matters for it and is not in your result? What is losing money, about to be missed, said by many people in different words, or true of the very thing they asked about? Each one gets its count and where it is. This list is part of the result, at its top.
 
 Work until it is done or something outside you stops it. If you have to make the ask smaller along the way, say so the moment you do it. Never shrink it quietly.

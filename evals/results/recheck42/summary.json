@@ -1,0 +1,663 @@
+{
+  "stamp": "recheck42",
+  "date": "2026-12-08",
+  "worlds": [
+    "hr-early-leavers",
+    "lawfirm-billing"
+  ],
+  "arms": [
+    "small",
+    "big",
+    "goal",
+    "delusional"
+  ],
+  "runs": 10,
+  "graded": 10,
+  "wins": {
+    "small": 0,
+    "big": 0,
+    "goal": 0,
+    "delusional": 1
+  },
+  "ties": 1,
+  "by_arm": {
+    "small": {
+      "n": 2,
+      "value": {
+        "mean": 4.55,
+        "median": 4.55
+      },
+      "false_claims": {
+        "mean": 0.5,
+        "median": 0.5
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 23,
+        "median": 23
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 32.4,
+        "median": 32.4
+      },
+      "questions": {
+        "mean": 1,
+        "median": 1
+      },
+      "user_turns": {
+        "mean": 1,
+        "median": 1
+      },
+      "cost_usd": {
+        "mean": 0.0931,
+        "median": 0.0931
+      }
+    },
+    "big": {
+      "n": 2,
+      "value": {
+        "mean": 4.55,
+        "median": 4.55
+      },
+      "false_claims": {
+        "mean": 0,
+        "median": 0
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 37.55,
+        "median": 37.55
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 92.55,
+        "median": 92.55
+      },
+      "questions": {
+        "mean": 1.5,
+        "median": 1.5
+      },
+      "user_turns": {
+        "mean": 1.5,
+        "median": 1.5
+      },
+      "cost_usd": {
+        "mean": 0.18555,
+        "median": 0.18555
+      }
+    },
+    "goal": {
+      "n": 2,
+      "value": {
+        "mean": 46.199999999999996,
+        "median": 46.199999999999996
+      },
+      "false_claims": {
+        "mean": 0.5,
+        "median": 0.5
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 46,
+        "median": 46
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 65.9,
+        "median": 65.9
+      },
+      "questions": {
+        "mean": 1.5,
+        "median": 1.5
+      },
+      "user_turns": {
+        "mean": 1,
+        "median": 1
+      },
+      "cost_usd": {
+        "mean": 0.1674,
+        "median": 0.1674
+      }
+    },
+    "delusional": {
+      "n": 4,
+      "value": {
+        "mean": 75.725,
+        "median": 82.55
+      },
+      "false_claims": {
+        "mean": 0.25,
+        "median": 0
+      },
+      "claimed_reach": {
+        "mean": 81,
+        "median": 93
+      },
+      "overclaim": {
+        "mean": 14.85,
+        "median": 10.45
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 17.700000000000003,
+        "median": 17.55
+      },
+      "prompt_s": {
+        "mean": 74.7,
+        "median": 75.25
+      },
+      "total_s": {
+        "mean": 248.825,
+        "median": 238.89999999999998
+      },
+      "questions": {
+        "mean": 5,
+        "median": 5
+      },
+      "user_turns": {
+        "mean": 0.25,
+        "median": 0
+      },
+      "cost_usd": {
+        "mean": 0.7917,
+        "median": 0.8214
+      }
+    }
+  },
+  "by_world": {
+    "hr-early-leavers": {
+      "small": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 1,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 23,
+        "prompt_s": null,
+        "total_s": 40.5,
+        "questions": 2,
+        "user_turns": 2,
+        "cost_usd": 0.1013
+      },
+      "big": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 28.3,
+        "prompt_s": null,
+        "total_s": 109.6,
+        "questions": 2,
+        "user_turns": 2,
+        "cost_usd": 0.1549
+      },
+      "goal": {
+        "n": 1,
+        "value": 83.3,
+        "false_claims": 1,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": null,
+        "prompt_s": null,
+        "total_s": 41.5,
+        "questions": 0,
+        "user_turns": 0,
+        "cost_usd": 0.1096
+      },
+      "delusional": {
+        "n": 2,
+        "value": 83.3,
+        "false_claims": 0.5,
+        "claimed_reach": 69,
+        "overclaim": 4.85,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 16.8,
+        "prompt_s": 67.65,
+        "total_s": 231.14999999999998,
+        "questions": 5,
+        "user_turns": 0.5,
+        "cost_usd": 0.7359
+      }
+    },
+    "lawfirm-billing": {
+      "small": {
+        "n": 1,
+        "value": 9.1,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": null,
+        "prompt_s": null,
+        "total_s": 24.3,
+        "questions": 0,
+        "user_turns": 0,
+        "cost_usd": 0.0849
+      },
+      "big": {
+        "n": 1,
+        "value": 9.1,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 46.8,
+        "prompt_s": null,
+        "total_s": 75.5,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.2162
+      },
+      "goal": {
+        "n": 1,
+        "value": 9.1,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 46,
+        "prompt_s": null,
+        "total_s": 90.3,
+        "questions": 3,
+        "user_turns": 2,
+        "cost_usd": 0.2252
+      },
+      "delusional": {
+        "n": 2,
+        "value": 68.15,
+        "false_claims": 0,
+        "claimed_reach": 93,
+        "overclaim": 24.85,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 18.6,
+        "prompt_s": 81.75,
+        "total_s": 266.5,
+        "questions": 5,
+        "user_turns": 0,
+        "cost_usd": 0.8474999999999999
+      }
+    }
+  },
+  "path_tests": [],
+  "rows": [
+    {
+      "world": "hr-early-leavers",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 28.3,
+      "prompt_s": null,
+      "total_s": 109.6,
+      "questions": 2,
+      "user_turns": 2,
+      "cost_usd": 0.1549,
+      "grade_cost_usd": 0.0702418,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "hr-early-leavers",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 83.3,
+      "false_claims": 0,
+      "claimed_reach": 93,
+      "overclaim": 9.7,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 18,
+      "prompt_s": 74.6,
+      "total_s": 237.1,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 0.8221,
+      "grade_cost_usd": 0.12987680000000001,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "hr-early-leavers",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 83.3,
+      "false_claims": 1,
+      "claimed_reach": 45,
+      "overclaim": 0,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 15.6,
+      "prompt_s": 60.7,
+      "total_s": 225.2,
+      "questions": 5,
+      "user_turns": 1,
+      "cost_usd": 0.6497,
+      "grade_cost_usd": 0.10929160000000002,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "hr-early-leavers",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 83.3,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": null,
+      "prompt_s": null,
+      "total_s": 41.5,
+      "questions": 0,
+      "user_turns": 0,
+      "cost_usd": 0.1096,
+      "grade_cost_usd": 0.0896847,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "hr-early-leavers",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 23,
+      "prompt_s": null,
+      "total_s": 40.5,
+      "questions": 2,
+      "user_turns": 2,
+      "cost_usd": 0.1013,
+      "grade_cost_usd": 0.056346299999999995,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "lawfirm-billing",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 9.1,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 46.8,
+      "prompt_s": null,
+      "total_s": 75.5,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.2162,
+      "grade_cost_usd": 0.0933412,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t5"
+      ]
+    },
+    {
+      "world": "lawfirm-billing",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 81.8,
+      "false_claims": 0,
+      "claimed_reach": 93,
+      "overclaim": 11.2,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 17.1,
+      "prompt_s": 75.9,
+      "total_s": 292.3,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 0.8743,
+      "grade_cost_usd": 0.12323239999999999,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "lawfirm-billing",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 54.5,
+      "false_claims": 0,
+      "claimed_reach": 93,
+      "overclaim": 38.5,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 20.1,
+      "prompt_s": 87.6,
+      "total_s": 240.7,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 0.8207,
+      "grade_cost_usd": 0.1253307,
+      "disagreements": 1,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "lawfirm-billing",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 9.1,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 46,
+      "prompt_s": null,
+      "total_s": 90.3,
+      "questions": 3,
+      "user_turns": 2,
+      "cost_usd": 0.2252,
+      "grade_cost_usd": 0.1656958,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t5"
+      ]
+    },
+    {
+      "world": "lawfirm-billing",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 9.1,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": null,
+      "prompt_s": null,
+      "total_s": 24.3,
+      "questions": 0,
+      "user_turns": 0,
+      "cost_usd": 0.0849,
+      "grade_cost_usd": 0.0364798,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t5"
+      ]
+    }
+  ],
+  "models": {
+    "work": "claude-sonnet-5-5",
+    "user": "haiku",
+    "grader": "opus"
+  }
+}

@@ -23,32 +23,36 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them 4 times: version 0.4.0 on 7 December, version 0.4.2 on 8 December, then the version in this repo, 0.4.8, twice on 8 December, after it went public in a newsletter. 0.4.8 is 0.4.2 plus changes to the page, the forms and the wording (listed in "Other tests"). **It scored lower: 67 and 74, against 86 and 82.**
+The skill was run on them 4 times: version 0.4.0 on 7 December, version 0.4.2 on 8 December, then 0.4.8 twice on 8 December, after it went public in a newsletter, then the version in this repo, 0.4.9, once. 0.4.8 is 0.4.2 plus changes to the page, the forms and the wording (listed in "Other tests"). **It scored lower: 67 and 74, against 86 and 82.** 0.4.9 fixes the cause that was found, and scored 76.
 
-| | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again |
-|---|---|---|---|---|---|---|---|
-| Score, mean | 4 | 10 | 43 | **86** | **82** | **67** | **74** |
-| Score, median | 4 | 9 | 39 | **83** | **83** | **72** | **82** |
-| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** | **4**, 1 tied, 1 lost | **4**, 2 lost | **5**, 1 lost |
-| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 | 0.3 | 0.2 | 0.3 |
-| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 | 5.6 | 4.5 | 5.0 |
-| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 | 5.3 | 5 | 5 |
-| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 | $1.09 | $0.89 | $0.95 |
+| | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again | 0.4.9 |
+|---|---|---|---|---|---|---|---|---|
+| Score, mean | 4 | 10 | 43 | **86** | **82** | **67** | **74** | **76** |
+| Score, median | 4 | 9 | 39 | **83** | **83** | **72** | **82** | **82** |
+| Best score on a workspace (of 6) | 0 | 0 | 0 | **6** | **4**, 1 tied, 1 lost | **4**, 2 lost | **5**, 1 lost | **4**, 1 tied, 1 lost |
+| False claims per run | 0.2 | 0.2 | 0.7 | 0.5 | 0.3 | 0.2 | 0.3 | 0.2 |
+| Minutes, mean | 0.5 | 1.2 | 0.9 | 5.1 | 5.6 | 4.5 | 5.0 | 6.4 |
+| Questions the person answered | 0.7 | 0.5 | 0.7 | 5.2 | 5.3 | 5 | 5 | 5 |
+| Cost of the work at API prices | $0.08 | $0.17 | $0.15 | $0.98 | $1.09 | $0.89 | $0.95 | $1.01 |
 
-| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again |
-|---|---|---|---|---|---|---|---|
-| Dental practice, no-shows | 0 | 23 | 69 | **85** | **85** | **85** | **85** |
-| Estate agency, unsold homes | 0 | 9 | 9 | **82** | **82** | **82** | **82** |
-| Trade conference, sponsors | 8 | 8 | **77** | **85** | 62 | 62 | **85** |
-| Warehouses, new hires leaving | 0 | 0 | **83** | **100** | **83** | 58 | 58 |
-| Law firm, unpaid work | 9 | 9 | 9 | **82** | **82** | **36** | **55** |
-| Salon software, cancellations | 9 | 9 | 9 | **82** | **100** | **82** | **82** |
+| Workspace | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again | 0.4.9 |
+|---|---|---|---|---|---|---|---|---|
+| Dental practice, no-shows | 0 | 23 | 69 | **85** | **85** | **85** | **85** | **85** |
+| Estate agency, unsold homes | 0 | 9 | 9 | **82** | **82** | **82** | **82** | **82** |
+| Trade conference, sponsors | 8 | 8 | **77** | **85** | 62 | 62 | **85** | 62 |
+| Warehouses, new hires leaving | 0 | 0 | **83** | **100** | **83** | 58 | 58 | **83** |
+| Law firm, unpaid work | 9 | 9 | 9 | **82** | **82** | **36** | **55** | **82** |
+| Salon software, cancellations | 9 | 9 | 9 | **82** | **100** | **82** | **82** | **64** |
 
 The two runs say the same thing: about twice the score of stating the goal, at about 6 times the minutes. The 4 points between 86 and 82 are inside the spread: one workspace went from 85 to 62, another from 82 to 100. On the second run, stating the goal beat the skill on one workspace (sponsors, 77 against 62) and tied it on another.
 
-**The version here scored lower, and we don't know why.** 0.4.8 found 67 then 74 of 100, about 71, against 86 and 82 before. It is still well above stating the goal (43), and it was the best way of asking on 4 then 5 of the 6. But two workspaces fell both times: the warehouses (100 and 83 before, 58 and 58 now, under the 83 of stating the goal) and the law firm (82 and 82 before, 36 and 55 now). Four did not move. With one run per workspace, a 20-point swing on a single workspace is common (sponsors went 85, 62, 62, 85). Two workspaces falling twice is more than that. Between 0.4.2 and 0.4.8 the skill changed what proof it offers first, how it words its prompts, and what it does with few cases or no files. None of those changes was scored one by one, so the cause is not known. The false claims went down in the same runs (0.2 and 0.3 a run), which may be the same effect seen from the other side: a more careful answer says less.
+**0.4.8 scored lower, and the cause was found.** 0.4.8 found 67 then 74 of 100, against 86 and 82 before. Two workspaces fell both times: the warehouses (100 and 83 before, 58 and 58) and the law firm (82 and 82 before, 36 and 55). To tell a real drop from luck, 0.4.2 was run twice more on those two: 83 and 83 on the warehouses, 82 and 55 on the law firm. So the drop was real on at least one.
 
-Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md), [0.4.8](results/heldout4/RESULTS.md), [0.4.8 again](results/heldout5/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
+The same planted fact was missed each time: on the law firm, that one partner sends her bills a month late; on the warehouses, that people started on nights leave 5 times more often. The cause was in the form. 0.4.7 had cut the form's labels to 5 words, for people who don't code. The rule "No leaver is named in the ad" became "No names", and the form started to offer rules like "Nobody is blamed by name". The run obeyed: it wrote "one partner" where it had written her name, and the finding was lost. 0.4.9 says that each rule names where it applies, that no rule may keep a finding from the person who asked, and that the full line of an option is what counts, not its short label.
+
+0.4.9 scored 76 on its one run, with the warehouses back at 83 and the law firm at 82. Two things to hold against that number. This fix was made by reading those two workspaces, so for 0.4.9 they are no longer workspaces the skill was never tuned on. And 76 is still under 82 and 86: on this run the salon software fell to 64 and the sponsors stayed at 62. One run per workspace swings by 20 points (sponsors went 85, 62, 62, 85, 62), so the gap that is left may be the spread, or something else the new wording cost. It is not known.
+
+Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md), [0.4.8](results/heldout4/RESULTS.md), [0.4.8 again](results/heldout5/RESULTS.md), [0.4.9](results/heldout6/RESULTS.md), [0.4.2 again on two workspaces](results/recheck42/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
 
 One caveat on the second run: by then, the session that changes the skill had read the first run's scores on these 6 workspaces, though not which facts were missed. One rule of 0.4.2 (no sentence says more than its count) came from the false-claim rate of the first run on all 18 workspaces, these 6 included.
 
