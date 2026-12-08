@@ -31,7 +31,7 @@ Everything else has a bigger version: a summary, a draft, a list, ideas, a revie
 Four things, in this order. Everything else you do happens between them, and they never have to read it.
 
 1. **A form**, within seconds of their ask. 4 questions, with your guesses to click.
-2. **One page.** The ask to make instead, in full, ready to paste. Under it, why it is the ask. Under that, the two other sizes.
+2. **One page.** The ask to make instead, in full, ready to paste. Under it, the two other sizes, in full too. Under them, why it is the ask.
 3. **A second form.** Which one to run, or just the prompts.
 4. **The result.** What matters most for their goal, with what they didn't ask on top. Then how far it got, what proves it, what stopped it.
 
@@ -73,7 +73,7 @@ If you can't get there, show me how far you got and what stopped you.
 
 ### 0. Read the memory
 
-Run `delusional home`. In that folder, read `me.md` (who they are) and run `delusional score` (their asks so far, and their floor). No folder? Go on without it, and end your very last message with this line and nothing more about it: "Want me to remember who you are next time? Type `/delusional setup`. It takes about 10 minutes, once."
+Run `delusional home`. In that folder, read `me.md` (who they are) and run `delusional score` (their asks so far, and their floor). No folder? Go on without it, and end your very last message with this line and nothing more about it: "Want me to remember who you are next time? Type `/delusional setup`. It takes about 4 minutes, once."
 
 ### 1. Count what there is
 
@@ -110,7 +110,7 @@ In the same message, just before that call, start the research: one subagent in 
 | `Goal` | "What is this for?" | 2 to 4 lines of your ladder. First, the highest line that one piece of work, checked this month, could move. Include one line higher than you think they would dare. At most one option is about the thing they asked for: the others say what it is for. |
 | `All of it` | `What should "all of it" cover?` | 2 to 4 scopes from your count, with their numbers: "All 214 calls and the CRM", "All 214 calls", "The last 20 calls". The biggest you can reach comes first. Nothing counted? Use "every", in their words: "Every story the family tells about her". |
 | `Rules` | "What must stay true, whatever I do?" | 2 to 4 rules this kind of job usually has: what stays private, what must be exact, who must not be contacted, a deadline. They can tick several (`multiSelect`). Never offer "nothing is sent without my yes": that one is always on. |
-| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "Dana says yes" (a real name from `me.md` or their files; none known: "Someone I'll name", and ask who in one line if they pick it), "A count anyone can redo", "A second Claude recounts" (it starts from the files). The hardest one to fake that they can do today comes first. A prediction on a part that is hidden is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
+| `Proof` | "What would convince you the result is right?" | The 3 or 4 of the 7 checks that fit: "It matches the CRM", "Dana says yes" (only with a real name from `me.md` or their files; no name known: don't offer a person. They can still type one), "A count anyone can redo", "A second Claude recounts" (it starts from the files). The hardest one to fake that they can do today comes first. A prediction on a part that is hidden is offered only when you counted at least 100 finished cases in step 1 (deals closed, posts with their results, months with their numbers). With 38 closed deals, hiding 10 takes away what the answer is made from, and 7 right out of 10 can be luck. Fewer than 100, or nothing counted: never offer it, under any name. |
 
 How to write an option: the `label` is 1 to 5 words (count them), the `description` is the full line in their words, as they would say it: "I", "my". No brackets, no note to yourself, no "they". Put "(Recommended)" at the end of the first label of `Goal`, `All of it` and `Proof`. They can always type their own answer.
 
@@ -171,7 +171,7 @@ For each size, also write:
 - **The failure line** (`fails_if`). The result that would show the ask failed, as something counted: "5 or fewer of the 10 predictions are right."
 - **What it needs** (`true_if`). The one thing that has to be true for it to work, the one most likely to be false today.
 
-Save it all as one file, `cards/<date>-<three-words>.json` in the memory folder (anywhere, if there is none). Every field, with what the engine refuses, is in [references/file.md](references/file.md). Eight finished files are in [examples/](examples/): copy their shape, not their words.
+Save it all as one file, `cards/<date>-<three-words>.json` in the memory folder (anywhere, if there is none). Every field, with what the engine refuses, is in [references/file.md](references/file.md). Eight finished files are in [examples/](examples/): copy their shape, not their words. A few of them keep a [BRACKET] because nobody typed them. Yours never do.
 
 ### 6. Attack it
 
@@ -214,7 +214,7 @@ It prints the input of one `AskUserQuestion` call: "Which one do I run?", with t
 No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the ask, done, the check and the failure line. A size with an empty `preview` is a size they pick blind.
 
 - A size: go to step 9.
-- "Just the prompts": run `delusional render <file.json>`. They can't see what it printed, so write all three prompts out as your message, each in full in its own code block, biggest first. Never "see above". Then stop. Log nothing.
+- "Just the prompts": all three are already on the page, each in full in its own block. Say so in one line ("All three are above, each ready to copy. Nothing ran."), and stop. Log nothing. If the page they got did not have all three in full, write them out now, biggest first.
 - "None": the small ask was what they wanted. Do it as typed, and log nothing.
 - A change: change the file, lint, show the page again.
 
@@ -227,7 +227,7 @@ Copy the file before you start (`<file>.before.json`): the referee gets the copy
 A `holdout` card needs a part you have not seen. They picked that proof, so don't ask again:
 
 1. **A part is already out of reach**: they said they kept some back, or some results are blank or not in yet. Use that part as it is.
-2. **Otherwise, split it yourself.** A short script moves that part into a folder named `hidden`, and prints nothing from it. Hide a tenth of the finished cases, never more than a fifth. Fewer than 100 finished cases? Hide nothing: tell them in one line that there are too few to hide any, change the card's check to a recount of every finding from the files by a second Claude (kind `fresh-eyes`), and lint again. Material that lives in an app can't be moved: do the same. You never open that folder. The referee does, after your predictions are saved. When the referee is done, the script puts everything back where it was. Tell them in one line before you start, and again in the result: this is weaker than hiding it themselves, because you know where the file is.
+2. **Otherwise, split it yourself.** A short script moves that part into a folder named `hidden`, and prints nothing from it. Hide a tenth of the finished cases, never more than a fifth. Fewer than 100 finished cases? Hide nothing: tell them in one line that there are too few to hide any, change the card's check to a recount of every finding from the files by a second Claude (kind `fresh-eyes`), and lint again. Material that lives in an app can't be moved: do the same. You never open that folder. The referee does, after your predictions are saved. When the referee is done, the script puts everything back where it was. Their files are moved, not copied, so say it in one line before you start: what you move, where ("I'm moving 21 of your 214 calls to a folder named hidden, and I put them back at the end"), and that if this session stops first they move them back by hand. Say again in the result that this is weaker than hiding it themselves, because you know where the file is.
 
 Save your predictions to a file before anything from the hidden part is opened, by you or by anyone. The hidden part is one test of the answer. It is not the work: the findings on everything else still come first.
 

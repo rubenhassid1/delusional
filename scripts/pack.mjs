@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/delusional.zip: the skill as one file to upload in the Claude app
-// (Settings > Capabilities > Skills). The zip holds one folder, delusional/, with SKILL.md at its top.
+// (Customize > Skills > + > Upload a skill). The zip holds one folder, delusional/, with SKILL.md at its top.
 // The app does not fill in $ARGUMENTS or ${CLAUDE_SKILL_DIR}, so both are written out in plain words.
 // No compression and fixed dates: the same files always give the same zip, byte for byte.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync } from 'node:fs';

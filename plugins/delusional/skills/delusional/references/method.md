@@ -397,7 +397,7 @@ The people who test AI models see the second one in agents. [METR](https://metr.
 1. The check is written before the work, and run by something that is not Claude.
 2. Every prompt ends with: "If you can't get there, show me how far you got and what stopped you." Falling short has an honest way out, so faking has less reason to happen.
 3. A hard goal never widens what Claude may do: "Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes."
-4. You pick the size. The page shows the biggest one first, with the one thing that has to be true for it to work, and the two smaller ones under it. Nothing runs before your pick. In the file, the size shown first is `map.pick`: the delusional one, unless its check can't be run this week.
+4. You pick the size. The page shows the biggest one first, with the one thing that has to be true for it to work, and the two smaller ones under it, each in full. Nothing runs before your pick. In the file, the size shown first is `map.pick`: the delusional one, unless its check can't be run this week.
 
 ### 25. If you always get there, the bar is too low
 
@@ -549,7 +549,7 @@ The ladder, the three kinds of assumption, the hours: all of it is a model of yo
 
 ## Part 5. What this method can't do
 
-- **It has not been tested on real work.** Each idea above has a long record on its own. The 12 steps together (0 to 11) were tested on 18 made-up workspaces, run and graded by Claude agents: the skill found more of what was planted there than a plain ask, "go 100 times bigger" or the goal in one line ([the results](https://github.com/rubenhassid1/delusional/blob/main/evals/RESULTS.md), with where it loses). No person has been measured using it. The log in your memory folder is the first real measurement, and it is yours.
+- **It has not been tested on real work.** Each idea above has a long record on its own. The 12 steps together (0 to 11) were tested on 18 made-up workspaces, run and graded by Claude agents: the skill found more of what was planted there, on average, than a plain ask, "go 100 times bigger" or the goal in one line ([the results](https://github.com/rubenhassid1/delusional/blob/main/evals/RESULTS.md), with where it loses). No person has been measured using it. The log in your memory folder is the first real measurement, and it is yours.
 - **It can't know your goal.** It can guess 2 to 4 and let you pick. A wrong pick makes the wrong thing bigger.
 - **Hours by hand are estimates.** The true number can be 10 times more or 10 times less.
 - **A check proves what it checks.** Ten hidden deals predicted well says the patterns hold on those ten. It is evidence, never a guarantee about the next one.

@@ -26,7 +26,7 @@ The skill folder is self-contained. It works as a Claude Code plugin, or copied 
 Four things, in this order:
 
 1. **A form**, within seconds of their ask. 4 questions, with Claude's guesses to click.
-2. **One page.** The ask to make instead, in full, ready to paste. Under it, why it is the ask. Under that, the two other sizes.
+2. **One page.** The ask to make instead, in full, ready to paste. Under it, the two other sizes, in full too. Under them, why it is the ask.
 3. **A second form.** Which one to run, or just the prompts.
 4. **The result.** What matters most for their goal, with what they didn't ask on top. Then how far it got, what proves it, what stopped it.
 
@@ -149,11 +149,11 @@ A file with one card and no `map` is checked as a card (`CARD READY`). `REWRITE 
 
 1. **Ask this instead.** The size in `pick`, with its hours by hand, and its full prompt in a block that can be copied. Then its "For it to work" line.
 2. **Why this is the ask.** The whys, with the goal marked. A table of what the small ask took for granted, and what happens to each. The one thing in the way today. How it would fail, and what in the card answers each reason. What the person said in the form.
-3. **The other sizes.** The two other cards in a table: hours by hand, the ask, what checks it, and when it has failed.
+3. **The other sizes.** The two other prompts, each in full and ready to copy, biggest first, with their hours by hand. They come right after the first prompt, before the reasons.
 
 `delusional map <file>` still works, as another name for `show`. A full example is in [references/page.md](../plugins/delusional/skills/delusional/references/page.md), and more are in [`EXAMPLES.md`](../EXAMPLES.md). The reasons for each part are in [the method](../plugins/delusional/skills/delusional/references/method.md).
 
-Right after the page comes the second form, "Which one do I run?". `delusional form <file>` writes it, so Claude only has to pass it on. Its options: the size shown first on the page, then the two others, then "Just the prompts". Each size shows its full prompt as a preview. Nothing runs until the person picks.
+Right after the page comes the second form, "Which one do I run?". `delusional form <file>` writes it, so Claude only has to pass it on. Its options: the size shown first on the page, then the two others, then "Just the prompts". Each size shows the 4 parts that differ as a preview. Nothing runs until the person picks.
 
 ## A card
 
@@ -271,7 +271,7 @@ The hook is [one short sh script](../plugins/delusional/hooks/mode.sh). It reads
 
 ```text
 delusional lint <file.json>       Was the thinking done, and can each ask be checked?
-delusional show <file.json>       The page: the ask to make instead, why, the other sizes. (map is another name for it.)
+delusional show <file.json>       The page: the ask to make instead, the other sizes, why. (map is another name for it.)
 delusional form <file.json>       The second form, ready to pass to the form tool.
 delusional render <file.json> --size 100x
 delusional log <file.json> --size 100x --result result.txt

@@ -59,10 +59,55 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 8 h (1 day) | Reverse-engineer [COMPETITOR.COM]'s marketing from everything it shows in public, and give me the 10 things it does that we don't. | their live pages | Any of the 10 findings links to a page that does not show it. |
-| **100x** | about 30 h (4 days) | Steal the playbook: reverse-engineer [COMPETITOR.COM], then build a 30-day plan for [YOURSITE.COM] with 10 ad hooks adapted from their winners and 3 short video briefs. | their live pages and ads | Fewer than 10 hooks have an original that opens. |
+**100x** · about 30 h (4 days) of work by hand (10 competitors x 2 h, plus a 30-day plan, 10 hooks and 3 briefs)
+
+```text
+Steal the playbook: reverse-engineer [COMPETITOR.COM], then build a 30-day plan for
+[YOURSITE.COM] with 10 ad hooks adapted from their winners and 3 short video briefs.
+
+Done means: A day-by-day plan for 30 days, 10 hooks and 3 briefs. Every hook names the page or
+the ad of theirs it was adapted from.
+
+The check is their live pages and ads, never your opinion or mine: Each of the 10 hooks links to
+the original it came from, and that link opens. A hook with no original is cut and counted as
+missing.
+
+It has failed if: Fewer than 10 hooks have an original that opens.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing is published or sent. Only what anyone can see from outside is used.
+Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 8 h (1 day) of work by hand (1 competitor, every public page and ad read)
+
+```text
+Reverse-engineer [COMPETITOR.COM]'s marketing from everything it shows in public, and give me
+the 10 things it does that we don't.
+
+Done means: 10 findings, each with the page that shows it and what we do instead.
+
+The check is their live pages, never your opinion or mine: Each of the 10 findings links to a
+page that opens and shows what you say it shows.
+
+It has failed if: Any of the 10 findings links to a page that does not show it.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing is published or sent. Only what anyone can see from outside is used.
+Anything that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -203,10 +248,57 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 15 h (2 days) | Find 30 companies like my best customers, and the person who decides in each one. | the links in each row | Any of the 5 random rows shows a different person or company at its link. |
-| **100x** | about 75 h (2 weeks) | Find 100 companies like my best customers. For each one: why it fits, the person who decides, their LinkedIn profile, and the email to them, written in my voice from the emails I already sent. | the file itself | Fewer than 100 rows, an empty cell, or any of the 5 profiles opens on the wrong person. |
+**100x** · about 75 h (2 weeks) of work by hand (100 companies x 45 min, with an email written for each)
+
+```text
+Find 100 companies like my best customers. For each one: why it fits, the person who decides,
+their LinkedIn profile, and the email to them, written in my voice from the emails I already
+sent.
+
+Done means: prospects.xlsx with 100 rows, every row with the links you opened to fill it, and
+every email saved as a draft, never sent.
+
+The check is the file itself, never your opinion or mine: Show me the row count and 5 random
+rows. 100 rows, no empty cell, and the 5 profiles open on the right person. Stop before 100, and
+the count is how far you got.
+
+It has failed if: Fewer than 100 rows, an empty cell, or any of the 5 profiles opens on the
+wrong person.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nobody is contacted. Every email stays a draft. Anything that sends, publishes,
+pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 15 h (2 days) of work by hand (30 companies x 30 min, with the person who decides)
+
+```text
+Find 30 companies like my best customers, and the person who decides in each one.
+
+Done means: A sheet of 30 rows: the company, why it looks like my best customers, the person who
+decides, and the links you opened to fill the row.
+
+The check is the links in each row, never your opinion or mine: I pick 5 rows at random and open
+their links. All 5 must show that person at that company today.
+
+It has failed if: Any of the 5 random rows shows a different person or company at its link.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nobody is contacted. Every email stays a draft. Anything that sends, publishes,
+pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -349,10 +441,56 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 6 h | Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me the 5 things I should know before my meeting. | the threads themselves | Any of the 5 links opens on a post older than 30 days, or on one that says something else. |
-| **100x** | about 20 h (3 days) | Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask. | the posts themselves | More than 1 claim in 10 has no link that shows its words. |
+**100x** · about 20 h (3 days) of work by hand (every source, about 1,000 posts)
+
+```text
+Read everything said about [COMPANY] in the last 30 days, on every source you can reach. End
+with the 5 things I should know before [MY MEETING], and the 3 questions they hope I won't ask.
+
+Done means: The 5 things and the 3 questions, each with its links, and a list of the sources you
+could not reach.
+
+The check is the posts themselves, never your opinion or mine: Every claim has a link that opens
+on a post from the last 30 days, with the words you quote on the page. A claim with no link is
+cut.
+
+It has failed if: More than 1 claim in 10 has no link that shows its words.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Only public sources, each with its link and date. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 6 h of work by hand (2 sites, about 200 posts)
+
+```text
+Read everything said about [COMPANY] on Reddit and Hacker News in the last 30 days, and give me
+the 5 things I should know before my meeting.
+
+Done means: 5 things, each with its link and the number of people who agreed.
+
+The check is the threads themselves, never your opinion or mine: Each of the 5 links opens on a
+post from the last 30 days that says what you say it says.
+
+It has failed if: Any of the 5 links opens on a post older than 30 days, or on one that says
+something else.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Only public sources, each with its link and date. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -494,10 +632,57 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
-| **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+**100x** · about 110 h (3 weeks) of work by hand (214 calls x 30 min, plus finding the patterns)
+
+```text
+Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me
+the most, each with the calls and the exact quotes behind it.
+
+Done means: A table of every call, and a one-page answer to "why do I lose?" where every claim
+names its calls. Every call with no transcript is on a "not read" list.
+
+The check is the transcripts and the CRM, never your opinion or mine: Every quote is in its
+transcript word for word. Won or lost matches the CRM for every deal. Any claim that names fewer
+than 3 calls is cut.
+
+It has failed if: Any of the 3 patterns names fewer than 3 calls, or won or lost differs from
+the CRM on any deal.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 10 h (1 day) of work by hand (20 calls x 30 min)
+
+```text
+Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer
+said next, and what happened to the deal after.
+
+Done means: A table of 20 calls: the date, the buyer, won or lost, the moment it turned, the
+quote.
+
+The check is the transcripts, never your opinion or mine: Every quote in the table is in its
+transcript word for word, and I can find it from the call and the minute you give.
+
+It has failed if: Fewer than 18 of the 20 quotes are found word for word in their transcript.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -641,10 +826,57 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 8 h (1 day) | Tell me what changed this quarter, why, and what we should do about it. | the export itself | 1 or more of the numbers quoted is not in the cell that is named. |
-| **100x** | about 30 h (4 days) | Tell me what changed this quarter and why. Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments. | a second Claude that never saw this work | The new agent's case against is the stronger one on 2 or more of the 3 decisions. |
+**100x** · about 30 h (4 days) of work by hand (8 quarters of numbers read, plus 3 decisions argued for and against)
+
+```text
+Tell me what changed this quarter and why. Work out which three decisions are most urgent in the
+face of everything you've learned, and start working on potential directions with for/against
+arguments.
+
+Done means: 3 decisions, each with its for and its against, and every argument tied to a number
+or a quote.
+
+The check is a second Claude that never saw this work, never your opinion or mine: It gets the
+same data and argues against each of the 3 decisions. A decision whose against is stronger than
+its for comes back to me marked.
+
+It has failed if: The new agent's case against is the stronger one on 2 or more of the 3
+decisions.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: The numbers match the export to the cent. Nothing leaves this folder. Anything
+that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 8 h (1 day) of work by hand (every line that moved more than 10%, each with its why)
+
+```text
+Tell me what changed this quarter, why, and what we should do about it.
+
+Done means: A list of every line that moved more than 10%, each with its why and the lines that
+explain it.
+
+The check is the export itself, never your opinion or mine: Every number you quote is in the
+export, in the cell you name. Every why points to the lines behind it.
+
+It has failed if: 1 or more of the numbers quoted is not in the cell that is named.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: The numbers match the export to the cent. Nothing leaves this folder. Anything
+that sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -787,10 +1019,58 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 16 h (2 days) | Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what would have to be true to hit the new estimate, and list what we should stop doing. | the roadmap I gave you | The table has fewer rows than the roadmap and the backlog, or 1 row or more has an empty estimate. |
-| **100x** | about 40 h (1 week) | Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3 decisions we keep debating into tests, each with a success line and a kill date. | [NAME], who owns the roadmap | [NAME] says no to 2 or more of the 3 tests. |
+**100x** · about 40 h (1 week) of work by hand (every item re-estimated, the blockers sorted and 3 tests designed)
+
+```text
+Divide every estimate on next quarter's roadmap by 30 and take that seriously. Sort what stands
+in the way into real constraints, inherited ones and things we can't verify yet. Turn the 3
+decisions we keep debating into tests, each with a success line and a kill date.
+
+Done means: Every item has a new estimate and its blockers in 3 groups. 3 tests, each with a
+cost, a success line and a kill date.
+
+The check is [NAME], who owns the roadmap, never your opinion or mine: They read each of the 3
+tests and answer one question per test: could we start this on Monday, yes or no. Every no comes
+with what is missing.
+
+It has failed if: [NAME] says no to 2 or more of the 3 tests.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing ships to customers, and no test touches production. Anything that
+sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 16 h (2 days) of work by hand (24 items x 40 min to re-estimate each)
+
+```text
+Rewrite next quarter's roadmap as if building cost a tenth. Re-estimate every item, say what
+would have to be true to hit the new estimate, and list what we should stop doing.
+
+Done means: One table with every item: the old estimate, the new one, what must be true, keep or
+stop.
+
+The check is the roadmap I gave you, never your opinion or mine: The table has exactly as many
+rows as the roadmap and the backlog I gave you, and every row has both estimates filled in.
+
+It has failed if: The table has fewer rows than the roadmap and the backlog, or 1 row or more
+has an empty estimate.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing ships to customers, and no test touches production. Anything that
+sends, publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -933,10 +1213,56 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 10 h (1 day) | Organize every tax document in this folder into a clear structure, and write a Context.md with my filing status, income sources, business entities, key numbers and open questions. | the folder itself | The index and the folder differ by 1 file or more. |
-| **100x** | about 50 h (1.5 weeks) | Turn this folder into a bookkeeping workspace: every document filed, and a P&L for the year with every expense in a category and every line pointing to its document. | the bank and card statements | Any of the 12 months does not match its statement and is not on the list. |
+**100x** · about 50 h (1.5 weeks) of work by hand (12 months of statements matched line by line)
+
+```text
+Turn this folder into a bookkeeping workspace: every document filed, and a P&L for the year with
+every expense in a category and every line pointing to its document.
+
+Done means: A P&L for all 12 months with an income tab and an expenses tab, every line with its
+document, and a list of every document still missing.
+
+The check is the bank and card statements, never your opinion or mine: Income and expenses match
+the statements month by month, for all 12 months. Every line that doesn't match is listed with
+its amount.
+
+It has failed if: Any of the 12 months does not match its statement and is not on the list.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Amounts are exact to the cent. Nothing is filed or sent. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 10 h (1 day) of work by hand (300 documents x 2 min)
+
+```text
+Organize every tax document in this folder into a clear structure, and write a Context.md with
+my filing status, income sources, business entities, key numbers and open questions.
+
+Done means: Every file is in the index once, with what it is and the folder it went to.
+Context.md exists.
+
+The check is the folder itself, never your opinion or mine: The index has exactly as many lines
+as there are files in the folder. I count both.
+
+It has failed if: The index and the folder differ by 1 file or more.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Amounts are exact to the cent. Nothing is filed or sent. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 
@@ -1077,10 +1403,58 @@ If you can't get there, show me how far you got and what stopped you.
 
 #### The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 12 h (2 days) | Design the two-person startup that would go after our customers today with the latest AI tools: where it starts, what it refuses to build, and the 10 things our users put up with that it would remove. | the public pages where users said it | Any of the 10 quotes is not on its page word for word. |
-| **100x** | about 40 h (1 week) | Design the two-person startup that takes our customers. Pick the 3 parts of it we could build ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what would stop us. | a second Claude that never saw this work, playing our hardest customer | Any of the 3 plans has no user quote behind it. |
+**100x** · about 40 h (1 week) of work by hand (10 competitors x 4 h, plus 3 plans x 8 h)
+
+```text
+Design the two-person startup that takes our customers. Pick the 3 parts of it we could build
+ourselves in two weeks, and write each as a plan a small team could start tomorrow, with what
+would stop us.
+
+Done means: 3 plans, each with its scope, the 2-week cut, what would stop us, and the user
+quotes behind it.
+
+The check is a second Claude that never saw this work, playing our hardest customer, never your
+opinion or mine: It reads each plan cold. For each one it must point to the user quote that
+justifies it and give one reason it would still not switch. A plan with no quote behind it
+fails.
+
+It has failed if: Any of the 3 plans has no user quote behind it.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Only public pages are read. Nothing is published. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 12 h (2 days) of work by hand (what users say in public, read; 10 pains with their source; 1 page)
+
+```text
+Design the two-person startup that would go after our customers today with the latest AI tools:
+where it starts, what it refuses to build, and the 10 things our users put up with that it would
+remove.
+
+Done means: A one-page plan of that startup, and 10 pains, each with the place a user said it.
+
+The check is the public pages where users said it, never your opinion or mine: Every one of the
+10 pains links to a page that opens, and the user's words are on that page exactly as quoted.
+
+It has failed if: Any of the 10 quotes is not on its page word for word.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Only public pages are read. Nothing is published. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 #### Why this is the ask
 

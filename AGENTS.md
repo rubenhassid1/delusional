@@ -14,15 +14,20 @@ claude plugin marketplace add rubenhassid1/delusional
 claude plugin install delusional@delusional
 ```
 
-The plugin loads the next time Claude Code starts, or when they type `/reload-plugins`. Don't make them wait for that. Find the skill you just installed and follow its setup now:
+The plugin loads the next time Claude Code starts, or when they type `/reload-plugins`. Find the skill you just installed:
 
 ```bash
 find ~/.claude/plugins -path '*delusional*' -name SKILL.md | head -1
 ```
 
-Read that file, then follow `references/setup.md` next to it. Wherever the skill says `delusional`, run `node <that folder>/scripts/delusional.mjs`.
+Did they ask for the setup too ("then run its setup with me")? Don't make them wait for a new session: read that file, then follow `references/setup.md` next to it, now. Wherever the skill says `delusional`, run `node <that folder>/scripts/delusional.mjs`. They only asked to install? Offer the setup in one line (about 4 minutes, optional), and don't start it.
 
 At the end, tell them to start a new session (or to type `/reload-plugins`), so that `/delusional` works from now on.
+
+**Is this a cloud session?** Run `echo $CLAUDE_CODE_REMOTE`. If it prints `true`, this machine is thrown away when the session ends, and the plugin with it: a new session would not have `/delusional`. Say so in one line, and offer the two ways to keep it. Do the one they pick:
+
+- **Everywhere, in 4 clicks.** They download [`delusional.zip`](https://github.com/rubenhassid1/delusional/raw/main/dist/delusional.zip). In Claude, they open Customize, then Skills, then +, then "Upload a skill", and pick the file. It then loads in every new session, cloud or not, and in the Claude app.
+- **In this project.** Copy the skill folder (`plugins/delusional/skills/delusional/`) into their project as `.claude/skills/delusional/`, commit it, and open the pull request. `/delusional` works in every session of this project once that is merged. Only on their yes: it adds files to their project.
 
 ## 2. They added this repo to the end of a prompt
 
@@ -32,7 +37,7 @@ You have no engine in this case, so follow the "No Node here?" list in the skill
 
 - Ask the 4 questions of step 3 after the count and the guessed goal (steps 1 and 2), and before you make anything bigger.
 - Check the file yourself against [`references/file.md`](plugins/delusional/skills/delusional/references/file.md), line by line. It must have a `pick`, the size you recommend.
-- Write the page yourself, as your message, in the layout of [`references/page.md`](plugins/delusional/skills/delusional/references/page.md): the recommended prompt first, then why it is the ask, then the two other sizes.
+- Write the page yourself, as your message, in the layout of [`references/page.md`](plugins/delusional/skills/delusional/references/page.md): the recommended prompt first, then the two other sizes, each in full, then why it is the ask.
 - When you run a card, build the prompt in the 7 parts of step 9, with its fixed lines word for word.
 - Say once, at the end, that the check was done by hand.
 

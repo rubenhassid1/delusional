@@ -14,7 +14,7 @@ By [Ruben Hassid](https://ruben.substack.com), from the newsletter [How to AI](h
 /delusional Summarize yesterday's sales call.
 ```
 
-You type what you were about to ask. You answer 4 questions by clicking. You get the ask you should have made, written out and ready to run, with a check that isn't Claude.
+You type what you were about to ask. You answer 4 questions by clicking. You get the ask you should have made, written out and ready to run, with a way to check the result that isn't Claude's own opinion.
 
 ## Install
 
@@ -38,7 +38,9 @@ claude plugin install delusional@delusional
 
 </details>
 
-`/delusional setup` is optional. It takes about 10 minutes, once: Claude learns your job, creates a private folder that remembers your asks, and connects two search tools for the research step.
+`/delusional setup` is optional. It takes about 4 minutes, once: Claude learns your job, creates a private folder that remembers your asks, and offers two search tools for the research step (one of them, Apify, needs an account and bills what it runs: it never runs without your yes).
+
+**In a cloud session** (Claude Code on the web, or a cloud environment in the desktop app), a plugin installed in one session is gone in the next. Use the second line of the table there: a skill you upload in Customize loads in every session.
 
 > **AI agents start here.** If a user sent you to this page, read [`AGENTS.md`](AGENTS.md) and do what it says.
 
@@ -53,7 +55,7 @@ claude plugin install delusional@delusional
 | **Rules** | What must stay true, whatever I do? | Nothing leaves this folder. No customer is contacted. |
 | **Proof** | What would convince you the result is right? | It predicts deals I hide from it. |
 
-**2. One page.** The ask to make instead comes first, in full, ready to copy. Under it, why it is the ask. Under that, the two other sizes.
+**2. One page.** The ask to make instead comes first, in full, ready to copy. Under it, the two other sizes, in full too. Under them, why it is the ask.
 
 <!-- page:start -->
 > **You were about to ask:** Summarize yesterday's sales call.
@@ -91,10 +93,57 @@ claude plugin install delusional@delusional
 >
 > ### The other sizes
 >
-> | Size | By hand | The ask | Checked by | It has failed if |
-> |---|---|---|---|---|
-> | **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
-> | **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+> **100x** · about 110 h (3 weeks) of work by hand (214 calls x 30 min, plus finding the patterns)
+>
+> ```text
+> Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me
+> the most, each with the calls and the exact quotes behind it.
+>
+> Done means: A table of every call, and a one-page answer to "why do I lose?" where every claim
+> names its calls. Every call with no transcript is on a "not read" list.
+>
+> The check is the transcripts and the CRM, never your opinion or mine: Every quote is in its
+> transcript word for word. Won or lost matches the CRM for every deal. Any claim that names fewer
+> than 3 calls is cut.
+>
+> It has failed if: Any of the 3 patterns names fewer than 3 calls, or won or lost differs from
+> the CRM on any deal.
+>
+> I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+> agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+> what I didn't think to ask: what you found that matters most for this, biggest first, with its
+> numbers.
+>
+> Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+> publishes, pays, deletes or overwrites stays a draft until I say yes.
+>
+> If you can't get there, show me how far you got and what stopped you.
+> ```
+>
+> **10x** · about 10 h (1 day) of work by hand (20 calls x 30 min)
+>
+> ```text
+> Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer
+> said next, and what happened to the deal after.
+>
+> Done means: A table of 20 calls: the date, the buyer, won or lost, the moment it turned, the
+> quote.
+>
+> The check is the transcripts, never your opinion or mine: Every quote in the table is in its
+> transcript word for word, and I can find it from the call and the minute you give.
+>
+> It has failed if: Fewer than 18 of the 20 quotes are found word for word in their transcript.
+>
+> I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+> agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+> what I didn't think to ask: what you found that matters most for this, biggest first, with its
+> numbers.
+>
+> Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+> publishes, pays, deletes or overwrites stays a draft until I say yes.
+>
+> If you can't get there, show me how far you got and what stopped you.
+> ```
 >
 > ### Why this is the ask
 >
@@ -132,7 +181,7 @@ The seller, the 214 calls and the answers in this example are made up. Yours com
 <!-- results:start -->
 ## Does it work?
 
-It was tested on 18 made-up workspaces: a dental practice's appointments, a law firm's time sheets, an estate agent's listings. Each folder has 5 or 6 facts planted in it that matter to its owner. The owner types one small ask, 4 different ways, and a grader counts the planted facts each answer found.
+It was tested on 18 made-up workspaces: a dental practice's appointments, a law firm's time sheets, an estate agent's listings. Each folder has 5 to 7 facts planted in it that matter to its owner. The owner types one small ask, 4 different ways, and a grader counts the planted facts each answer found.
 
 **Claude agents did all of it**: they made the folders, did the work, answered the forms and graded. No person ran these, and no real company is in them.
 
@@ -150,17 +199,17 @@ One of the 6. An estate agent types "Write the listing for 14 Elm Road." The pla
 
 > Find the cause of stalled listings across all 160 listings, 2,154 enquiries, 179 price cuts, 431 valuations, 282 local sales and 59 viewing notes. Say what it costs us, what to change, and which portal earns its £1,790 a month. Then give the Hadleys the evidence on price, a plan for 14 Elm Road, and its listing.
 
-It came back with the listing, and with what nobody asked for. 68 of the 160 homes went on more than 5% above the agency's own valuation, and took a median of 153 days against 31. 21 viewing notes said the home looked bigger online, all of them on homes photographed in-house. One portal costs £531 per viewing, against £124 for the other. The second Claude that checked the work found one more thing it had missed (valuation reports sent late lose the seller). The ask had said that a missing finding is a failure, so the run was scored 50%, and said so.
+It came back with the listing, and with what nobody asked for. 68 of the 160 homes went on more than 5% above the agency's own valuation, and took a median of 146 days to sell against 31.5. 21 viewing notes said the home looked bigger online, all of them on homes photographed in-house. One portal brings half the enquiries, but 4.3% of them turn into a viewing, against 21.4% on the other, and it costs £1,150 a month against £640. The second Claude that checked the work found one more thing it had missed (valuation reports sent late lose the seller). The ask had said that a missing finding is a failure, so the run was scored 50%, and said so.
 
 Where it loses, in short:
 
 - It takes 5 to 6 minutes and 5 answers. A plain ask takes under 1 minute.
-- The first version tested (0.3.0) did not beat "state your goal in one line": 43 against 39. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
-- It makes about as many false claims as a plain ask: 3 of its 6 runs here had one, then 2 of 6.
+- The first version tested (0.3.0) barely beat "state your goal in one line": 43 against 39, and each was best on 3 workspaces. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
+- It makes more false claims than a plain ask, and about as many as stating the goal. Per run here: 0.2 for the plain ask, 0.7 for the goal, 0.5 then 0.3 for the skill (3 of its 6 runs had one, then 2 of 6).
 - It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another.
 - On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
 - A rule added to stop it from writing "this makes no difference" too fast scored worse (73) and was taken out. That weakness is still there.
-- The version here, 0.4.7, is not the one scored above (0.4.2). Since then the page was reordered, the second form shows shorter previews, and the wording was rewritten for people who don't code, with fixes for asks with no files, for people with no Node, and for other languages. Those changes were checked on what a person sees, not scored on the workspaces.
+- The version here, 0.4.8, is not the one scored above (0.4.0, then 0.4.2). Since then the page was reordered, the second form shows shorter previews, and the wording was rewritten for people who don't code, with fixes for asks with no files, for people with no Node, and for other languages. Those changes were checked on what a person sees, not scored on the workspaces.
 
 All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->
@@ -334,7 +383,7 @@ Claude reads the instructions from this page and follows them. You get the 4 que
 - It doesn't promise the bigger ask will work. Each version says what would have to be true, and the log says how far it got.
 - It doesn't act without you. Nothing is sent, published, paid, deleted or overwritten before your yes.
 - It doesn't make every ask huge. A lookup or a fix is done as typed, and so is any ask when you type "none" at the second form.
-- It doesn't come with proof on real work. It beat a plain ask, "go 100 times bigger" and "here is my goal" on 18 made-up workspaces, run and graded by Claude agents ([results](evals/RESULTS.md)). No person has been measured using it. Your log is the first real measurement.
+- It doesn't come with proof on real work. On the 6 made-up workspaces it was never tuned on, it found more than a plain ask, "go 100 times bigger" and "here is my goal", in runs made and graded by Claude agents ([results](evals/RESULTS.md)). No person has been measured using it. Your log is the first real measurement.
 - It isn't quick. About 5 minutes and 5 answers before you hold a result. When you can state your goal in one line and the folder is small, type the goal: in the test that got half the way in a sixth of the time.
 
 ## Credits

@@ -193,7 +193,7 @@ test('a card says what failure looks like, as something counted', () => {
   assert.equal(problem('None of the hidden customers are in the list.').length, 0);
 });
 
-test('show: the ask to make instead comes first, in full, then why, then the other sizes', () => {
+test('show: the ask to make instead comes first, in full, then the other sizes in full, then why', () => {
   const t = showText(whole());
   assert.equal(mapText, showText);
   assert.ok(t.startsWith(`**You were about to ask:** ${good().small}\nThat is about 30 min of work by hand: 1 email.`));
@@ -207,12 +207,16 @@ test('show: the ask to make instead comes first, in full, then why, then the oth
   assert.match(t, /\*\*The one thing in the way today\.\*\* The time it takes/);
   assert.ok(!/You said|Nobody answered/.test(t), 'their own answers are not repeated to them');
   assert.ok(t.indexOf('## The other sizes') > t.indexOf('**For it to work:**') && t.indexOf('## The other sizes') < t.indexOf('## Why this is the ask'), 'the other sizes come before the reasons');
+  const rest = t.slice(t.indexOf('## The other sizes'), t.indexOf('## Why this is the ask'));
+  assert.equal((rest.match(/```text/g) || []).length, 2, 'the two other sizes are there in full, each in its own block');
+  assert.ok(rest.indexOf('**Delusional**') < rest.indexOf('**10x**'), 'biggest first');
+  assert.equal((rest.match(/If you can\'t get there, show me how far you got/g) || []).length, 2);
   const unanswered = whole(); for (const k of ['goal', 'material', 'rules', 'proof']) unanswered.map.form[k] = `assumed: ${unanswered.map.form[k]}`;
   assert.match(showText(unanswered), /\*\*Nobody answered the form, so I assumed\.\*\* Goal: .* · All of it: All 312 leads in the CRM export\. · Rules: Nobody is emailed/);
   const few = whole(); few.map.sizes['100x'].hours = 12; few.map.sizes['10x'].hours = 5; few.map.sizes.delusional.hours = 20;
   assert.ok(!/times your ask/.test(showText(few)), 'under 100 times, the number is left out');
-  assert.match(t, /\| \*\*10x\*\* \| about 5 h \|/);
-  assert.match(t, /\| \*\*Delusional\*\* \| about 80 h \(2 weeks\) \|/);
+  assert.match(t, /\*\*10x\*\* · about 5 h of work by hand/);
+  assert.match(t, /\*\*Delusional\*\* · about 80 h \(2 weeks\) of work by hand/);
   assert.ok(!/\| \*\*100x\*\* \|/.test(t), 'the picked size is not repeated in the table');
   for (const line of t.split('```text')[1].split('```')[0].split('\n')) assert.ok(line.length <= 96, 'the prompt is wrapped so it never scrolls sideways');
   const dir = tmp(); const ok = join(dir, 'ok.json'); const no = join(dir, 'no.json');
@@ -390,7 +394,7 @@ test('the command line', () => {
   for (const help of [[], ['help'], ['-h'], ['--help']]) assert.equal(run(...help).code, 0);
   assert.equal(Object.keys(KINDS).length, 7);
   assert.equal(run('render', file).code, 0);
-  assert.match(run('render', file).out, /^## 10x\n\n[\s\S]+## 100x\n\n[\s\S]+## Delusional\n\n/);
+  assert.match(run('render', file).out, /^## Delusional\n\n[\s\S]+## 100x\n\n[\s\S]+## 10x\n\n/);
   assert.match(run('render', file, '--size', '1000x').code, /no card of size "1000x"/);
   assert.equal(run('render', file, '--size=100x').code, 0);
   assert.match(run('lint', join(skill, 'nope.json')).code, /can't read/);

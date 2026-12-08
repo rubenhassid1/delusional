@@ -262,12 +262,12 @@ export function showText(input) {
   out.push(`**${NAME[picked.size] || picked.size}** · ${by(picked.size)} (${text(obj(sizes[picked.size]).basis)})${ratio >= 100 ? ` · about ${times(ratio)} times your ask` : ''}`, '');
   out.push('```text', wrap(render(picked)), '```', '');
   out.push(`**For it to work:** ${text(picked.true_if)}`, '');
-  // What they need to choose comes before the reasons: the two other sizes.
-  const others = SIZES.map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
-  if (others.length) {
-    out.push('## The other sizes', '', '| Size | By hand | The ask | Checked by | It has failed if |', '|---|---|---|---|---|');
-    for (const c of others) out.push(`| **${NAME[c.size]}** | about ${hoursText(hours(c.size))} | ${cell(c.ask)} | ${cell(obj(c.check).by)} | ${cell(c.fails_if)} |`);
-    out.push('');
+  // The two other sizes, each in full and ready to copy, biggest first, before the reasons.
+  const others = [...SIZES].reverse().map((s) => cards.find((c) => c.size === s)).filter((c) => c && c !== picked);
+  if (others.length) out.push('## The other sizes', '');
+  for (const c of others) {
+    out.push(`**${NAME[c.size]}** · ${by(c.size)} (${text(obj(sizes[c.size]).basis)})`, '');
+    out.push('```text', wrap(render(c)), '```', '');
   }
   out.push('## Why this is the ask', '');
   out.push('**What your ask is for.** Each line is the reason for the one before it.', '');
@@ -309,7 +309,7 @@ export function formInput(input) {
   });
   return { questions: [{ question: 'Which one do I run?', header: 'Run', multiSelect: false, options: [
     option(picked), ...rest.map(option),
-    { label: 'Just the prompts', description: 'All three, ready to paste in a new chat. Nothing runs.' },
+    { label: 'Just the prompts', description: 'Nothing runs. All three are above, ready to copy.' },
   ] }] };
 }
 
@@ -531,8 +531,8 @@ export function main(argv, print = console.log) {
     case 'render': {
       const input = readCards(f._[0]);
       if (isSet(input) && !lint(input).ready) { print(lintReport(lint(input))); return 1; }
-      if (isSet(input) && (!f.size || f.size === true)) { // no size: all three, smallest first
-        for (const c of SIZES.map((s) => cardsOf(input).find((x) => x.size === s))) print(`## ${NAME[c.size]}\n\n${render(c)}\n\nOpen it in Claude Code: ${link(render(c))}\n`);
+      if (isSet(input) && (!f.size || f.size === true)) { // no size: all three, biggest first
+        for (const c of [...SIZES].reverse().map((s) => cardsOf(input).find((x) => x.size === s))) print(`## ${NAME[c.size]}\n\n${render(c)}\n\nOpen it in Claude Code: ${link(render(c))}\n`);
         return 0;
       }
       const card = pick(input, f.size);

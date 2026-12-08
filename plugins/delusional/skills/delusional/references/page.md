@@ -41,10 +41,57 @@ If you can't get there, show me how far you got and what stopped you.
 
 ## The other sizes
 
-| Size | By hand | The ask | Checked by | It has failed if |
-|---|---|---|---|---|
-| **10x** | about 10 h (1 day) | Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer said next, and what happened to the deal after. | the transcripts | Fewer than 18 of the 20 quotes are found word for word in their transcript. |
-| **100x** | about 110 h (3 weeks) | Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me the most, each with the calls and the exact quotes behind it. | the transcripts and the CRM | Any of the 3 patterns names fewer than 3 calls, or won or lost differs from the CRM on any deal. |
+**100x** · about 110 h (3 weeks) of work by hand (214 calls x 30 min, plus finding the patterns)
+
+```text
+Read every sales call I ever recorded and tell me why I lose deals: the 3 patterns that cost me
+the most, each with the calls and the exact quotes behind it.
+
+Done means: A table of every call, and a one-page answer to "why do I lose?" where every claim
+names its calls. Every call with no transcript is on a "not read" list.
+
+The check is the transcripts and the CRM, never your opinion or mine: Every quote is in its
+transcript word for word. Won or lost matches the CRM for every deal. Any claim that names fewer
+than 3 calls is cut.
+
+It has failed if: Any of the 3 patterns names fewer than 3 calls, or won or lost differs from
+the CRM on any deal.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
+
+**10x** · about 10 h (1 day) of work by hand (20 calls x 30 min)
+
+```text
+Read my last 20 sales calls and find the moment each deal turned: what I said, what the buyer
+said next, and what happened to the deal after.
+
+Done means: A table of 20 calls: the date, the buyer, won or lost, the moment it turned, the
+quote.
+
+The check is the transcripts, never your opinion or mine: Every quote in the table is in its
+transcript word for word, and I can find it from the call and the minute you give.
+
+It has failed if: Fewer than 18 of the 20 quotes are found word for word in their transcript.
+
+I'm giving you the goal, not the steps. Find the way yourself, and use everything you have: more
+agents, code, the web, and the time it takes. Go through all of it, not a sample. And tell me
+what I didn't think to ask: what you found that matters most for this, biggest first, with its
+numbers.
+
+Whatever you do: Nothing leaves this folder. No customer is contacted. Anything that sends,
+publishes, pays, deletes or overwrites stays a draft until I say yes.
+
+If you can't get there, show me how far you got and what stopped you.
+```
 
 ## Why this is the ask
 

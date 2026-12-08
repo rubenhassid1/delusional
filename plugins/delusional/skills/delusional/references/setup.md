@@ -1,6 +1,6 @@
 # Setup
 
-Run this once, with the user. It takes about 10 minutes. Do one step at a time, and say in one line what each step is for before you do it.
+Run this once, with the user. It takes about 4 minutes. Do one step at a time, and say in one line what each step is for before you do it.
 
 ## 1. The memory folder
 
@@ -20,7 +20,7 @@ delusional init
 
 It creates `~/my-delusional` with `me.md` (who they are), `asks.jsonl` (every ask and how far it got), `mode` and a short `README.md`.
 
-In a cloud session the home folder doesn't last. There, create a `.delusional` folder in the project first (`mkdir .delusional`), then run `delusional init`: the engine uses that folder when it exists. Commit it with the project only if the project is private and theirs alone. Otherwise add `.delusional/` to the project's `.gitignore` and tell them it won't outlive the session. Skip step 3 in both cases.
+In a cloud session the home folder doesn't last. There, create a `.delusional` folder in the project first (`mkdir .delusional`), then run `delusional init`: the engine uses that folder when it exists. It lasts only if it is saved with the project, so ask: "Do you want your answers saved in this project, so the next session remembers them?" Offer it only if the project is private and theirs alone, and commit it only on yes. Otherwise change nothing in their project, and tell them it won't outlive the session. Skip step 3 in both cases.
 
 ## 2. Who they are
 
@@ -38,9 +38,11 @@ Write their answers in their own words. Show them `me.md` and ask if it is true.
 
 ## 3. Keep it private, and keep it
 
-Ask: "Do you want this folder saved as a private repo on your GitHub, so it follows you to another computer?"
+First run `gh auth status`, without a word about it. If `gh` is missing or signed out, don't ask: say in one line that the folder lives on this computer only, and go to step 4.
 
-Only on yes, and only if `gh auth status` says they are signed in:
+Signed in? Ask: "Do you want this folder saved as a private repo on your GitHub, so it follows you to another computer?"
+
+Only on yes:
 
 ```bash
 d="$(delusional home)" && [ -n "$d" ] && cd "$d" && git init -q && git add . && git commit -q -m "My delusional asks" && gh repo create my-delusional --private --source . --push
@@ -48,7 +50,7 @@ d="$(delusional home)" && [ -n "$d" ] && cd "$d" && git init -q && git add . && 
 
 From then on, the skill commits and pushes this folder after every ask it logs.
 
-Private, always. `me.md` and `asks.md` describe their work. If `gh` is missing or signed out, skip this and say the folder lives on this computer only.
+Private, always. `me.md` and `asks.jsonl` describe their work.
 
 ## 4. The research tools
 
@@ -88,4 +90,4 @@ On yes: `delusional mode on`. It starts with their next session.
 
 - Where the memory folder is, and whether it is on GitHub.
 - Which research tools are connected.
-- "Start a new session, then type /delusional and what you were about to ask." (A plugin installed during this session loads in the next one.)
+- "Start a new session, then type /delusional and what you were about to ask." (A plugin installed during this session loads in the next one.) In a cloud session (`echo $CLAUDE_CODE_REMOTE` prints `true`) that is not true: the plugin is gone when the session ends. Say so, and offer the two ways to keep it that are in the repo's `AGENTS.md`, case 1.
