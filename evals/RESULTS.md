@@ -23,7 +23,7 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 (the one in this repo) on 8 December. The three other ways of asking were run once. One run per cell.
+The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.4, has the same skill text as 0.4.2 (why is in section 3). The three other ways of asking were run once. One run per cell.
 
 | | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
 |---|---|---|---|---|---|
@@ -76,13 +76,30 @@ These 12 are the workspaces the changes were made from, so the 67 is not a fair 
 
 Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESULTS.md), [0.4.0](results/round4/RESULTS.md).
 
+## 3. A change that was tried, measured, and taken out
+
+On the sales workspace, version 0.4.2 wrote that a competitor "doesn't predict the outcome" after one count. So version 0.4.3 added two rules: "it makes no difference" takes 3 counts, not 1, and the findings are put together at the end (how do cases with none of them end, against cases with two or more).
+
+It was run on the same 8 workspaces. It did worse.
+
+| | 0.4.2 | 0.4.3 |
+|---|---|---|
+| The 6 fresh workspaces, score, mean | 82 | 73 |
+| Best score on a workspace (of 6) | 4, 1 tied, 1 lost | 4, 2 lost |
+| False claims per run | 0.3 | 0.5 |
+| Sales | 25 | 0 |
+| Recruiting | 73 | 73 |
+| Minutes, mean (the 6) | 5.6 | 4.6 |
+
+One run per cell, so 9 points may be the spread and not the rules. But nothing in it says the rules helped, and the sales run they were written for found none of the 5 planted reasons. Both rules were removed. [Page](results/heldout3/RESULTS.md).
+
 ## Where it loses
 
 - **It is slower and it asks more.** About 5 to 6 minutes and 5 questions, against under 1 minute and 1 question for a plain ask. On the 6 fresh workspaces, typing the goal got half the score in a sixth of the time.
 - **It is not more careful with claims.** About 0.5 false claims per run, in the same range as the other ways. A false claim here is a sentence that contradicts a planted fact. The second Claude catches wrong numbers. It did not catch a wrong reading. Version 0.4.2 adds a rule for that (the second Claude reads each main finding as a sentence, and names any that says more than its count shows). With it, 2 of the 6 fresh runs had a false claim, against 3 of 6 before. Six runs can't tell those apart.
-- **It says "this makes no difference" too fast.** On the sales workspace, version 0.4.2 counted that a competitor shows up in as many won deals as lost ones, and wrote that the competitor doesn't predict the outcome. It does, once you also look at whether a security document was sent: a second count the run never made. Both of its false claims on that workspace are of this kind.
+- **It says "this makes no difference" too fast.** On the sales workspace, version 0.4.2 counted that a competitor shows up in as many won deals as lost ones, and wrote that the competitor doesn't predict the outcome. It does, once you also look at whether a security document was sent: a second count the run never made. Both of its false claims on that workspace are of this kind. The rule written to fix it did not (section 3). This is not fixed.
 - **Few cases, and a part hidden.** On the sales workspace (38 closed deals) version 0.4.0 hid 12 deals to test itself, and then found none of the 5 planted reasons: 0, against 42 for stating the goal. A rule was added after that run: no hidden part under 100 finished cases. The 3 workspaces it touches were run again: sales 42 (was 0), finance 85 (was 69), recruiting 33 (was 33). [Page](results/round5/RESULTS.md). Version 0.4.1 is 0.4.0 plus that rule.
-- **Sales and recruiting, three runs each.** Sales: 0, then 42, then 25 with version 0.4.2, against 42 for stating the goal. It has never won there. Recruiting: 33, 33, then 73 with version 0.4.2, against 67 for stating the goal (on that last run the two grading passes disagreed on one fact).
+- **Sales and recruiting.** Sales: 0, then 42, then 25 with version 0.4.2, against 42 for stating the goal. It has never won there in 4 runs (the fourth is in section 3). The folder holds 38 closed deals and several real patterns, and each run finds different ones. Recruiting: 33, 33, then 73 with version 0.4.2, against 67 for stating the goal (on that last run the two grading passes disagreed on one fact).
 - **A yes-or-no ask.** One run of an earlier version answered "Does this contract let us cancel?" as typed, with no form: 8, against 85 when it ran the steps. The wording was fixed and the next run scored 85.
 - **The run-to-run spread is large.** The same workspace gave 85 and then 62 (sponsors), 33 and then 73 (recruiting), 42 and then 25 (sales), between two close versions of the skill. One run per cell is thin.
 
@@ -92,7 +109,7 @@ Pages: [0.3.0](results/round2/RESULTS.md), [between the two](results/round3/RESU
 - **The workspaces are made up by the same kind of model that is tested.** A planted pattern is cleaner than a real one. Real folders are messier and bigger.
 - **The 6 fresh workspaces were asked for by the same session that changed the skill.** The request said: plant at least one fact in free text worded differently each time, and one that needs two files. That is what version 0.4.0 tells Claude to look for. The agents that wrote them never saw the skill, but the request was not blind.
 - **The score counts planted facts found.** It does not count whether the email was good, or whether the plan would work.
-- **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces), 2 items in 48 runs (the 12), and 1 item in the 8 runs of version 0.4.2.
+- **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces), 2 items in 48 runs (the 12), 1 item in the 8 runs of version 0.4.2, and 0 items in the 8 runs of version 0.4.3.
 - **18 workspaces, 1 run per cell** (2 for the skill on the 6 fresh ones). A difference smaller than the spread above is not a difference.
 - **The research step barely ran.** The test machine's network rules refused most of the pages the skill tried to open. Only 3 of its 18 runs ended with a source on the page. So the bars came from arithmetic on the person's own files, and the research step is not tested here.
 - **Sonnet only.** No other model was tested.

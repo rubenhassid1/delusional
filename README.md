@@ -146,7 +146,7 @@ On the 6 workspaces the skill was never tuned on:
 | + "Go 100 times bigger, and do everything in your power." | 10 | 1.2 |
 | + the goal, in one line | 43 | 0.9 |
 | `/delusional` + the small ask, first run | **86** | 5.1 |
-| `/delusional` + the small ask, second run (this version) | **82** | 5.6 |
+| `/delusional` + the small ask, second run (this version's text) | **82** | 5.6 |
 
 One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
 
@@ -160,7 +160,8 @@ Where it loses, in short:
 - The first version tested (0.3.0) did not beat "state your goal in one line": 43 against 39. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
 - It makes about as many false claims as a plain ask: 3 of its 6 runs here had one, then 2 of 6.
 - It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another.
-- On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 3 times out of 3.
+- On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
+- A rule added to stop it from writing "this makes no difference" too fast scored worse (73) and was taken out. That weakness is still there.
 
 All of it, with every run and what these numbers can't show: **[RESULTS.md](evals/RESULTS.md)** · **[the 18 runs](evals/RUNS.md)** · [how the test is built](evals/README.md).
 <!-- results:end -->
