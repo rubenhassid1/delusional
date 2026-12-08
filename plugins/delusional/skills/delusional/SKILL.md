@@ -197,6 +197,8 @@ delusional show <file.json>
 
 What a command prints is in a tool result, and they can't see tool results. So write the page out yourself, as your message, exactly as the engine printed it: it is Markdown, so no code block around it, and no sentence before it. A page they never saw is the whole skill skipped. After it, one line each, only those that apply: the best finding from the research with its link; any `note:` from the engine in plain words; "I saw how these ended" if step 1 went wrong.
 
+No engine? This step still happens, and so does the page. Check the file against [references/file.md](references/file.md). Then write the page as your message, in the layout of [references/page.md](references/page.md): the picked size's prompt first, in full, in the 7 parts of step 9. Never go to the second form before the page is on their screen.
+
 ### 8. The second form
 
 In the same turn, right after the page is written out:
@@ -207,7 +209,7 @@ delusional form <file.json>
 
 It prints the input of one `AskUserQuestion` call: "Which one do I run?", with the size in `map.pick` first, the two others, and "Just the prompts". Each size previews its prompt in full. Pass it as it is. They can type instead: another wording, or "none".
 
-No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the prompt in all 7 parts.
+No engine? Write that form yourself: header `Run`, the picked size first with "(Recommended)", each `description` the hours and what checks it, each `preview` the prompt in all 7 parts. A size with an empty `preview` is a size they pick blind.
 
 - A size: go to step 9.
 - "Just the prompts": run `delusional render <file.json>`, print what it prints, and stop. Log nothing.

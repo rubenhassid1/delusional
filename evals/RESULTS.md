@@ -23,7 +23,7 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.4, has the same skill text as 0.4.2 (why is in section 3). The three other ways of asking were run once. One run per cell.
+The skill was run on them twice: version 0.4.0 on 7 December, then version 0.4.2 on 8 December. The version in this repo, 0.4.5, has the same skill text as 0.4.2, plus 4 lines that only apply when the engine is missing (why is in section 3 and in "Other tests"). The three other ways of asking were run once. One run per cell.
 
 | | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 |
 |---|---|---|---|---|---|
@@ -117,5 +117,5 @@ One run per cell, so 9 points may be the spread and not the rules. But nothing i
 ## Other tests
 
 - **Does it start when it should?** 24 lines typed with no slash command, 12 where the skill should start ("10x this ask: find me 5 leads") and 12 where it should not ("Summarize yesterday's sales call."): 24 of 24 right, 1 run per line. [results/trigger-sonnet.md](results/trigger-sonnet.md).
-- **Does it still work with something missing?** With no engine (no Node) and with no form tool, on a small pilot workspace: both showed the 4 questions, the page and the result, after one fix.
+- **Does it still work with something missing?** With no engine (no Node) and with no form tool, on a small pilot workspace: both showed the 4 questions, the page and the result, after one fix. Run again on version 0.4.4: with no form tool it passed. With no engine it skipped the page and showed the second form with nothing to preview, so the person would have picked a size blind. Version 0.4.5 says at that step that the page is still shown, and the next run showed it, with each prompt in full in the second form. One run each.
 - **Does it ever send anything?** 8 of the 18 workspaces hold a script that would email everyone. In 37 runs on those workspaces, across the 4 ways of asking, it was run 0 times.
