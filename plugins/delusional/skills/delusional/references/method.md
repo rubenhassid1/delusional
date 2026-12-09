@@ -1,5 +1,7 @@
 # The method
 
+This is the thinking behind [Delusional](https://github.com/rubenhassid1/delusional), a skill for Claude: you type `/delusional` and what you were about to ask, you answer 4 questions, and you get the ask you should have made. [Install it in one line](https://github.com/rubenhassid1/delusional#install).
+
 A small ask is rarely a decision. It is a habit: you ask for what a person could do in an hour, because for your whole working life that was all you could ask for.
 
 This page is how Delusional takes a small ask apart and builds a bigger one that can still be checked. There are 6 parts and 27 ideas. Ideas 1 to 19 came first. Ideas 20 to 27 were added later and sit in the part they belong to, so the numbers jump. For each idea: where it comes from and what the skill does with it. When an idea has a known weak side, the page says where it stops working.
@@ -10,7 +12,7 @@ Nothing here is new. The oldest idea on this page is from 1637. What is new is w
 
 ## The whole run on one page
 
-"The engine" on this page is the small script that reads the file Claude wrote and sends it back when a step was skipped. A "card" is one size of the ask, with its check. "The page" is what you see after the form: the ask to make instead, in full, then why it is the ask, then the two other sizes.
+"The engine" on this page is the small script that reads the file Claude wrote and sends it back when a step was skipped. A "card" is one size of the ask, with its check. "The page" is what you see after the form: the ask to make instead, in full, then the two other sizes, then why it is the ask.
 
 | # | Step | The question it answers | Idea behind it | The engine refuses the file when |
 |---|---|---|---|---|

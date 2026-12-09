@@ -52,7 +52,7 @@ The same planted fact was missed each time: on the law firm, that one partner se
 
 The fixed version scored 76, then 80, then 85: 80 on average over its 3 runs, against 86 and 82 before the drop. The warehouses came back (83, 83, 100) and so did the law firm (82, 82, 82). Three things to hold against that number. This fix was made by reading those two workspaces, so from 0.4.9 on they are no longer workspaces the skill was never tuned on; on the 4 others alone, the 3 runs average 78, against 83 and 82 before. Two workspaces still swing from run to run: the sponsors (62, 85, 62, where stating the goal gets 77) and the salon software (64, 64, 100). And it made a false claim in 6 of these 18 runs, one in 3, which is more than the 1 in 6 of its first run.
 
-0.4.10 is 0.4.9 with one internal note reworded: when no source was read, the engine's note used the word "card", and in 1 run of about 40 Claude copied it onto the page ("Note: the card has no sources."). The two last runs above are of 0.4.10.
+0.4.10 is 0.4.9 with one internal note reworded: when no source was read, the engine's note used the word "card", and in 1 run of about 40 Claude copied it onto the page ("Note: the card has no sources."). The two last runs above are of 0.4.10. 0.4.11 adds one line at the top of the method page (a link back to the skill and its install line, for readers who land there from the newsletter) and corrects one sentence on it. The instructions Claude follows did not change, and it was not scored again.
 
 **With Opus 5.5 doing the work, 2 runs (9 December).** The newsletter tells readers to use Opus, and every number above is with Sonnet. So the version here and "state the goal in one line" were each run twice on the 6 workspaces with Opus.
 
