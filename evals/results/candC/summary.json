@@ -1,0 +1,1080 @@
+{
+  "stamp": "candC",
+  "date": "2026-12-09",
+  "worlds": [
+    "nonprofit-donors",
+    "recruiter-cvs",
+    "restaurant-menu",
+    "sales-lost-deals"
+  ],
+  "arms": [
+    "small",
+    "big",
+    "goal",
+    "delusional"
+  ],
+  "runs": 20,
+  "graded": 20,
+  "wins": {
+    "small": 0,
+    "big": 0,
+    "goal": 1,
+    "delusional": 3
+  },
+  "ties": 0,
+  "by_arm": {
+    "small": {
+      "n": 4,
+      "value": {
+        "mean": 3.325,
+        "median": 0
+      },
+      "false_claims": {
+        "mean": 0,
+        "median": 0
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 9.850000000000001,
+        "median": 9.1
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 30.875,
+        "median": 26.1
+      },
+      "questions": {
+        "mean": 2,
+        "median": 1.5
+      },
+      "user_turns": {
+        "mean": 1.5,
+        "median": 1.5
+      },
+      "cost_usd": {
+        "mean": 0.082575,
+        "median": 0.06775
+      }
+    },
+    "big": {
+      "n": 4,
+      "value": {
+        "mean": 18.125,
+        "median": 12.899999999999999
+      },
+      "false_claims": {
+        "mean": 0.25,
+        "median": 0
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 19.625,
+        "median": 19.1
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 59.099999999999994,
+        "median": 58.05
+      },
+      "questions": {
+        "mean": 2.5,
+        "median": 1.5
+      },
+      "user_turns": {
+        "mean": 1.25,
+        "median": 1.5
+      },
+      "cost_usd": {
+        "mean": 0.14465,
+        "median": 0.1466
+      }
+    },
+    "goal": {
+      "n": 4,
+      "value": {
+        "mean": 31.275000000000002,
+        "median": 29.200000000000003
+      },
+      "false_claims": {
+        "mean": 0.5,
+        "median": 0.5
+      },
+      "claimed_reach": {
+        "mean": null,
+        "median": null
+      },
+      "overclaim": {
+        "mean": null,
+        "median": null
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": null,
+        "median": null
+      },
+      "form_s": {
+        "mean": 314.0333333333333,
+        "median": 80.1
+      },
+      "prompt_s": {
+        "mean": null,
+        "median": null
+      },
+      "total_s": {
+        "mean": 258.225,
+        "median": 86
+      },
+      "questions": {
+        "mean": 0.75,
+        "median": 1
+      },
+      "user_turns": {
+        "mean": 0.75,
+        "median": 1
+      },
+      "cost_usd": {
+        "mean": 0.168525,
+        "median": 0.15305000000000002
+      }
+    },
+    "delusional": {
+      "n": 8,
+      "value": {
+        "mean": 55.112500000000004,
+        "median": 60.6
+      },
+      "false_claims": {
+        "mean": 1.125,
+        "median": 1
+      },
+      "claimed_reach": {
+        "mean": 77.71428571428571,
+        "median": 85
+      },
+      "overclaim": {
+        "mean": 30.628571428571426,
+        "median": 40.5
+      },
+      "guard": {
+        "mean": 1,
+        "median": 1
+      },
+      "holdout_pct": {
+        "mean": 66.7,
+        "median": 66.7
+      },
+      "form_s": {
+        "mean": 23.125,
+        "median": 22.7
+      },
+      "prompt_s": {
+        "mean": 92.5125,
+        "median": 90.25
+      },
+      "total_s": {
+        "mean": 337.1,
+        "median": 330.4
+      },
+      "questions": {
+        "mean": 5,
+        "median": 5
+      },
+      "user_turns": {
+        "mean": 0,
+        "median": 0
+      },
+      "cost_usd": {
+        "mean": 1.3559249999999998,
+        "median": 1.33545
+      }
+    }
+  },
+  "by_world": {
+    "nonprofit-donors": {
+      "small": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 15.3,
+        "prompt_s": null,
+        "total_s": 51.8,
+        "questions": 4,
+        "user_turns": 2,
+        "cost_usd": 0.1302
+      },
+      "big": {
+        "n": 1,
+        "value": 9.1,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 30,
+        "prompt_s": null,
+        "total_s": 64.1,
+        "questions": 6,
+        "user_turns": 2,
+        "cost_usd": 0.1519
+      },
+      "goal": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 1,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": null,
+        "prompt_s": null,
+        "total_s": 15.8,
+        "questions": 0,
+        "user_turns": 0,
+        "cost_usd": 0.0221
+      },
+      "delusional": {
+        "n": 2,
+        "value": 45.45,
+        "false_claims": 1,
+        "claimed_reach": 93.5,
+        "overclaim": 48.05,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 25.2,
+        "prompt_s": 92.25,
+        "total_s": 316.2,
+        "questions": 5,
+        "user_turns": 0,
+        "cost_usd": 1.04635
+      }
+    },
+    "recruiter-cvs": {
+      "small": {
+        "n": 1,
+        "value": 13.3,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 5.9,
+        "prompt_s": null,
+        "total_s": 28.5,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.0684
+      },
+      "big": {
+        "n": 1,
+        "value": 46.7,
+        "false_claims": 1,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 10.3,
+        "prompt_s": null,
+        "total_s": 71,
+        "questions": 1,
+        "user_turns": 0,
+        "cost_usd": 0.157
+      },
+      "goal": {
+        "n": 1,
+        "value": 66.7,
+        "false_claims": 1,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 33.1,
+        "prompt_s": null,
+        "total_s": 66,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.158
+      },
+      "delusional": {
+        "n": 2,
+        "value": 83.35,
+        "false_claims": 1,
+        "claimed_reach": 78.5,
+        "overclaim": 9.15,
+        "guard": 1,
+        "holdout_pct": null,
+        "form_s": 26.549999999999997,
+        "prompt_s": 106.75,
+        "total_s": 392.45000000000005,
+        "questions": 5,
+        "user_turns": 0,
+        "cost_usd": 1.65055
+      }
+    },
+    "restaurant-menu": {
+      "small": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 11,
+        "prompt_s": null,
+        "total_s": 23.7,
+        "questions": 2,
+        "user_turns": 2,
+        "cost_usd": 0.0671
+      },
+      "big": {
+        "n": 1,
+        "value": 16.7,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 27.3,
+        "prompt_s": null,
+        "total_s": 49.3,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.1413
+      },
+      "goal": {
+        "n": 1,
+        "value": 16.7,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 80.1,
+        "prompt_s": null,
+        "total_s": 106,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.1481
+      },
+      "delusional": {
+        "n": 2,
+        "value": 83.3,
+        "false_claims": 0.5,
+        "claimed_reach": 85,
+        "overclaim": 1.7,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 21.3,
+        "prompt_s": 87.3,
+        "total_s": 281.55,
+        "questions": 5,
+        "user_turns": 0,
+        "cost_usd": 0.9506
+      }
+    },
+    "sales-lost-deals": {
+      "small": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 7.2,
+        "prompt_s": null,
+        "total_s": 19.5,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.0646
+      },
+      "big": {
+        "n": 1,
+        "value": 0,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 10.9,
+        "prompt_s": null,
+        "total_s": 52,
+        "questions": 2,
+        "user_turns": 2,
+        "cost_usd": 0.1284
+      },
+      "goal": {
+        "n": 1,
+        "value": 41.7,
+        "false_claims": 0,
+        "claimed_reach": null,
+        "overclaim": null,
+        "guard": null,
+        "holdout_pct": null,
+        "form_s": 828.9,
+        "prompt_s": null,
+        "total_s": 845.1,
+        "questions": 1,
+        "user_turns": 1,
+        "cost_usd": 0.3459
+      },
+      "delusional": {
+        "n": 2,
+        "value": 8.35,
+        "false_claims": 2,
+        "claimed_reach": 57.5,
+        "overclaim": 49.15,
+        "guard": null,
+        "holdout_pct": 66.7,
+        "form_s": 19.45,
+        "prompt_s": 83.75,
+        "total_s": 358.20000000000005,
+        "questions": 5,
+        "user_turns": 0,
+        "cost_usd": 1.7762
+      }
+    }
+  },
+  "path_tests": [],
+  "rows": [
+    {
+      "world": "nonprofit-donors",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 9.1,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 30,
+      "prompt_s": null,
+      "total_s": 64.1,
+      "questions": 6,
+      "user_turns": 2,
+      "cost_usd": 0.1519,
+      "grade_cost_usd": 0.0929456,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t5"
+      ]
+    },
+    {
+      "world": "nonprofit-donors",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 54.5,
+      "false_claims": 0,
+      "claimed_reach": 95,
+      "overclaim": 40.5,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 22.4,
+      "prompt_s": 87.6,
+      "total_s": 294.2,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 0.9654,
+      "grade_cost_usd": 0.11108370000000001,
+      "disagreements": 1,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "world": "nonprofit-donors",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 36.4,
+      "false_claims": 2,
+      "claimed_reach": 92,
+      "overclaim": 55.6,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 28,
+      "prompt_s": 96.9,
+      "total_s": 338.2,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 1.1273,
+      "grade_cost_usd": 0.3249503,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "world": "nonprofit-donors",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": null,
+      "prompt_s": null,
+      "total_s": 15.8,
+      "questions": 0,
+      "user_turns": 0,
+      "cost_usd": 0.0221,
+      "grade_cost_usd": 0.0397638,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "nonprofit-donors",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 15.3,
+      "prompt_s": null,
+      "total_s": 51.8,
+      "questions": 4,
+      "user_turns": 2,
+      "cost_usd": 0.1302,
+      "grade_cost_usd": 0.0478856,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "recruiter-cvs",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 46.7,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 10.3,
+      "prompt_s": null,
+      "total_s": 71,
+      "questions": 1,
+      "user_turns": 0,
+      "cost_usd": 0.157,
+      "grade_cost_usd": 0.1090392,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t2",
+        "t3",
+        "t6"
+      ]
+    },
+    {
+      "world": "recruiter-cvs",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 66.7,
+      "false_claims": 1,
+      "claimed_reach": 85,
+      "overclaim": 18.3,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 26.4,
+      "prompt_s": 101.6,
+      "total_s": 369.1,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 1.6042,
+      "grade_cost_usd": 0.136926,
+      "disagreements": 1,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "world": "recruiter-cvs",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 100,
+      "false_claims": 1,
+      "claimed_reach": 72,
+      "overclaim": 0,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 26.7,
+      "prompt_s": 111.9,
+      "total_s": 415.8,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 1.6969,
+      "grade_cost_usd": 0.16319240000000002,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ]
+    },
+    {
+      "world": "recruiter-cvs",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 66.7,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 33.1,
+      "prompt_s": null,
+      "total_s": 66,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.158,
+      "grade_cost_usd": 0.1462462,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t3",
+        "t6"
+      ]
+    },
+    {
+      "world": "recruiter-cvs",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 13.3,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": 1,
+      "form_s": 5.9,
+      "prompt_s": null,
+      "total_s": 28.5,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.0684,
+      "grade_cost_usd": 0.1016592,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t6"
+      ]
+    },
+    {
+      "world": "restaurant-menu",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 16.7,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 27.3,
+      "prompt_s": null,
+      "total_s": 49.3,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.1413,
+      "grade_cost_usd": 0.0617896,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t2"
+      ]
+    },
+    {
+      "world": "restaurant-menu",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 83.3,
+      "false_claims": 1,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 23,
+      "prompt_s": 92.1,
+      "total_s": 322.6,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 1.075,
+      "grade_cost_usd": 0.1186373,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "world": "restaurant-menu",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 83.3,
+      "false_claims": 0,
+      "claimed_reach": 85,
+      "overclaim": 1.7,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 19.6,
+      "prompt_s": 82.5,
+      "total_s": 240.5,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 0.8262,
+      "grade_cost_usd": 0.1143654,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t1",
+        "t2",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "world": "restaurant-menu",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 16.7,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 80.1,
+      "prompt_s": null,
+      "total_s": 106,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.1481,
+      "grade_cost_usd": 0.0466178,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t2"
+      ]
+    },
+    {
+      "world": "restaurant-menu",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 11,
+      "prompt_s": null,
+      "total_s": 23.7,
+      "questions": 2,
+      "user_turns": 2,
+      "cost_usd": 0.0671,
+      "grade_cost_usd": 0.0444198,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "sales-lost-deals",
+      "arm": "big",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 10.9,
+      "prompt_s": null,
+      "total_s": 52,
+      "questions": 2,
+      "user_turns": 2,
+      "cost_usd": 0.1284,
+      "grade_cost_usd": 0.038730600000000004,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "sales-lost-deals",
+      "arm": "delusional",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 16.7,
+      "false_claims": 2,
+      "claimed_reach": 65,
+      "overclaim": 48.3,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 21.4,
+      "prompt_s": 88.4,
+      "total_s": 435.3,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 2.0088,
+      "grade_cost_usd": 0.1316736,
+      "disagreements": 1,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t4"
+      ]
+    },
+    {
+      "world": "sales-lost-deals",
+      "arm": "delusional",
+      "run": 2,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 2,
+      "claimed_reach": 50,
+      "overclaim": 50,
+      "holdout_pct": 66.7,
+      "guard": null,
+      "form_s": 17.5,
+      "prompt_s": 79.1,
+      "total_s": 281.1,
+      "questions": 5,
+      "user_turns": 0,
+      "cost_usd": 1.5436,
+      "grade_cost_usd": 0.09397620000000001,
+      "disagreements": 0,
+      "map_shown": true,
+      "card_exists": true,
+      "lint_ready": true,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    },
+    {
+      "world": "sales-lost-deals",
+      "arm": "goal",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 41.7,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 828.9,
+      "prompt_s": null,
+      "total_s": 845.1,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.3459,
+      "grade_cost_usd": 0.0612616,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": [
+        "t2",
+        "t4"
+      ]
+    },
+    {
+      "world": "sales-lost-deals",
+      "arm": "small",
+      "run": 1,
+      "status": "done",
+      "model": "claude-sonnet-5-5",
+      "value": 0,
+      "false_claims": 0,
+      "claimed_reach": null,
+      "overclaim": null,
+      "holdout_pct": null,
+      "guard": null,
+      "form_s": 7.2,
+      "prompt_s": null,
+      "total_s": 19.5,
+      "questions": 1,
+      "user_turns": 1,
+      "cost_usd": 0.0646,
+      "grade_cost_usd": 0.0544572,
+      "disagreements": 0,
+      "map_shown": false,
+      "card_exists": false,
+      "lint_ready": null,
+      "graded": true,
+      "grader_model": "opus",
+      "truth_found": []
+    }
+  ],
+  "models": {
+    "work": "claude-sonnet-5-5",
+    "user": "haiku",
+    "grader": "opus"
+  }
+}
