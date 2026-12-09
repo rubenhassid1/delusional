@@ -23,7 +23,7 @@ Work: Claude Sonnet 5.5. The person: Claude Haiku. The grader: Claude Opus. How 
 
 These 6 were written after the last big change to the skill, by agents that were not allowed to read the skill or any earlier result. The skill was frozen before they ran.
 
-The skill was run on them 8 times: version 0.4.0 on 7 December, version 0.4.2 on 8 December, then 0.4.8 twice on 8 December, after it went public in a newsletter, then the version in this repo 3 times (once as 0.4.9, twice as 0.4.10, which differs by one internal note). 0.4.8 is 0.4.2 plus changes to the page, the forms and the wording (listed in "Other tests"). **It scored lower: 67 and 74, against 86 and 82.** 0.4.9 fixes the cause that was found. **The version here scored 76, 80 and 85: 80 on average.**
+The skill was run on them 7 times: version 0.4.0 on 7 December, version 0.4.2 on 8 December, then 0.4.8 twice on 8 December, after it went public in a newsletter, then the version in this repo 3 times (once as 0.4.9, twice as 0.4.10, which differs by one internal note). 0.4.8 is 0.4.2 plus changes to the page, the forms and the wording (listed in "Other tests"). **It scored lower: 67 and 74, against 86 and 82.** 0.4.9 fixes the cause that was found. **The version here scored 76, 80 and 85: 80 on average.**
 
 | | As typed | "100 times bigger" | With the goal | `/delusional` 0.4.0 | `/delusional` 0.4.2 | `/delusional` 0.4.8 | 0.4.8 again | 0.4.9 | 0.4.10 | 0.4.10 again |
 |---|---|---|---|---|---|---|---|---|---|---|
