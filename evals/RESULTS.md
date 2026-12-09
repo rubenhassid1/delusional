@@ -54,6 +54,27 @@ The fixed version scored 76, then 80, then 85: 80 on average over its 3 runs, ag
 
 0.4.10 is 0.4.9 with one internal note reworded: when no source was read, the engine's note used the word "card", and in 1 run of about 40 Claude copied it onto the page ("Note: the card has no sources."). The two last runs above are of 0.4.10.
 
+**With Opus 5.5 doing the work, one run (9 December).** The newsletter tells readers to use Opus, and every number above is with Sonnet. So the version here and "state the goal in one line" were each run once on the 6 workspaces with Opus.
+
+| | With the goal, Opus | `/delusional` 0.4.10, Opus |
+|---|---|---|
+| Score, mean | 72 | **89** |
+| Best score on a workspace (of 6) | 1 | **3**, 2 tied |
+| False claims per run | 0.3 (2 of 6 runs) | 0.2 (1 of 6 runs) |
+| Minutes, mean | 1.2 | 7.5 |
+| Cost of the work at API prices | $0.38 | $2.49 |
+
+| Workspace | With the goal, Opus | `/delusional`, Opus |
+|---|---|---|
+| Dental practice, no-shows | 46 | **85** |
+| Estate agency, unsold homes | 36 | **100** |
+| Trade conference, sponsors | 85 | 85 |
+| Warehouses, new hires leaving | 83 | **100** |
+| Law firm, unpaid work | 82 | 82 |
+| Salon software, cancellations | **100** | 82 |
+
+The skill scores higher with Opus (89, against 80 with Sonnet). But stating the goal gains much more: 72, against 43. With the stronger model, one line that states the goal gets most of the way in 1 minute, and the skill adds 17 points for 6 more minutes. One run per cell, and the grader is Opus too. [Page](results/heldout-opus/RESULTS.md).
+
 Full pages: [first run](results/heldout/RESULTS.md), [second run](results/heldout2/RESULTS.md), [0.4.8](results/heldout4/RESULTS.md), [0.4.8 again](results/heldout5/RESULTS.md), [0.4.9](results/heldout6/RESULTS.md), [0.4.10](results/heldout7/RESULTS.md), [0.4.10 again](results/heldout8/RESULTS.md), [0.4.2 again on two workspaces](results/recheck42/RESULTS.md). The second page also holds 2 of the first 12 workspaces, run again (see "Where it loses").
 
 One caveat on the second run: by then, the session that changes the skill had read the first run's scores on these 6 workspaces, though not which facts were missed. One rule of 0.4.2 (no sentence says more than its count) came from the false-claim rate of the first run on all 18 workspaces, these 6 included.
@@ -120,7 +141,7 @@ One run per cell, so 9 points may be the spread and not the rules. But nothing i
 - **The grader is a model**, and it can see the files the skill leaves in the folder, so it can tell which run was the skill's. Graded twice, the two passes disagreed on 4 items in 24 runs (fresh workspaces), 2 items in 48 runs (the 12), 1 item in the 8 runs of version 0.4.2, and 0 items in the 8 runs of version 0.4.3.
 - **18 workspaces, 1 run per cell** (2 for the skill on the 6 fresh ones). A difference smaller than the spread above is not a difference.
 - **The research step barely ran.** The test machine's network rules refused most of the pages the skill tried to open. Only 3 of its 18 runs ended with a source on the page. So the bars came from arithmetic on the person's own files, and the research step is not tested here.
-- **Sonnet only.** No other model was tested.
+- **Mostly Sonnet.** Every number on this page is with Sonnet doing the work, except the one run with Opus below. No other model was tested.
 
 ## Other tests
 
