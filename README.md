@@ -197,7 +197,7 @@ On 6 workspaces the skill was never tuned on (until its last version: see below)
 | `/delusional`, version 0.4.8, 2 runs | **67** and **74** | 4.5 and 5.0 |
 | `/delusional`, the version here, 3 runs | **76**, **80** and **85** | 6.4, 5.2 and 5.0 |
 
-Those are with Sonnet doing the work. With Opus 5.5, on one run: **89** for the skill in 7.5 minutes, 72 for the goal in one line in 1.2 minutes.
+Those are with Sonnet doing the work. With Opus 5.5, on 2 runs: **89** and **86** for the skill in 7.5 minutes, 72 and 62 for the goal in one line in under 2 minutes.
 
 One of the 6. An estate agent types "Write the listing for 14 Elm Road." The plain ask writes the listing. The skill asks 4 questions, then writes and runs this:
 
@@ -210,7 +210,7 @@ Where it loses, in short:
 - It takes 5 to 6 minutes and 5 answers. A plain ask takes under 1 minute.
 - The first version tested (0.3.0) barely beat "state your goal in one line": 43 against 39, and each was best on 3 workspaces. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
 - It makes more false claims than a plain ask, and about as many as stating the goal. Per run here: 0.2 for the plain ask, 0.7 for the goal, 0.5 then 0.3 for the skill (3 of its 6 runs had one, then 2 of 6; 0.4.8: 1 of 6, then 2 of 6; the version here: 1 of 6, 3 of 6, then 2 of 6, so one run in 3).
-- **With Opus, stating the goal gets most of the way.** On the one run with Opus 5.5, the goal in one line scored 72 (43 with Sonnet) and the skill 89: best on 3 of the 6 workspaces, tied on 2, behind on 1.
+- **With Opus, stating the goal gets three quarters of the way.** On the 2 runs with Opus 5.5, the goal in one line scored 72 and 62 (43 with Sonnet) and the skill 89 and 86. Of 12 pairs, the skill was ahead on 6, tied on 5 and behind on 1.
 - It doesn't win every time. On the second run, stating the goal beat it on 1 of the 6 workspaces and tied it on another. On the two runs of 0.4.8, stating the goal beat it on 2, then on 1. On the 3 runs of the version here, stating the goal beat it on 1 workspace twice (the sponsors) and tied it on 1 twice.
 - On 3 of the first 12 workspaces, stating the goal did better. On one of them (a sales team's lost deals), it has lost or tied 4 times out of 4.
 - It writes "this makes no difference" too fast. Two changes made to stop that scored worse and were taken out (the second one, on 9 December: 55 against 60, and more false claims, not fewer). That weakness is still there.
