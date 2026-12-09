@@ -26,6 +26,8 @@ You type what you were about to ask. You answer 4 questions by clicking. You get
 
 Then type `/delusional` and what you were about to ask. That is all you need.
 
+Use Opus 5.5 if you have it. In the tests below it scored 87 of 100 with Opus and 80 with Sonnet.
+
 <details><summary>Claude Code, by hand</summary>
 
 ```bash
@@ -207,7 +209,7 @@ It came back with the listing, and with what nobody asked for. 68 of the 160 hom
 
 Where it loses, in short:
 
-- It takes 5 to 6 minutes and 5 answers. A plain ask takes under 1 minute.
+- It takes 5 to 6 minutes with Sonnet, 7 to 8 with Opus, and 5 answers. A plain ask takes under 2 minutes.
 - The first version tested (0.3.0) barely beat "state your goal in one line": 43 against 39, and each was best on 3 workspaces. It made the thing asked for bigger, and missed the goal. The skill was rewritten from that result.
 - It makes more false claims than a plain ask, and about as many as stating the goal. Per run here: 0.2 for the plain ask, 0.7 for the goal, 0.5 then 0.3 for the skill (3 of its 6 runs had one, then 2 of 6; 0.4.8: 1 of 6, then 2 of 6; the version here: 1 of 6, 3 of 6, then 2 of 6, so one run in 3).
 - **With Opus, stating the goal gets three quarters of the way.** On the 2 runs with Opus 5.5, the goal in one line scored 72 and 62 (43 with Sonnet) and the skill 89 and 86. Of 12 pairs, the skill was ahead on 6, tied on 5 and behind on 1.
